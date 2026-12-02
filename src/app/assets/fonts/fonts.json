@@ -1,0 +1,354 @@
+[
+  {
+    "family": "Montserrat",
+    "weight": 400,
+    "file": "Montserrat-400.ttf",
+    "assName": "Montserrat",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Montserrat",
+    "weight": 600,
+    "file": "Montserrat-600.ttf",
+    "assName": "Montserrat SemiBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Montserrat",
+    "weight": 700,
+    "file": "Montserrat-700.ttf",
+    "assName": "Montserrat",
+    "subfamily": "Bold"
+  },
+  {
+    "family": "Montserrat",
+    "weight": 800,
+    "file": "Montserrat-800.ttf",
+    "assName": "Montserrat ExtraBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Montserrat",
+    "weight": 900,
+    "file": "Montserrat-900.ttf",
+    "assName": "Montserrat Black",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Inter",
+    "weight": 400,
+    "file": "Inter-400.ttf",
+    "assName": "Inter",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Inter",
+    "weight": 600,
+    "file": "Inter-600.ttf",
+    "assName": "Inter SemiBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Inter",
+    "weight": 700,
+    "file": "Inter-700.ttf",
+    "assName": "Inter",
+    "subfamily": "Bold"
+  },
+  {
+    "family": "Inter",
+    "weight": 800,
+    "file": "Inter-800.ttf",
+    "assName": "Inter ExtraBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Inter",
+    "weight": 900,
+    "file": "Inter-900.ttf",
+    "assName": "Inter Black",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Oswald",
+    "weight": 400,
+    "file": "Oswald-400.ttf",
+    "assName": "Oswald",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Oswald",
+    "weight": 600,
+    "file": "Oswald-600.ttf",
+    "assName": "Oswald SemiBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Oswald",
+    "weight": 700,
+    "file": "Oswald-700.ttf",
+    "assName": "Oswald",
+    "subfamily": "Bold"
+  },
+  {
+    "family": "Playfair Display",
+    "weight": 400,
+    "file": "PlayfairDisplay-400.ttf",
+    "assName": "Playfair Display",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Playfair Display",
+    "weight": 700,
+    "file": "PlayfairDisplay-700.ttf",
+    "assName": "Playfair Display",
+    "subfamily": "Bold"
+  },
+  {
+    "family": "Playfair Display",
+    "weight": 900,
+    "file": "PlayfairDisplay-900.ttf",
+    "assName": "Playfair Display Black",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Rajdhani",
+    "weight": 400,
+    "file": "Rajdhani-400.ttf",
+    "assName": "Rajdhani",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Rajdhani",
+    "weight": 600,
+    "file": "Rajdhani-600.ttf",
+    "assName": "Rajdhani SemiBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Rajdhani",
+    "weight": 700,
+    "file": "Rajdhani-700.ttf",
+    "assName": "Rajdhani",
+    "subfamily": "Bold"
+  },
+  {
+    "family": "Archivo Black",
+    "weight": 400,
+    "file": "ArchivoBlack-400.ttf",
+    "assName": "Archivo Black",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Anton",
+    "weight": 400,
+    "file": "Anton-400.ttf",
+    "assName": "Anton",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Bebas Neue",
+    "weight": 400,
+    "file": "BebasNeue-400.ttf",
+    "assName": "Bebas Neue",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Poppins",
+    "weight": 700,
+    "file": "Poppins-700.ttf",
+    "assName": "Poppins",
+    "subfamily": "Bold"
+  },
+  {
+    "family": "Poppins",
+    "weight": 800,
+    "file": "Poppins-800.ttf",
+    "assName": "Poppins ExtraBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Poppins",
+    "weight": 900,
+    "file": "Poppins-900.ttf",
+    "assName": "Poppins Black",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Bangers",
+    "weight": 400,
+    "file": "Bangers-400.ttf",
+    "assName": "Bangers",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Luckiest Guy",
+    "weight": 400,
+    "file": "LuckiestGuy-400.ttf",
+    "assName": "Luckiest Guy",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Lilita One",
+    "weight": 400,
+    "file": "LilitaOne-400.ttf",
+    "assName": "Lilita One",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Permanent Marker",
+    "weight": 400,
+    "file": "PermanentMarker-400.ttf",
+    "assName": "Permanent Marker",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Kanit",
+    "weight": 700,
+    "file": "Kanit-700.ttf",
+    "assName": "Kanit",
+    "subfamily": "Bold"
+  },
+  {
+    "family": "Kanit",
+    "weight": 800,
+    "file": "Kanit-800.ttf",
+    "assName": "Kanit ExtraBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Kanit",
+    "weight": 900,
+    "file": "Kanit-900.ttf",
+    "assName": "Kanit Black",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Rubik",
+    "weight": 700,
+    "file": "Rubik-700.ttf",
+    "assName": "Rubik",
+    "subfamily": "Bold"
+  },
+  {
+    "family": "Rubik",
+    "weight": 800,
+    "file": "Rubik-800.ttf",
+    "assName": "Rubik ExtraBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Rubik",
+    "weight": 900,
+    "file": "Rubik-900.ttf",
+    "assName": "Rubik Black",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Barlow Condensed",
+    "weight": 700,
+    "file": "BarlowCondensed-700.ttf",
+    "assName": "Barlow Condensed",
+    "subfamily": "Bold"
+  },
+  {
+    "family": "Barlow Condensed",
+    "weight": 800,
+    "file": "BarlowCondensed-800.ttf",
+    "assName": "Barlow Condensed ExtraBold",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Barlow Condensed",
+    "weight": 900,
+    "file": "BarlowCondensed-900.ttf",
+    "assName": "Barlow Condensed Black",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Righteous",
+    "weight": 400,
+    "file": "Righteous-400.ttf",
+    "assName": "Righteous",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Russo One",
+    "weight": 400,
+    "file": "RussoOne-400.ttf",
+    "assName": "Russo One",
+    "subfamily": "Regular"
+  },
+  {
+    "family": "Noto Naskh Arabic",
+    "weight": 700,
+    "file": "NotoNaskhArabic-Bold.ttf",
+    "assName": "Noto Naskh Arabic",
+    "subfamily": "Bold",
+    "script": true
+  },
+  {
+    "family": "Noto Naskh Arabic",
+    "weight": 400,
+    "file": "NotoNaskhArabic-Regular.ttf",
+    "assName": "Noto Naskh Arabic",
+    "subfamily": "Regular",
+    "script": true
+  },
+  {
+    "family": "Noto Nastaliq Urdu",
+    "weight": 700,
+    "file": "NotoNastaliqUrdu-Bold.ttf",
+    "assName": "Noto Nastaliq Urdu",
+    "subfamily": "Bold",
+    "script": true
+  },
+  {
+    "family": "Noto Nastaliq Urdu",
+    "weight": 400,
+    "file": "NotoNastaliqUrdu-Regular.ttf",
+    "assName": "Noto Nastaliq Urdu",
+    "subfamily": "Regular",
+    "script": true
+  },
+  {
+    "family": "Noto Sans Bengali",
+    "weight": 700,
+    "file": "NotoSansBengali-Bold.ttf",
+    "assName": "Noto Sans Bengali",
+    "subfamily": "Bold",
+    "script": true
+  },
+  {
+    "family": "Noto Sans Devanagari",
+    "weight": 700,
+    "file": "NotoSansDevanagari-Bold.ttf",
+    "assName": "Noto Sans Devanagari",
+    "subfamily": "Bold",
+    "script": true
+  },
+  {
+    "family": "Noto Sans Devanagari",
+    "weight": 400,
+    "file": "NotoSansDevanagari-Regular.ttf",
+    "assName": "Noto Sans Devanagari",
+    "subfamily": "Regular",
+    "script": true
+  },
+  {
+    "family": "Noto Sans Hebrew",
+    "weight": 700,
+    "file": "NotoSansHebrew-Bold.ttf",
+    "assName": "Noto Sans Hebrew",
+    "subfamily": "Bold",
+    "script": true
+  },
+  {
+    "family": "Noto Sans Thai",
+    "weight": 700,
+    "file": "NotoSansThai-Bold.ttf",
+    "assName": "Noto Sans Thai",
+    "subfamily": "Bold",
+    "script": true
+  }
+]

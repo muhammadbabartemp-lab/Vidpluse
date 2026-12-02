@@ -1,0 +1,40 @@
+
+[MasterKeys] Local-only network guard active (legacy host blocked, other hosts pass through)
+=== AUTOPILOT RETENTION GALLERY ===
+CHECK_OK detail-open/desktop
+CHECK_OK retention-gallery/desktop {"mounted":true,"total":120,"tabs":4,"cards":36,"badges":36,"warn":9,"firstCard":"Archival Cold Open · MinimalEarn the first three seconds with texture, not exposition.arch","overflow":0}
+CHECK_OK frame-unique/autopilot-retention-1440 "9500cde9beab"
+SHOT D:\Downloads\Vidpluse\screenshots\after\retention-templates\autopilot-retention-1440.png bytes=690198 1440x7000
+CHECK_OK detail-open/tablet
+CHECK_OK retention-gallery/tablet {"mounted":true,"total":120,"tabs":4,"cards":36,"badges":36,"warn":9,"firstCard":"Archival Cold Open · MinimalEarn the first three seconds with texture, not exposition.arch","overflow":0}
+CHECK_OK frame-unique/autopilot-retention-768 "350bcfb8736c"
+SHOT D:\Downloads\Vidpluse\screenshots\after\retention-templates\autopilot-retention-768.png bytes=476971 768x7000
+CHECK_OK detail-open/mobile
+CHECK_OK retention-gallery/mobile {"mounted":true,"total":120,"tabs":4,"cards":36,"badges":36,"warn":9,"firstCard":"Archival Cold Open · MinimalEarn the first three seconds with texture, not exposition.arch","overflow":0}
+CHECK_OK frame-unique/autopilot-retention-375 "3086da699521"
+SHOT D:\Downloads\Vidpluse\screenshots\after\retention-templates\autopilot-retention-375.png bytes=410395 375x7000
+CHECK_OK autopilot-family-hook_packs {"cards":36,"active":"hook_packs","warn":9}
+CHECK_OK autopilot-family-retention_devices {"cards":30,"active":"retention_devices","warn":0}
+CHECK_OK autopilot-family-sound_design {"cards":30,"active":"sound_design","warn":18}
+CHECK_OK autopilot-family-sfx_cues {"cards":24,"active":"sfx_cues","warn":24}
+CHECK_OK frame-unique/autopilot-retention-sfx-1440 "d37e13e19305"
+SHOT D:\Downloads\Vidpluse\screenshots\after\retention-templates\autopilot-retention-sfx-1440.png bytes=689696 1440x7000
+CHECK_FAIL autopilot-pick-persists {"pick":{"clicked":true,"id":"sfx-sub_bass_hit-0"},"stored":{"tpl":"{}","enabled":false}}
+=== CREATE VIDEO RETENTION GALLERY ===
+CHECK_OK step3-open/desktop
+CHECK_OK create-retention/desktop {"mounted":true,"toggle":true,"overflow":0}
+CHECK_OK create-pick-sync {"cp":{"clicked":true,"id":"sfx-sub_bass_hit-0"},"pv":"sfx_cues:sfx-sub_bass_hit-0"}
+CHECK_OK frame-unique/create-video-retention-1440 "c7f197a94059"
+SHOT D:\Downloads\Vidpluse\screenshots\after\retention-templates\create-video-retention-1440.png bytes=516172 1440x3410
+CHECK_OK step3-open/tablet
+CHECK_OK create-retention/tablet {"mounted":true,"toggle":true,"overflow":0}
+CHECK_OK frame-unique/create-video-retention-768 "18c4a9c49a74"
+SHOT D:\Downloads\Vidpluse\screenshots\after\retention-templates\create-video-retention-768.png bytes=418234 768x3682
+CHECK_OK step3-open/mobile
+CHECK_OK create-retention/mobile {"mounted":true,"toggle":true,"overflow":0}
+CHECK_OK frame-unique/create-video-retention-375 "871f25a42dff"
+SHOT D:\Downloads\Vidpluse\screenshots\after\retention-templates\create-video-retention-375.png bytes=431561 375x5878
+CHECK_OK console-clean
+SUMMARY after checks=26 failures=1 files=7
+VERIFY_FAIL ["autopilot-pick-persists"]
+EVIDENCE D:\Downloads\Vidpluse\screenshots\after\retention-templates\retention-after-evidence.json

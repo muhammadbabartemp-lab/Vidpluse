@@ -1,0 +1,33 @@
+--- R59 Video ideas harness ---
+PASS r59-source-files
+PASS r59-a-detail-section-ideas
+PASS r59-a-ideas-sec-attr
+PASS r59-a-ideas-stage-render
+PASS r59-a-ideas-bind-wired
+PASS r59-a-ideas-bind-scoped-helpers
+PASS r59-b-manual-first
+PASS r59-b-import-alternating-front
+PASS r59-b-action-ideas-generate
+PASS r59-b-action-ideas-update
+PASS r59-b-action-ideas-approve
+PASS r59-b-action-ideas-run-order
+PASS r59-b-local-marker-helper
+PASS r59-b-local-marker-coverage
+PASS r59-b-why-written-via-update
+PASS r59-b-why-rendered-from-idea
+PASS r59-c-normalize-idea-roundtrip
+PASS r59-c-manual-batch-bounded
+PASS r59-c-additive-aliases
+PASS r59-c-parity-controls
+PASS r59-c-pinned-field
+PASS r59-c2-search-no-full-rerender
+PASS r59-c2-list-slot
+PASS r59-c2-stage-css-scoped
+PASS r59-c2-generation-fields
+PASS r59-c3-decorated-dedupe
+PASS r59-c3-csv-formula-guard
+PASS r59-c3-visual-stage-assert
+PASS r59-d-harness-no-research-io
+PASS r59-d-research-modules-untouched
+---
+R59: 30/0

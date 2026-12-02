@@ -1,0 +1,1256 @@
+/* VidPulse — Anti-detect browser workspace (ROUND 17).
+   Every selector is scoped to #view-antidetect. Class names match the
+   vocabulary emitted by src/app/assets/js/antidetect.js exactly. */
+
+/* ---------- Local tokens ---------- */
+#view-antidetect {
+    --ad-canvas: var(--bg-950, #07080A);
+    --ad-surface: var(--bg-900, #0B0C0F);
+    --ad-surface-2: var(--bg-850, #131418);
+    --ad-surface-3: var(--bg-800, #131418);
+    --ad-border: var(--border, rgba(255, 255, 255, 0.08));
+    --ad-border-strong: var(--border-light, rgba(255, 255, 255, 0.14));
+    --ad-text: var(--text-primary, #EDEFF2);
+    --ad-muted: var(--text-secondary, #A3A8B1);
+    --ad-primary: var(--primary, #BEFF00);
+    --ad-success: var(--success, #10B981);
+    --ad-danger: var(--danger, #EF4444);
+    --ad-warning: var(--warning, #F59E0B);
+    --ad-radius-sm: 8px;
+    --ad-radius: 12px;
+    --ad-radius-lg: 16px;
+    --ad-motion: 180ms ease;
+
+    color: var(--ad-text);
+    background: var(--ad-canvas);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ---------- Scoped reset ---------- */
+#view-antidetect,
+#view-antidetect *,
+#view-antidetect *::before,
+#view-antidetect *::after { box-sizing: border-box; }
+
+/* ---------- Body-copy size floor (UI-102) ----------
+   Helper/field/meta/hint text must never fall below 14px. The component
+   rules below already declare 14px; this scoped floor locks that in so a
+   global typography change elsewhere in the app cannot shrink it. */
+#view-antidetect :is(p, span, label, li, small, dd, dt, time, strong, em) {
+    font-size: 14px;
+}
+
+/* ---------- Page shell ---------- */
+#view-antidetect .ad-page {
+    width: 100%;
+    max-width: 1120px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+#view-antidetect .ad-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+}
+
+#view-antidetect .ad-header-copy {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+
+#view-antidetect .ad-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--ad-text);
+    overflow-wrap: anywhere;
+}
+
+#view-antidetect .ad-subtitle {
+    margin: 8px 0 0;
+    max-width: 720px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ad-muted);
+    overflow-wrap: anywhere;
+}
+
+#view-antidetect .ad-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+#view-antidetect .ad-chip,
+#view-antidetect #ad-profile-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    min-height: 28px;
+    margin-top: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--ad-border);
+    border-radius: 999px;
+    background: var(--ad-surface-2);
+    color: var(--ad-muted);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* ---------- Buttons ---------- */
+#view-antidetect .ad-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius-sm);
+    background: var(--ad-surface-2);
+    color: var(--ad-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background-color var(--ad-motion), border-color var(--ad-motion),
+                color var(--ad-motion);
+}
+#view-antidetect .ad-btn svg,
+#view-antidetect .ad-icon-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.75;
+    flex: none;
+}
+#view-antidetect .ad-btn:hover:not(:disabled) {
+    background: var(--ad-surface-3);
+    border-color: var(--ad-border-strong);
+}
+#view-antidetect .ad-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#view-antidetect .ad-btn-primary {
+    background: var(--ad-primary);
+    border-color: var(--ad-primary);
+    color: #0A0D02;
+}
+#view-antidetect .ad-btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ad-primary) 86%, #0A0D02);
+    border-color: color-mix(in srgb, var(--ad-primary) 86%, #0A0D02);
+}
+#view-antidetect .ad-btn-secondary {
+    background: var(--ad-surface-2);
+    border-color: var(--ad-border);
+    color: var(--ad-text);
+}
+#view-antidetect .ad-btn-secondary:hover:not(:disabled) {
+    background: var(--ad-surface-3);
+    border-color: var(--ad-border-strong);
+}
+/* Destructive action is deliberately quiet: text + danger colour, no
+   visible chrome until hover/focus. Touch target is inherited from .ad-btn
+   (40px, raised to 44px by the <=768px rule below). */
+#view-antidetect .ad-btn-danger,
+#view-antidetect .ad-btn-quiet-danger,
+#view-antidetect .ad-btn-secondary.ad-btn-danger {
+    background: transparent;
+    border-color: transparent;
+    color: var(--ad-danger);
+    font-weight: 500;
+}
+#view-antidetect .ad-btn-danger:hover:not(:disabled),
+#view-antidetect .ad-btn-quiet-danger:hover:not(:disabled),
+#view-antidetect .ad-btn-secondary.ad-btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ad-danger) 8%, transparent);
+    border-color: color-mix(in srgb, var(--ad-danger) 24%, transparent);
+    color: var(--ad-danger);
+}
+#view-antidetect .ad-btn-danger:focus-visible,
+#view-antidetect .ad-btn-quiet-danger:focus-visible,
+#view-antidetect .ad-btn-secondary.ad-btn-danger:focus-visible {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--ad-danger) 50%, transparent);
+    color: var(--ad-danger);
+}
+
+#view-antidetect .ad-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius-sm);
+    background: transparent;
+    color: var(--ad-muted);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color var(--ad-motion), border-color var(--ad-motion),
+                color var(--ad-motion);
+}
+#view-antidetect .ad-icon-btn:hover:not(:disabled) {
+    background: var(--ad-surface-2);
+    border-color: var(--ad-border-strong);
+    color: var(--ad-text);
+}
+#view-antidetect .ad-icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Storage strip ---------- */
+#view-antidetect .ad-card {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius-lg);
+    background: var(--ad-surface);
+}
+
+/* Label, path/helper and actions occupy their own columns on desktop and
+   share a top alignment; they stack in source order on narrow screens. */
+#view-antidetect .ad-storage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "label actions"
+        "copy  actions";
+    align-items: start;
+    column-gap: 24px;
+    row-gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+}
+#view-antidetect .ad-storage > .ad-label { grid-area: label; align-self: center; }
+#view-antidetect .ad-storage > .ad-actions {
+    grid-area: actions;
+    align-self: center;
+    justify-content: flex-end;
+}
+
+#view-antidetect .ad-storage-copy {
+    grid-area: copy;
+    min-width: 0;
+}
+
+#view-antidetect .ad-storage-path {
+    display: block;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ad-text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+#view-antidetect .ad-hint {
+    display: block;
+    min-width: 0;
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ad-muted);
+    overflow-wrap: anywhere;
+}
+
+#view-antidetect .ad-limits {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ad-border);
+}
+
+/* ---------- Error banner ---------- */
+#view-antidetect .ad-error:not([hidden]),
+#view-antidetect #ad-error-banner:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border: 1px solid color-mix(in srgb, var(--ad-danger) 34%, transparent);
+    border-radius: var(--ad-radius-sm);
+    background: color-mix(in srgb, var(--ad-danger) 10%, var(--ad-surface));
+    color: var(--ad-danger);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+#view-antidetect #ad-error-message { flex: 1 1 320px; min-width: 0; color: var(--ad-danger); }
+#view-antidetect .ad-error.hidden,
+#view-antidetect #ad-error-banner.hidden { display: none !important; }
+
+/* ---------- Compact profile table ---------- */
+#view-antidetect .ad-profile-main {
+    --ad-row-cols: minmax(150px, 1.3fr) 76px minmax(190px, 1.4fr) minmax(190px, auto);
+}
+#view-antidetect .ad-profile-table-head {
+    display: grid;
+    grid-template-columns: var(--ad-row-cols);
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--ad-border);
+    border-bottom: 0;
+    border-radius: var(--ad-radius-md) var(--ad-radius-md) 0 0;
+    background: var(--ad-surface-2);
+    color: var(--ad-muted);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+#view-antidetect .ad-profile-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--ad-border);
+    border-top: 0;
+    border-radius: 0 0 var(--ad-radius-md) var(--ad-radius-md);
+    background: var(--ad-surface);
+}
+
+#view-antidetect .ad-profile-card,
+#view-antidetect .ad-profile-card.ad-profile-row {
+    display: grid;
+    grid-template-columns: var(--ad-row-cols);
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--ad-border);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: background-color var(--ad-motion);
+}
+#view-antidetect .ad-profile-card.ad-profile-row:last-child { border-bottom: 0; }
+#view-antidetect .ad-profile-card.ad-profile-row:hover,
+#view-antidetect .ad-profile-card.ad-profile-row:focus-within {
+    border-color: transparent;
+    border-bottom-color: var(--ad-border);
+    background: var(--ad-surface-2);
+}
+#view-antidetect .ad-row-name {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+}
+#view-antidetect .ad-row-note,
+#view-antidetect .ad-row-detail {
+    min-width: 0;
+    color: var(--ad-muted);
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+#view-antidetect .ad-row-note {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+#view-antidetect .ad-row-proxy {
+    display: grid;
+    gap: 2px;
+}
+#view-antidetect .ad-row-subdetail {
+    min-width: 0;
+    color: var(--ad-muted);
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 901px) {
+    #view-antidetect .ad-profile-row > .ad-row-actions > [data-ad-action="cookies"],
+    #view-antidetect .ad-profile-row .ad-row-icon { display: none; }
+}
+#view-antidetect .ad-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+#view-antidetect .ad-btn-compact {
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 14px;
+}
+#view-antidetect .ad-btn-compact svg,
+#view-antidetect .ad-row-icon svg { width: 16px; height: 16px; }
+#view-antidetect .ad-row-icon {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+}
+#view-antidetect .ad-skeleton-row { min-height: 60px; }
+#view-antidetect .ad-loading .ad-skeleton-row { border-bottom: 1px solid var(--ad-border); }
+
+#view-antidetect .ad-profile-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+#view-antidetect .ad-profile-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ad-text);
+    overflow-wrap: anywhere;
+}
+
+#view-antidetect .ad-profile-meta {
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ad-muted);
+    overflow-wrap: anywhere;
+}
+
+#view-antidetect .ad-profile-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+/* ---------- Status pills ---------- */
+#view-antidetect .ad-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    min-height: 28px;
+    padding: 4px 10px;
+    border: 1px solid var(--ad-border);
+    border-radius: 999px;
+    background: var(--ad-surface-2);
+    color: var(--ad-muted);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+#view-antidetect .ad-status.is-closed,
+#view-antidetect .ad-status[data-status="closed"] {
+    color: var(--ad-muted);
+    border-color: var(--ad-border);
+    background: var(--ad-surface-2);
+}
+#view-antidetect .ad-status.is-running,
+#view-antidetect .ad-status.is-open,
+#view-antidetect .ad-status[data-status="running"],
+#view-antidetect .ad-status[data-status="open"],
+#view-antidetect .ad-status[data-status="opened"] {
+    color: var(--ad-success);
+    border-color: color-mix(in srgb, var(--ad-success) 34%, transparent);
+    background: color-mix(in srgb, var(--ad-success) 10%, var(--ad-surface));
+}
+#view-antidetect .ad-status.is-pending,
+#view-antidetect .ad-status[data-status="opening"] {
+    color: var(--ad-warning);
+    border-color: color-mix(in srgb, var(--ad-warning) 34%, transparent);
+    background: color-mix(in srgb, var(--ad-warning) 10%, var(--ad-surface));
+}
+/* Live states get a small coloured dot; currentColor keeps it on token. */
+#view-antidetect .ad-status[data-status="opened"]::before,
+#view-antidetect .ad-status[data-status="opening"]::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+#view-antidetect .ad-status.is-error,
+#view-antidetect .ad-status[data-status="error"],
+#view-antidetect .ad-status[data-status="crashed"] {
+    color: var(--ad-danger);
+    border-color: color-mix(in srgb, var(--ad-danger) 34%, transparent);
+    background: color-mix(in srgb, var(--ad-danger) 10%, var(--ad-surface));
+}
+
+/* ---------- Proxy indicators ----------
+   Class-based (one chip per row/rail item), never an id. Type, host and port
+   only — credentials are never rendered into the DOM. */
+#view-antidetect .ad-proxy-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    max-width: 100%;
+    min-height: 24px;
+    padding: 2px 8px;
+    border: 1px solid var(--ad-border);
+    border-radius: 999px;
+    background: var(--ad-surface-2);
+    color: var(--ad-muted);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+#view-antidetect .ad-proxy-chip.ad-proxy-on {
+    color: var(--ad-success);
+    border-color: color-mix(in srgb, var(--ad-success) 34%, transparent);
+    background: color-mix(in srgb, var(--ad-success) 8%, var(--ad-surface));
+}
+#view-antidetect .ad-proxy-chip.ad-proxy-off {
+    color: var(--ad-muted);
+    border-color: var(--ad-border);
+    background: var(--ad-surface-2);
+}
+/* New window actions stay compact on desktop and regain 44px touch targets
+   through the shared <=768px .ad-btn rule below. */
+#view-antidetect .ad-row-actions .ad-btn-compact { flex: none; }
+
+/* ---------- Empty state ---------- */
+#view-antidetect .ad-empty:not([hidden]),
+#view-antidetect #ad-empty-state:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 48px 24px;
+    text-align: center;
+    border: 1px dashed var(--ad-border);
+    border-radius: var(--ad-radius-lg);
+    background: var(--ad-surface);
+    color: var(--ad-muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+#view-antidetect .ad-empty .ad-hint,
+#view-antidetect #ad-empty-state .ad-hint { margin: 0; }
+#view-antidetect .ad-empty.hidden,
+#view-antidetect #ad-empty-state.hidden { display: none !important; }
+
+/* ---------- Loading skeleton ---------- */
+#view-antidetect .ad-skeleton {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 16px;
+    border-radius: var(--ad-radius-sm);
+    background: var(--ad-surface-3);
+    animation: ad-skeleton-pulse 1.4s ease-in-out infinite;
+}
+@keyframes ad-skeleton-pulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+}
+
+/* ---------- Modals ---------- */
+#view-antidetect .ad-modal-overlay:not([hidden]),
+#view-antidetect .ad-overlay:not([hidden]),
+#view-antidetect #ad-create-modal:not([hidden]),
+#view-antidetect #ad-open-modal:not([hidden]),
+#view-antidetect #ad-cookies-modal:not([hidden]),
+#view-antidetect #ad-edit-modal:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+    background: rgba(4, 5, 7, 0.72);
+}
+#view-antidetect .ad-modal-overlay.hidden,
+#view-antidetect .ad-overlay.hidden,
+#view-antidetect #ad-create-modal.hidden,
+#view-antidetect #ad-open-modal.hidden,
+#view-antidetect #ad-cookies-modal.hidden,
+#view-antidetect #ad-edit-modal.hidden { display: none; }
+
+#view-antidetect .ad-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 48px);
+    min-width: 0;
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid var(--ad-border-strong);
+    border-radius: var(--ad-radius-lg);
+    background: var(--ad-surface);
+    box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.55);
+}
+
+#view-antidetect .ad-modal-title,
+#view-antidetect #ad-create-title,
+#view-antidetect #ad-open-title,
+#view-antidetect #ad-cookies-title,
+#view-antidetect #ad-edit-title {
+    margin: 0;
+    min-width: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ad-text);
+    overflow-wrap: anywhere;
+}
+
+#view-antidetect .ad-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+#view-antidetect #ad-create-form { display: grid; gap: 16px; min-width: 0; }
+
+#view-antidetect .ad-field {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+#view-antidetect .ad-label {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ad-muted);
+}
+
+#view-antidetect .ad-input,
+#view-antidetect .ad-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius-sm);
+    background: var(--ad-surface-2);
+    color: var(--ad-text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: border-color var(--ad-motion), background-color var(--ad-motion);
+}
+#view-antidetect .ad-input::placeholder { color: var(--ad-muted); }
+#view-antidetect .ad-input:hover,
+#view-antidetect .ad-select:hover { border-color: var(--ad-border-strong); }
+#view-antidetect .ad-input:disabled,
+#view-antidetect .ad-select:disabled { opacity: 0.45; cursor: not-allowed; }
+
+#view-antidetect .ad-advanced {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--ad-border);
+}
+#view-antidetect #ad-create-proxy-toggle { accent-color: var(--ad-primary); }
+
+/* ---------- Progressive disclosure (<details>) ----------
+   Calm summary row on the 8px grid, 44px touch target, no filled block. */
+#view-antidetect details {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius-sm);
+    background: var(--ad-surface-2);
+}
+#view-antidetect details > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: var(--ad-radius-sm);
+    color: var(--ad-muted);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--ad-motion), background-color var(--ad-motion);
+}
+#view-antidetect details > summary::-webkit-details-marker { display: none; }
+#view-antidetect details > summary::marker { content: ""; }
+#view-antidetect details > summary::after {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--ad-motion);
+}
+#view-antidetect details[open] > summary::after { transform: rotate(225deg); }
+#view-antidetect details > summary:hover { color: var(--ad-text); background: var(--ad-surface-3); }
+#view-antidetect details[open] > summary { color: var(--ad-text); }
+#view-antidetect details[open] > :not(summary) {
+    padding: 16px;
+    border-top: 1px solid var(--ad-border);
+}
+#view-antidetect .ad-proxy-fields {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+#view-antidetect .ad-proxy-fields[hidden] { display: none; }
+
+#view-antidetect .ad-cookie-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+/* Each Import/Export column is its own stack so the action sits at the
+   bottom, level with its neighbour, regardless of hint-text length. */
+#view-antidetect .ad-cookie-grid > .ad-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+#view-antidetect .ad-cookie-grid > .ad-field > .ad-btn,
+#view-antidetect .ad-cookie-grid > .ad-field > .ad-modal-actions {
+    margin-top: auto;
+}
+/* Format chooser sits on one row instead of stacking the two radios. */
+#view-antidetect .ad-cookie-grid [role="radiogroup"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+#view-antidetect .ad-cookie-grid input[type="radio"] {
+    accent-color: var(--ad-primary);
+}
+
+#view-antidetect #ad-create-error,
+#view-antidetect #ad-open-error {
+    margin: 0;
+    color: var(--ad-danger);
+    font-weight: 600;
+}
+#view-antidetect #ad-open-profile-name,
+#view-antidetect #ad-cookie-profile-name {
+    color: var(--ad-text);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Renderer hooks ---------- */
+#view-antidetect .ad-action,
+#view-antidetect [data-ad-action] { cursor: pointer; }
+#view-antidetect [data-ad-action]:disabled { cursor: not-allowed; }
+
+#view-antidetect #ad-new-profile,
+#view-antidetect #ad-change-folder,
+#view-antidetect #ad-reveal-folder,
+#view-antidetect #ad-retry,
+#view-antidetect #ad-cookies-import,
+#view-antidetect #ad-cookies-export,
+#view-antidetect #ad-open-submit,
+#view-antidetect #ad-create-submit {
+    min-width: 0;
+    min-height: 40px;
+}
+
+#view-antidetect #ad-create-name,
+#view-antidetect #ad-create-proxy-host,
+#view-antidetect #ad-create-proxy-port,
+#view-antidetect #ad-open-url {
+    min-width: 0;
+    min-height: 40px;
+}
+
+#view-antidetect #ad-create-template,
+#view-antidetect #ad-create-locale,
+#view-antidetect #ad-create-timezone {
+    min-width: 0;
+    min-height: 40px;
+}
+
+/* ---------- Profile rail + workspace ---------- */
+#view-antidetect .ad-workspace {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+#view-antidetect .ad-profile-rail {
+    position: sticky;
+    top: 16px;
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    max-height: calc(100vh - 32px);
+    padding: 16px;
+    overflow-y: auto;
+    border: 1px solid var(--ad-border);
+    border-radius: var(--ad-radius-lg);
+    background: var(--ad-surface);
+}
+#view-antidetect .ad-rail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+#view-antidetect .ad-rail-add { flex: none; }
+#view-antidetect .ad-rail-list {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+#view-antidetect .ad-rail-item {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: var(--ad-radius-sm);
+    background: transparent;
+    color: var(--ad-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--ad-motion), border-color var(--ad-motion);
+}
+#view-antidetect .ad-rail-item:hover { background: var(--ad-surface-2); border-color: var(--ad-border); }
+#view-antidetect .ad-rail-name {
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+#view-antidetect .ad-rail-note {
+    min-width: 0;
+    color: var(--ad-muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+#view-antidetect .ad-rail-item .ad-status { justify-self: start; min-height: 24px; font-size: 14px; }
+#view-antidetect .ad-profile-main { display: grid; gap: 16px; width: 100%; min-width: 0; }
+
+/* ---------- Profile name, hover settings and overflow menu ---------- */
+#view-antidetect .ad-profile-name-edit {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ad-text);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: text;
+}
+#view-antidetect .ad-profile-name-edit:hover { text-decoration: underline; text-underline-offset: 3px; }
+#view-antidetect .ad-rename-input { max-width: 100%; min-height: 40px; font-size: 16px; font-weight: 600; }
+#view-antidetect .ad-profile-head-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: none;
+    min-width: 0;
+}
+#view-antidetect .ad-hover-settings {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--ad-border);
+    border-radius: 999px;
+    background: var(--ad-surface-2);
+    color: var(--ad-muted);
+    font: inherit;
+    font-size: 14px;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity var(--ad-motion), color var(--ad-motion);
+}
+#view-antidetect .ad-profile-card:hover .ad-hover-settings,
+#view-antidetect .ad-profile-card:focus-within .ad-hover-settings { opacity: 1; color: var(--ad-text); }
+#view-antidetect .ad-hover-settings svg,
+#view-antidetect .ad-menu-item svg { width: 16px; height: 16px; }
+
+#view-antidetect .ad-menu-wrap { position: relative; flex: none; }
+#view-antidetect .ad-menu-trigger { opacity: 0; transition: opacity var(--ad-motion); }
+#view-antidetect .ad-profile-card:hover .ad-menu-trigger,
+#view-antidetect .ad-profile-card:focus-within .ad-menu-trigger,
+#view-antidetect .ad-menu-trigger[aria-expanded="true"] { opacity: 1; }
+#view-antidetect .ad-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 50;
+    display: grid;
+    gap: 2px;
+    width: 228px;
+    max-width: calc(100vw - 48px);
+    padding: 8px;
+    border: 1px solid var(--ad-border-strong);
+    border-radius: var(--ad-radius-md);
+    background: var(--ad-surface-2);
+    box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.75);
+}
+#view-antidetect .ad-menu[hidden] { display: none; }
+#view-antidetect .ad-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--ad-radius-sm);
+    background: transparent;
+    color: var(--ad-text);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+#view-antidetect .ad-menu-item:hover:not(:disabled) { background: var(--ad-surface-3); }
+#view-antidetect .ad-menu-item:disabled { opacity: 0.45; cursor: not-allowed; }
+#view-antidetect .ad-menu-item-danger { color: var(--ad-danger); }
+
+/* ---------- Open-browser quick checks ---------- */
+#view-antidetect .ad-open-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ---------- Edit dialog ---------- */
+#view-antidetect .ad-edit-modal { max-width: 760px; }
+#view-antidetect .ad-edit-section {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--ad-border);
+}
+#view-antidetect .ad-edit-section:first-of-type { border-top: 0; padding-top: 0; }
+#view-antidetect .ad-section-title {
+    margin: 0;
+    color: var(--ad-text);
+    font-size: 16px;
+    font-weight: 600;
+}
+#view-antidetect .ad-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+#view-antidetect .ad-edit-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#view-antidetect .ad-field-wide { grid-column: 1 / -1; }
+#view-antidetect .ad-proxy-import {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+#view-antidetect .ad-proxy-import .ad-hint { flex: 1 1 240px; }
+
+/* ---------- Quick setup modal ---------- */
+#view-antidetect #ad-bulk-modal:not([hidden]),
+#view-antidetect #ad-bulk-modal.hidden { display: flex; }
+#view-antidetect #ad-bulk-modal.hidden { display: none; }
+#view-antidetect .ad-bulk-modal { max-width: 640px; }
+#view-antidetect .ad-bulk-textarea {
+    width: 100%;
+    min-height: 132px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.55;
+}
+#view-antidetect #ad-bulk-status {
+    margin: 0;
+    color: var(--ad-primary);
+    font-weight: 600;
+}
+#view-antidetect #ad-bulk-error {
+    margin: 0;
+    color: var(--ad-danger);
+    font-weight: 600;
+}
+
+/* ---------- Focus: quiet containers, visible controls ----------
+   The view, list and cards are focused programmatically on load/mount. They
+   are NOT controls, so they must never inherit a lime :focus ring from global
+   styles or the UA default (that is what framed the whole .ad-page). Real
+   controls keep a clear focus ring. These two groups are deliberately kept
+   separate so `outline: none` never leaks onto a button/input/link. */
+#view-antidetect:focus,
+#view-antidetect:focus-visible,
+#view-antidetect [tabindex="-1"]:focus,
+#view-antidetect [tabindex="-1"]:focus-visible,
+#view-antidetect .ad-page:focus,
+#view-antidetect .ad-page:focus-visible,
+#view-antidetect .ad-card:focus,
+#view-antidetect .ad-card:focus-visible,
+#view-antidetect .ad-grid:focus,
+#view-antidetect .ad-grid:focus-visible,
+#view-antidetect .ad-modal:focus,
+#view-antidetect .ad-modal:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#view-antidetect :is(a[href], button, input, select, textarea, summary,
+                    [tabindex="0"], [role="button"]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--ad-primary);
+    outline-offset: 2px;
+}
+#view-antidetect .ad-input:focus-visible,
+#view-antidetect .ad-select:focus-visible { border-color: var(--ad-primary); }
+
+/* ---------- Header / storage wrap (1024px) ---------- */
+@media (max-width: 1024px) {
+    #view-antidetect .ad-header { flex-wrap: wrap; }
+    #view-antidetect .ad-header-copy,
+    #view-antidetect .ad-actions { flex: 1 1 100%; width: 100%; }
+    #view-antidetect .ad-storage {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "label" "copy" "actions";
+    }
+    #view-antidetect .ad-storage > .ad-actions { justify-content: flex-start; }
+}
+
+/* ---------- Compact row table + horizontal rail (900px) ---------- */
+@media (max-width: 900px) {
+    #view-antidetect .ad-profile-main {
+        --ad-row-cols: minmax(140px, 1.3fr) 72px minmax(170px, 1.4fr) minmax(180px, auto);
+    }
+    #view-antidetect .ad-workspace { grid-template-columns: minmax(0, 1fr); }
+    #view-antidetect .ad-profile-rail {
+        position: static;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+    #view-antidetect .ad-rail-list {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+    #view-antidetect .ad-rail-item { flex: 0 0 200px; }
+}
+
+/* ---------- 44px touch targets (768px) ---------- */
+@media (max-width: 768px) {
+    #view-antidetect .ad-profile-main { --ad-row-cols: minmax(0, 1fr) auto; }
+    #view-antidetect .ad-profile-table-head { display: none; }
+    #view-antidetect .ad-profile-list { border-radius: var(--ad-radius-md); border-top: 1px solid var(--ad-border); }
+    #view-antidetect .ad-profile-card.ad-profile-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+        padding: 14px 16px;
+    }
+    #view-antidetect .ad-row-name { grid-column: 1; grid-row: 1; }
+    #view-antidetect .ad-row-note { white-space: normal; }
+    #view-antidetect .ad-row-status,
+    #view-antidetect .ad-profile-row > .ad-status { grid-column: 2; grid-row: 1; justify-self: end; }
+    #view-antidetect .ad-row-fingerprint,
+    #view-antidetect .ad-row-proxy { grid-column: 1 / -1; }
+    #view-antidetect .ad-row-actions { grid-column: 1 / -1; justify-content: flex-start; }
+    #view-antidetect .ad-btn,
+    #view-antidetect .ad-input,
+    #view-antidetect .ad-select { min-height: 44px; }
+    #view-antidetect #ad-new-profile,
+    #view-antidetect #ad-change-folder,
+    #view-antidetect #ad-reveal-folder,
+    #view-antidetect #ad-retry,
+    #view-antidetect #ad-cookies-import,
+    #view-antidetect #ad-cookies-export,
+    #view-antidetect #ad-open-submit,
+    #view-antidetect #ad-create-submit,
+    #view-antidetect #ad-edit-submit,
+    #view-antidetect #ad-edit-proxy-file,
+    #view-antidetect #ad-create-name,
+    #view-antidetect #ad-create-proxy-host,
+    #view-antidetect #ad-create-proxy-port,
+    #view-antidetect #ad-open-url,
+    #view-antidetect #ad-create-template,
+    #view-antidetect #ad-create-locale,
+    #view-antidetect #ad-create-timezone { min-height: 44px; }
+    #view-antidetect #ad-edit-name,
+    #view-antidetect #ad-edit-identity-seed,
+    #view-antidetect #ad-edit-note,
+    #view-antidetect #ad-edit-cpu,
+    #view-antidetect #ad-edit-ram,
+    #view-antidetect #ad-edit-gpu,
+    #view-antidetect #ad-edit-screen-width,
+    #view-antidetect #ad-edit-screen-height,
+    #view-antidetect #ad-edit-camera-noise,
+    #view-antidetect #ad-edit-audio-noise,
+    #view-antidetect #ad-edit-client-rects,
+    #view-antidetect #ad-edit-webgl-noise,
+    #view-antidetect #ad-edit-cameras,
+    #view-antidetect #ad-edit-mics,
+    #view-antidetect #ad-edit-speakers,
+    #view-antidetect #ad-edit-fonts,
+    #view-antidetect #ad-edit-country-mode,
+    #view-antidetect #ad-edit-country,
+    #view-antidetect #ad-edit-city,
+    #view-antidetect #ad-edit-timezone-mode,
+    #view-antidetect #ad-edit-timezone,
+    #view-antidetect #ad-edit-language-mode,
+    #view-antidetect #ad-edit-language,
+    #view-antidetect #ad-edit-proxy-mode,
+    #view-antidetect #ad-edit-proxy-host,
+    #view-antidetect #ad-edit-proxy-port,
+    #view-antidetect #ad-edit-proxy-username,
+    #view-antidetect #ad-edit-proxy-password,
+    #view-antidetect #ad-edit-proxy-entries,
+    #view-antidetect #ad-edit-webrtc,
+    #view-antidetect #ad-edit-latitude,
+    #view-antidetect #ad-edit-longitude { min-height: 44px; }
+    #view-antidetect .ad-icon-btn {
+        width: 44px;
+        height: 44px;
+        min-height: 44px;
+    }
+    #view-antidetect .ad-hover-settings,
+    #view-antidetect .ad-menu-trigger { opacity: 1; min-height: 44px; }
+}
+
+/* ---------- Phone: single column, full-width dialogs (700px / 375px) ---------- */
+@media (max-width: 700px) {
+    #view-antidetect .ad-page { padding: 16px; }
+    #view-antidetect .ad-card,
+    #view-antidetect .ad-profile-card { padding: 16px; }
+    #view-antidetect .ad-modal-overlay,
+    #view-antidetect .ad-overlay,
+    #view-antidetect #ad-create-modal,
+    #view-antidetect #ad-open-modal,
+    #view-antidetect #ad-cookies-modal,
+    #view-antidetect #ad-edit-modal { padding: 0; align-items: stretch; }
+    #view-antidetect .ad-modal {
+        max-width: none;
+        max-height: 100vh;
+        border-radius: 0;
+        padding: 20px;
+    }
+    #view-antidetect .ad-edit-grid,
+    #view-antidetect .ad-edit-grid-three { grid-template-columns: minmax(0, 1fr); }
+    #view-antidetect .ad-actions .ad-btn,
+    #view-antidetect .ad-profile-actions .ad-btn,
+    #view-antidetect .ad-modal-actions .ad-btn { flex: 1 1 auto; }
+    #view-antidetect .ad-profile-head-actions { justify-content: flex-start; }
+    #view-antidetect .ad-menu { right: 0; left: auto; }
+}
+
+/* ---------- Global header: short title on phones for this view ----------
+   showView() sets #view-antidetect style.display = "block" and exposes the
+   short label as data-short-title="Browser". Mirror settings-accounts.css;
+   the desktop title stays untouched. */
+@media (max-width: 560px) {
+    body:has(#view-antidetect[style*="block"]) .app-header .header-title {
+        font-size: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+    }
+    body:has(#view-antidetect[style*="block"]) .app-header .header-title::after {
+        content: attr(data-short-title);
+        font-size: 0.85rem !important;
+        font-weight: 650 !important;
+        color: inherit !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* ---------- Phone: stack cookie columns (375px) ---------- */
+@media (max-width: 375px) {
+    #view-antidetect .ad-cookie-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    #view-antidetect *,
+    #view-antidetect *::before,
+    #view-antidetect *::after {
+        animation: none;
+        transition: none;
+        scroll-behavior: auto;
+    }
+}

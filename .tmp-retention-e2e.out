@@ -1,0 +1,15 @@
+[ShotTemplateEngine] motion_source counts: template=4 ai=0 manual=0
+[Antigravity] gemini-3-flash unavailable (AG_CAPACITY: Antigravity proxy error (503): { "error": { "code": 503, "message": "No capacity available for model gemini-3-flash on the server", "status": "UNAVAILABLE", "de); next candidate.
+[Antigravity] HTTP 429 on gemini-3.1-flash-image; one retry on the next account...
+[Antigravity] gemini-3.1-flash-image unavailable (AG_BUSY: Antigravity proxy error (429): {"error":{"code":"model_cooldown","last_upstream_error":"{\n \"error\": {\n \"code\": 429,\n \"message\": \"You have exhausted yo); next candidate.
+[Antigravity] gemini-3.1-flash-lite unavailable (AG_CAPACITY: Antigravity proxy error (503): { "error": { "code": 503, "message": "No capacity available for model gemini-3.1-flash-lite on the server", "status": "UNAVAILABL); next candidate.
+[Antigravity] Served by gemini-3.5-flash-lite after 3 other model(s): gemini-3-flash, gemini-3.1-flash-image, gemini-3.1-flash-lite.
+PASS build-storyboard-ran — scenes=4
+FAIL retention-applied-to-every-scene — first=undefined
+FAIL harness-exception — TypeError: Cannot read properties of undefined (reading 'shot_layouts')
+    at D:\Downloads\Vidpluse\scripts\qa-retention-e2e.js:109:97
+    at Array.every (<anonymous>)
+    at D:\Downloads\Vidpluse\scripts\qa-retention-e2e.js:109:70
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+---
+E2E_RENDER PASS 1 / FAIL 2

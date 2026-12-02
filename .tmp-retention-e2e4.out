@@ -1,0 +1,14 @@
+[ShotTemplateEngine] motion_source counts: template=4 ai=0 manual=0
+PASS build-storyboard-ran — scenes=4
+PASS retention-applied-to-every-scene — first={"hook_packs":"hp-archival_cold_open-0","retention_devices":"rd-scoreboard-1","sound_design":"sd-marker_stroke-0","sfx_cues":"sfx-projector_whir-0"}
+PASS source-catalogue-not-applied-when-disabled
+PASS sfx-cues-selected — projector_whir,metal_creak,pan_whoosh,radio_static
+[LocalPipeline] No active Google Flow account; thumbnail extracted from the rendered video instead.
+PASS final-mp4-exists — D:\Downloads\Vidpluse\screenshots\after\retention-e2e\r65-retention-e2e.mp4
+PASS mp4-has-video — video,audio
+PASS mp4-has-audio
+PASS mp4-duration-30s — 30.02s
+PASS mp4-non-empty — 519467 bytes
+FAIL no-render-warning — No active Google Flow account; thumbnail extracted from the rendered video instead.
+---
+E2E_RENDER PASS 9 / FAIL 1

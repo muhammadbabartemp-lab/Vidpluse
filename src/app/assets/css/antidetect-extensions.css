@@ -1,0 +1,232 @@
+/* VidPulse anti-detect Extensions manager — local-only, light neutral theme. */
+:root {
+    --adext-bg: #ffffff;
+    --adext-surface: #f8f9fa;
+    --adext-text: #202124;
+    --adext-muted: #5f6368;
+    --adext-border: #dadce0;
+    --adext-accent: #1a73e8;
+    --adext-danger: #c5221f;
+    --adext-ok: #1e8e3e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--adext-bg);
+    color: var(--adext-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+}
+
+.ad-ext-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--adext-border);
+}
+
+.ad-ext-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.ad-ext-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ad-ext-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--adext-border);
+    border-radius: 6px;
+    background: var(--adext-surface);
+    color: var(--adext-text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.ad-ext-btn:hover { background: #eef0f2; }
+
+.ad-ext-btn-primary {
+    background: var(--adext-accent);
+    border-color: var(--adext-accent);
+    color: #ffffff;
+}
+
+.ad-ext-btn-primary:hover { background: #1765cc; border-color: #1765cc; }
+
+.ad-ext-btn:disabled,
+.ad-ext-export:disabled,
+.ad-ext-remove:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.ad-ext-btn:focus-visible,
+.ad-ext-export:focus-visible,
+.ad-ext-remove:focus-visible {
+    outline: 2px solid var(--adext-accent);
+    outline-offset: 2px;
+}
+
+.ad-ext-note {
+    margin: 0;
+    padding: 12px 20px;
+    color: var(--adext-muted);
+    font-size: 14px;
+}
+
+.ad-ext-status {
+    margin: 0;
+    padding: 8px 20px;
+    min-height: 20px;
+    color: var(--adext-muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.ad-ext-status.is-error { color: var(--adext-danger); }
+
+.ad-ext-empty {
+    padding: 24px 20px;
+    color: var(--adext-muted);
+    font-size: 14px;
+}
+
+.ad-ext-empty[hidden] { display: none; }
+
+.ad-ext-list {
+    padding: 0 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ad-ext-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--adext-border);
+    border-radius: 8px;
+    background: var(--adext-surface);
+}
+
+.ad-ext-card-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ad-ext-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ad-ext-name {
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ad-ext-state {
+    padding: 2px 8px;
+    border: 1px solid var(--adext-border);
+    border-radius: 10px;
+    color: var(--adext-muted);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.ad-ext-state.is-loaded { border-color: var(--adext-ok); color: var(--adext-ok); }
+
+.ad-ext-meta {
+    margin-top: 4px;
+    color: var(--adext-muted);
+    font-size: 14px;
+}
+
+.ad-ext-path {
+    margin-top: 4px;
+    color: var(--adext-muted);
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ad-ext-card-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ad-ext-export {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--adext-border);
+    border-radius: 6px;
+    background: var(--adext-bg);
+    color: var(--adext-text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.ad-ext-export:hover { background: #eef0f2; }
+
+.ad-ext-remove {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--adext-border);
+    border-radius: 6px;
+    background: var(--adext-bg);
+    color: var(--adext-danger);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.ad-ext-remove:hover { background: #fce8e6; }
+
+.ad-ext-root {
+    padding: 0 20px 20px;
+    color: var(--adext-muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.ad-ext-root[hidden] { display: none; }
+
+/* Keep the title and all three header actions reachable when the manager is
+   narrowed (the window opens around 760px and can be resized to 375px). */
+@media (max-width: 760px) {
+    .ad-ext-header { align-items: flex-start; }
+    .ad-ext-header-actions { flex: 1 1 100%; }
+}
+
+@media (max-width: 480px) {
+    .ad-ext-header { flex-direction: column; align-items: stretch; }
+    .ad-ext-header-actions .ad-ext-btn { flex: 1 1 140px; }
+    .ad-ext-card { flex-direction: column; align-items: stretch; }
+    .ad-ext-card-actions button { flex: 1 1 140px; }
+    .ad-ext-export,
+    .ad-ext-remove { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

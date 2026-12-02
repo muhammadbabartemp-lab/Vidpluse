@@ -1,0 +1,20 @@
+const d = require('../MOTION-EXAMPLE-MUSK.json');
+const badViewer = /(viewer|gamer sitting|person at a computer desk|someone playing|watching a screen|living room bathed)/i;
+let issues = 0;
+d.scenes.forEach((s, i) => {
+    const ip = s.image_prompt || '';
+    const wc = ip.trim().split(/\s+/).length;
+    const termLens = (s.search_terms || []).map(t => t.trim().split(/\s+/).length);
+    const found = [];
+    if (!s.scene_number) found.push('NO_SCENE_NUMBER');
+    if (wc < 30 || wc > 60) found.push('IMAGE_PROMPT_WORDS=' + wc);
+    if (termLens.some(n => n < 2 || n > 4)) found.push('TERM_LEN=' + termLens.join(','));
+    if (badViewer.test(ip)) found.push('VIEWER_META');
+    if (!/no text|no watermarks/i.test(ip)) found.push('NO_TEXT_SUFFIX');
+    if (!/16:9|9:16|1:1/.test(ip)) found.push('NO_ASPECT');
+    if (/(symbolic|metaphor|represents|concept of)/i.test(ip)) found.push('ABSTRACT');
+    if (/Elon Musk: from/i.test((s.search_terms || []).join(' '))) found.push('AWKWARD_ANCHOR');
+    issues += found.length;
+    console.log((i + 1) + ' narr=' + String(s.narration || '').trim().split(/\s+/).length + 'w prompt=' + wc + 'w terms=' + JSON.stringify(termLens) + ' ' + (found.length ? 'ISSUES: ' + found.join(',') : 'OK'));
+});
+console.log('TOTAL_ISSUES=' + issues);

@@ -1,0 +1,1321 @@
+/* VidPulse — Settings & Antigravity accounts: scoped visual redesign.
+   Every selector below is confined to #view-settings / #view-antigravity. */
+
+:is(#view-settings, #view-antigravity) {
+    --sa-accent: var(--primary, #BEFF00);
+    --sa-bg: var(--bg-950, #07080A);
+    --sa-surface: var(--bg-900, #0B0C0F);
+    --sa-surface-2: var(--bg-800, #131418);
+    --sa-surface-3: var(--bg-700, #17181C);
+    --sa-line: var(--border, rgba(255, 255, 255, 0.08));
+    --sa-line-strong: var(--border-light, rgba(255, 255, 255, 0.14));
+    --sa-text: var(--text-primary, #EDEFF2);
+    --sa-text-2: var(--text-secondary, #A3A8B1);
+    --sa-muted: var(--text-secondary, #A3A8B1);
+    --sa-success: #10B981;
+    --sa-danger: #EF4444;
+    --sa-warning: #F59E0B;
+    --sa-r-8: 8px;
+    --sa-r-12: 12px;
+    --sa-r-16: 16px;
+    --sa-r-22: 22px;
+    background: var(--sa-bg);
+    color: var(--sa-text);
+}
+
+/* Reset — scoped to the wrapper subtree only */
+:is(#view-settings, #view-antigravity) .sa-wrap,
+:is(#view-settings, #view-antigravity) .sa-wrap *,
+:is(#view-settings, #view-antigravity) .sa-wrap *::before,
+:is(#view-settings, #view-antigravity) .sa-wrap *::after { box-sizing: border-box; }
+
+/* Layout shell */
+:is(#view-settings, #view-antigravity) .sa-wrap {
+    width: 100%; max-width: 1120px; min-width: 0;
+    margin: 0 auto; padding: 32px 24px 48px;
+}
+:is(#view-settings, #view-antigravity) .sa-page-head {
+    display: block; min-width: 0; margin-bottom: 24px;
+}
+:is(#view-settings, #view-antigravity) .sa-title {
+    margin: 0; font-size: 24px; line-height: 1.3; font-weight: 650;
+    letter-spacing: -0.02em; color: var(--sa-text); overflow-wrap: anywhere;
+}
+:is(#view-settings, #view-antigravity) .sa-subtitle {
+    margin: 8px 0 0; max-width: 720px; font-size: 14px; line-height: 1.55;
+    color: var(--sa-text-2); overflow-wrap: anywhere;
+}
+:is(#view-settings, #view-antigravity) .sa-status-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+    width: 100%; min-width: 0; margin: 16px 0 24px; padding: 12px 16px;
+    border: 1px solid var(--sa-line); border-radius: var(--sa-r-12);
+    background: var(--sa-surface);
+}
+:is(#view-settings, #view-antigravity) .sa-settings-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
+    width: 100%; max-width: 760px; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-account-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px; width: 100%; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-model-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px; width: 100%; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-section { display: grid; gap: 16px; min-width: 0; }
+:is(#view-settings, #view-antigravity) .sa-section + .sa-section {
+    padding-top: 24px; border-top: 1px solid var(--sa-line);
+}
+:is(#view-settings, #view-antigravity) .sa-divider {
+    width: 100%; height: 1px; margin: 16px 0; border: 0; background: var(--sa-line);
+}
+
+/* Cards */
+:is(#view-settings, #view-antigravity) .sa-card {
+    display: flex; flex-direction: column; gap: 16px;
+    width: 100%; min-width: 0; padding: 24px;
+    border: 1px solid var(--sa-line); border-radius: var(--sa-r-16);
+    background: var(--sa-surface);
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+:is(#view-settings, #view-antigravity) .sa-card:hover {
+    border-color: var(--sa-line-strong); background: var(--sa-surface-2);
+}
+:is(#view-settings, #view-antigravity) .sa-card-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px 16px; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-card-title {
+    margin: 0; font-size: 16px; line-height: 1.4; font-weight: 650;
+    color: var(--sa-text); overflow-wrap: anywhere;
+}
+:is(#view-settings, #view-antigravity) .sa-card-desc {
+    margin: 0; font-size: 14px; line-height: 1.55;
+    color: var(--sa-text-2); overflow-wrap: anywhere;
+}
+/* Fields and controls */
+:is(#view-settings, #view-antigravity) .sa-field { display: grid; gap: 8px; min-width: 0; }
+:is(#view-settings, #view-antigravity) .sa-label {
+    font-size: 14px; font-weight: 600; color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .sa-control {
+    width: 100%; min-width: 0; min-height: 40px; padding: 9px 12px;
+    border: 1px solid var(--sa-line); border-radius: var(--sa-r-8);
+    background: var(--sa-surface-3); color: var(--sa-text);
+    font: inherit; font-size: 14px; line-height: 1.4;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+:is(#view-settings, #view-antigravity) .sa-control::placeholder { color: var(--sa-muted); }
+:is(#view-settings, #view-antigravity) .sa-control:hover {
+    border-color: var(--sa-line-strong); background: var(--sa-surface-2);
+}
+:is(#view-settings, #view-antigravity) .sa-control:focus-visible {
+    outline: 2px solid var(--sa-accent); outline-offset: 2px;
+    border-color: var(--sa-accent);
+}
+:is(#view-settings, #view-antigravity) .sa-control:disabled {
+    opacity: 0.45; cursor: not-allowed; transform: none;
+}
+:is(#view-settings, #view-antigravity) textarea.sa-control {
+    min-height: 88px; resize: vertical;
+}
+:is(#view-settings, #view-antigravity) select.sa-control { padding-right: 32px; }
+:is(#view-settings, #view-antigravity) .sa-hint {
+    display: block; min-width: 0; font-size: 14px; line-height: 1.55;
+    color: var(--sa-text-2); overflow-wrap: anywhere;
+}
+:is(#view-settings, #view-antigravity) .sa-status {
+    display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+    padding: 0; border: 0; font-size: 14px; line-height: 1.4;
+    color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .sa-status:not(:empty) {
+    min-height: 24px; padding: 4px 8px; border: 1px solid var(--sa-line);
+    border-radius: var(--sa-r-8); background: var(--sa-surface-3);
+}
+:is(#view-settings, #view-antigravity) .sa-status:empty {
+    display: none; min-height: 0; padding: 0; border: 0;
+}
+
+/* Actions and buttons */
+:is(#view-settings, #view-antigravity) .sa-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-primary,
+:is(#view-settings, #view-antigravity) .sa-secondary,
+:is(#view-settings, #view-antigravity) .sa-icon-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 8px 16px;
+    border: 1px solid transparent; border-radius: var(--sa-r-8);
+    font: inherit; font-size: 14px; font-weight: 650; line-height: 1.4;
+    white-space: nowrap; cursor: pointer; box-shadow: none !important;
+    transition: background-color 150ms ease, border-color 150ms ease,
+                color 150ms ease, transform 150ms ease;
+}
+:is(#view-settings, #view-antigravity) .btn,
+:is(#view-settings, #view-antigravity) .sa-primary,
+:is(#view-settings, #view-antigravity) .sa-secondary,
+:is(#view-settings, #view-antigravity) .sa-icon-btn { box-shadow: none !important; }
+:is(#view-settings, #view-antigravity) .sa-primary {
+    background: var(--sa-accent); border-color: var(--sa-accent); color: #0A0C08;
+}
+:is(#view-settings, #view-antigravity) .sa-primary:hover {
+    background: color-mix(in srgb, var(--sa-accent) 86%, #000);
+    border-color: color-mix(in srgb, var(--sa-accent) 86%, #000);
+}
+:is(#view-settings, #view-antigravity) .sa-secondary {
+    background: var(--sa-surface-2); border-color: var(--sa-line); color: var(--sa-text);
+}
+:is(#view-settings, #view-antigravity) .sa-secondary:hover {
+    background: var(--sa-surface-3); border-color: var(--sa-line-strong);
+}
+:is(#view-settings, #view-antigravity) .sa-icon-btn {
+    width: 40px; height: 40px; min-height: 40px; padding: 0;
+    background: transparent; border-color: var(--sa-line); color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .sa-icon-btn:hover {
+    background: var(--sa-surface-3); border-color: var(--sa-line-strong);
+    color: var(--sa-text);
+}
+:is(#view-settings, #view-antigravity) .sa-primary:active,
+:is(#view-settings, #view-antigravity) .sa-secondary:active,
+:is(#view-settings, #view-antigravity) .sa-icon-btn:active { transform: translateY(1px); }
+:is(#view-settings, #view-antigravity) .sa-primary:focus-visible,
+:is(#view-settings, #view-antigravity) .sa-secondary:focus-visible,
+:is(#view-settings, #view-antigravity) .sa-icon-btn:focus-visible {
+    outline: 2px solid var(--sa-accent); outline-offset: 2px;
+}
+:is(#view-settings, #view-antigravity) .sa-primary:disabled,
+:is(#view-settings, #view-antigravity) .sa-secondary:disabled,
+:is(#view-settings, #view-antigravity) .sa-icon-btn:disabled {
+    opacity: 0.45; cursor: not-allowed; transform: none;
+}
+:is(#view-settings, #view-antigravity) .sa-icon-btn svg {
+    width: 18px; height: 18px; stroke-width: 1.75; flex: none;
+}
+
+/* Account rows */
+:is(#view-settings, #view-antigravity) .sa-avatar {
+    display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+    border: 1px solid var(--sa-line); border-radius: 50%;
+    background: var(--sa-surface-3); color: var(--sa-text-2);
+    font-size: 14px; font-weight: 650; overflow: hidden;
+}
+:is(#view-settings, #view-antigravity) .sa-avatar img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+:is(#view-settings, #view-antigravity) .sa-row {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; min-width: 0; padding: 12px 16px;
+    border: 1px solid var(--sa-line); border-radius: var(--sa-r-12);
+    background: var(--sa-surface-2);
+}
+:is(#view-settings, #view-antigravity) .sa-row-main {
+    display: grid; gap: 4px; flex: 1 1 auto; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-row-meta {
+    min-width: 0; font-size: 14px; line-height: 1.5;
+    color: var(--sa-text-2); overflow-wrap: anywhere;
+}
+:is(#view-settings, #view-antigravity) .sa-row-actions {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px; flex: none;
+}
+:is(#view-settings, #view-antigravity) .sa-ag-test-status {
+    flex: 1 1 100%; min-width: 0; font-size: 13px; overflow-wrap: anywhere;
+}
+:is(#view-settings, #view-antigravity) .sa-ag-test-btn[disabled] {
+    opacity: 0.7; cursor: wait;
+}
+:is(#view-settings, #view-antigravity) .sa-empty {
+    padding: 32px 16px; text-align: center; font-size: 14px; line-height: 1.55;
+    color: var(--sa-text-2); border: 1px dashed var(--sa-line);
+    border-radius: var(--sa-r-12); background: var(--sa-surface);
+}
+:is(#view-settings, #view-antigravity) .sa-offline {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0;
+    padding: 8px 12px; font-size: 14px; font-weight: 600;
+    color: var(--sa-warning);
+    border: 1px solid color-mix(in srgb, var(--sa-warning) 30%, transparent);
+    border-radius: var(--sa-r-8);
+    background: color-mix(in srgb, var(--sa-warning) 8%, var(--sa-surface));
+}
+
+/* Switches and sliders */
+:is(#view-settings, #view-antigravity) .sa-switch-row {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px; min-width: 0; padding: 12px 0;
+}
+:is(#view-settings, #view-antigravity) .sa-switch {
+    position: relative; display: inline-flex; flex: none;
+    width: 44px; height: 24px; margin: 0; cursor: pointer;
+}
+:is(#view-settings, #view-antigravity) .sa-switch input {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    margin: 0; opacity: 0; cursor: pointer; z-index: 1;
+}
+:is(#view-settings, #view-antigravity) .sa-slider {
+    position: absolute; inset: 0; pointer-events: none;
+    border: 1px solid var(--sa-line); border-radius: var(--sa-r-22);
+    background: var(--sa-surface-3);
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+:is(#view-settings, #view-antigravity) .sa-slider::before {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--sa-text-2);
+    transition: transform 150ms ease, background-color 150ms ease;
+}
+:is(#view-settings, #view-antigravity) .sa-switch input:checked + .sa-slider {
+    background: var(--sa-accent); border-color: var(--sa-accent);
+}
+:is(#view-settings, #view-antigravity) .sa-switch input:checked + .sa-slider::before {
+    transform: translateX(20px); background: #0A0C08;
+}
+:is(#view-settings, #view-antigravity) .sa-switch input:focus-visible + .sa-slider {
+    outline: 2px solid var(--sa-accent); outline-offset: 2px;
+}
+:is(#view-settings, #view-antigravity) .sa-switch input:disabled + .sa-slider { opacity: 0.45; }
+:is(#view-settings, #view-antigravity) input[type="range"].sa-slider {
+    position: static; inset: auto; width: 100%; height: 24px;
+    appearance: none; border: 0; background: transparent; pointer-events: auto;
+}
+:is(#view-settings, #view-antigravity) input[type="range"].sa-slider::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 999px; background: var(--sa-surface-3);
+}
+:is(#view-settings, #view-antigravity) input[type="range"].sa-slider::-webkit-slider-thumb {
+    appearance: none; width: 16px; height: 16px; margin-top: -6px;
+    border: 0; border-radius: 50%; background: var(--sa-accent);
+}
+:is(#view-settings, #view-antigravity) input[type="range"].sa-slider:focus-visible {
+    outline: 2px solid var(--sa-accent); outline-offset: 2px;
+}
+
+/* Status text, badges, semantic states */
+:is(#view-settings, #view-antigravity) .sa-save-status {
+    display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+    font-size: 14px; line-height: 1.4; color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .sa-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 8px; border: 1px solid var(--sa-line);
+    border-radius: var(--sa-r-22); background: var(--sa-surface-3);
+    color: var(--sa-text-2); font-size: 12px; font-weight: 650;
+    line-height: 1.4; white-space: nowrap;
+}
+:is(#view-settings, #view-antigravity) .sa-badge-success {
+    color: var(--sa-success);
+    border-color: color-mix(in srgb, var(--sa-success) 32%, transparent);
+    background: color-mix(in srgb, var(--sa-success) 10%, var(--sa-surface));
+}
+:is(#view-settings, #view-antigravity) .sa-badge-danger {
+    color: var(--sa-danger);
+    border-color: color-mix(in srgb, var(--sa-danger) 32%, transparent);
+    background: color-mix(in srgb, var(--sa-danger) 10%, var(--sa-surface));
+}
+:is(#view-settings, #view-antigravity) .sa-status.is-ok,
+:is(#view-settings, #view-antigravity) .sa-save-status.is-ok,
+:is(#view-settings, #view-antigravity) .sa-badge.is-ok { color: var(--sa-success); }
+:is(#view-settings, #view-antigravity) .sa-status.is-error,
+:is(#view-settings, #view-antigravity) .sa-save-status.is-error,
+:is(#view-settings, #view-antigravity) .sa-badge.is-error { color: var(--sa-danger); }
+:is(#view-settings, #view-antigravity) .sa-status.is-ok:not(:empty) {
+    border-color: color-mix(in srgb, var(--sa-success) 30%, transparent);
+    background: color-mix(in srgb, var(--sa-success) 8%, var(--sa-surface));
+}
+:is(#view-settings, #view-antigravity) .sa-status.is-error:not(:empty) {
+    border-color: color-mix(in srgb, var(--sa-danger) 30%, transparent);
+    background: color-mix(in srgb, var(--sa-danger) 8%, var(--sa-surface));
+}
+
+/* Neutralize the legacy injected antigravity styles (they use !important). */
+:is(#view-settings, #view-antigravity) .ag-select-field {
+    width: 100% !important; min-width: 0 !important; min-height: 40px !important;
+    padding: 9px 12px !important;
+    border: 1px solid var(--sa-line) !important;
+    border-radius: var(--sa-r-8) !important;
+    background-color: var(--sa-surface-3) !important;
+    background-image: none !important; box-shadow: none !important;
+    color: var(--sa-text) !important; font: inherit !important;
+    font-size: 14px !important; font-weight: 500 !important;
+    appearance: auto !important;
+    transition: border-color 150ms ease, background-color 150ms ease !important;
+}
+:is(#view-settings, #view-antigravity) .ag-select-field:hover {
+    border-color: var(--sa-line-strong) !important;
+    background-color: var(--sa-surface-2) !important;
+}
+:is(#view-settings, #view-antigravity) .ag-select-field:focus,
+:is(#view-settings, #view-antigravity) .ag-select-field:focus-visible {
+    border-color: var(--sa-accent) !important; box-shadow: none !important;
+    outline: 2px solid var(--sa-accent) !important; outline-offset: 2px !important;
+    background-color: var(--sa-surface-2) !important;
+}
+:is(#view-settings, #view-antigravity) .ag-select-field option {
+    background-color: var(--sa-surface-3) !important;
+    color: var(--sa-text) !important; padding: 8px 12px !important;
+}
+:is(#view-settings, #view-antigravity) .ag-switch {
+    position: relative !important; display: inline-flex !important;
+    width: 44px !important; height: 24px !important;
+    min-height: 0 !important; margin: 0 !important; flex: none !important;
+}
+:is(#view-settings, #view-antigravity) .ag-switch input {
+    position: absolute !important; inset: 0 !important;
+    width: 100% !important; height: 100% !important; margin: 0 !important;
+    opacity: 0 !important; cursor: pointer !important; z-index: 1 !important;
+}
+:is(#view-settings, #view-antigravity) .ag-switch .ag-slider {
+    background-color: var(--sa-surface-3) !important;
+    border-color: var(--sa-line) !important;
+    border-radius: var(--sa-r-22) !important; box-shadow: none !important;
+}
+:is(#view-settings, #view-antigravity) .ag-switch .ag-slider::before {
+    background-color: var(--sa-text-2) !important;
+}
+:is(#view-settings, #view-antigravity) .ag-switch input:checked + .ag-slider {
+    background-color: var(--sa-accent) !important;
+    border-color: var(--sa-accent) !important; box-shadow: none !important;
+}
+:is(#view-settings, #view-antigravity) .ag-switch input:checked + .ag-slider::before {
+    background-color: #0A0C08 !important; transform: translateX(20px) !important;
+}
+:is(#view-settings, #view-antigravity) .ag-switch input:focus-visible + .ag-slider {
+    outline: 2px solid var(--sa-accent) !important; outline-offset: 2px !important;
+}
+/* Legacy inline grids with fixed minmax() floors must never exceed the viewport. */
+:is(#view-settings, #view-antigravity) [style*="minmax("]:not(.sa-grid):not(.sa-account-grid):not(.sa-model-grid) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    :is(#view-settings, #view-antigravity) .sa-wrap { padding: 24px 16px 32px; }
+    :is(#view-settings, #view-antigravity) .sa-page-head,
+    :is(#view-settings, #view-antigravity) .sa-card-head,
+    :is(#view-settings, #view-antigravity) .sa-actions,
+    :is(#view-settings, #view-antigravity) .sa-row-actions,
+    :is(#view-settings, #view-antigravity) .sa-switch-row,
+    :is(#view-settings, #view-antigravity) .sa-status-strip { flex-wrap: wrap; }
+    :is(#view-settings, #view-antigravity) .sa-grid,
+    :is(#view-settings, #view-antigravity) .sa-account-grid,
+    :is(#view-settings, #view-antigravity) .sa-model-grid { grid-template-columns: minmax(0, 1fr); }
+    :is(#view-settings, #view-antigravity) [style*="minmax("]:not(.sa-grid):not(.sa-account-grid):not(.sa-model-grid) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    :is(#view-settings, #view-antigravity) .sa-wrap {
+        max-width: none; padding: 16px 12px 32px; min-width: 0;
+    }
+    :is(#view-settings, #view-antigravity) .sa-page-head {
+        gap: 12px; margin-bottom: 16px;
+    }
+    :is(#view-settings, #view-antigravity) .sa-title { font-size: 20px; }
+    :is(#view-settings, #view-antigravity) .sa-subtitle,
+    :is(#view-settings, #view-antigravity) .sa-card-desc,
+    :is(#view-settings, #view-antigravity) .sa-hint,
+    :is(#view-settings, #view-antigravity) .sa-row-meta { font-size: 14px; }
+    :is(#view-settings, #view-antigravity) .sa-card {
+        width: 100%; min-width: 0; padding: 16px; border-radius: var(--sa-r-12);
+    }
+    :is(#view-settings, #view-antigravity) .sa-grid,
+    :is(#view-settings, #view-antigravity) .sa-account-grid,
+    :is(#view-settings, #view-antigravity) .sa-model-grid {
+        grid-template-columns: minmax(0, 1fr); gap: 12px;
+    }
+    :is(#view-settings, #view-antigravity) .sa-primary,
+    :is(#view-settings, #view-antigravity) .sa-secondary {
+        min-height: 44px; flex: 1 1 auto;
+    }
+    :is(#view-settings, #view-antigravity) .sa-icon-btn {
+        width: 44px; height: 44px; min-height: 44px; flex: none; padding: 0;
+    }
+    :is(#view-settings, #view-antigravity) .sa-control { min-height: 44px; }
+    :is(#view-settings, #view-antigravity) .ag-select-field {
+        min-height: 44px !important; font-size: 14px !important;
+    }
+    :is(#view-settings, #view-antigravity) .sa-status-strip {
+        flex-direction: column; align-items: stretch; gap: 8px; width: 100%;
+    }
+    :is(#view-settings, #view-antigravity) .sa-status,
+    :is(#view-settings, #view-antigravity) .sa-badge,
+    :is(#view-settings, #view-antigravity) .sa-save-status { align-self: flex-start; }
+    :is(#view-settings, #view-antigravity) .sa-row {
+        flex-wrap: wrap; padding: 12px; min-width: 0;
+    }
+    :is(#view-settings, #view-antigravity) .sa-row-actions {
+        width: 100%; min-width: 0;
+    }
+    :is(#view-settings, #view-antigravity) .sa-field,
+    :is(#view-settings, #view-antigravity) .sa-row-main,
+    :is(#view-settings, #view-antigravity) .sa-card-head,
+    :is(#view-settings, #view-antigravity) .sa-actions { min-width: 0; }
+    :is(#view-settings, #view-antigravity) .sa-title,
+    :is(#view-settings, #view-antigravity) .sa-card-title,
+    :is(#view-settings, #view-antigravity) .sa-subtitle,
+    :is(#view-settings, #view-antigravity) .sa-card-desc,
+    :is(#view-settings, #view-antigravity) .sa-hint,
+    :is(#view-settings, #view-antigravity) .sa-row-meta {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Keep the shared app header calm on these two views at phone width. */
+@media (max-width: 560px) {
+    body:has(#view-settings[style*="block"]),
+    body:has(#view-antigravity[style*="block"]) {
+        --sa-header-compact: 1;
+    }
+    body:has(#view-settings[style*="block"]) .app-header .header-title,
+    body:has(#view-antigravity[style*="block"]) .app-header .header-title {
+        font-size: 0.85rem !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    body:has(#view-antigravity[style*="block"]) .app-header .header-title {
+        font-size: 0 !important;
+        text-overflow: clip !important;
+    }
+    body:has(#view-antigravity[style*="block"]) .app-header .header-title::after {
+        content: attr(data-short-title);
+        font-size: 0.85rem !important;
+        font-weight: 650 !important;
+        color: inherit !important;
+        white-space: nowrap !important;
+    }
+    body:has(#view-settings[style*="block"]) [data-license-pill],
+    body:has(#view-antigravity[style*="block"]) [data-license-pill] {
+        font-size: 0.68rem !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* Structural helpers emitted by the account cards */
+:is(#view-settings, #view-antigravity) .sa-page-head-main,
+:is(#view-settings, #view-antigravity) .sa-card-head-main {
+    flex: 1 1 auto; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-card-body,
+:is(#view-settings, #view-antigravity) .sa-row-list {
+    display: grid; gap: 12px; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-empty-title {
+    margin: 8px 0 0; font-size: 16px; font-weight: 650; color: var(--sa-text);
+}
+:is(#view-settings, #view-antigravity) .sa-row-name {
+    font-size: 14px; font-weight: 650; color: var(--sa-text); overflow-wrap: anywhere;
+}
+:is(#view-settings, #view-antigravity) .sa-row-sub {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    min-width: 0; font-size: 14px; color: var(--sa-text-2);
+    overflow-wrap: anywhere; word-break: break-word;
+}
+:is(#view-settings, #view-antigravity) .sa-login-banner {
+    padding: 12px 16px; border: 1px solid var(--sa-line-strong);
+    border-radius: var(--sa-r-12); background: var(--sa-surface-2);
+    color: var(--sa-text-2); font-size: 14px;
+}
+:is(#view-settings, #view-antigravity) .sa-grid-voice { margin-top: 16px; }
+
+@media (max-width: 560px) {
+    :is(#view-settings, #view-antigravity) .sa-switch {
+        height: 44px !important; min-height: 44px !important; align-items: center !important;
+    }
+    :is(#view-settings, #view-antigravity) .sa-slider {
+        top: 10px !important; bottom: auto !important;
+    }
+}
+
+/* ============================================================
+   ROUND 23 — VISUAL POLISH (append-only; scoped)
+   A) Create Video title field
+   B) Connected Accounts layout
+   C) Settings video-quality compact grid
+   ============================================================ */
+
+/* A) Create Video — title field.
+   The --sa-* aliases above are scoped to #view-settings/#view-antigravity only,
+   so mirror them here (same values, same sources) for this Create Video group. */
+#group-script-input {
+    --sa-accent: var(--primary, #BEFF00);
+    --sa-line: var(--border, rgba(255, 255, 255, 0.08));
+    --sa-line-strong: var(--border-light, rgba(255, 255, 255, 0.14));
+    --sa-text: var(--text-primary, #EDEFF2);
+    --sa-text-2: var(--text-secondary, #A3A8B1);
+    --sa-surface-3: var(--bg-700, #17181C);
+    --sa-r-8: 8px;
+}
+#video-title-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--sa-text);
+    background: var(--sa-surface-3);
+    border: 1px solid var(--sa-line);
+    border-radius: var(--sa-r-8);
+    outline: none;
+    appearance: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+#video-title-input::placeholder { color: var(--sa-text-2); }
+#video-title-input:hover { border-color: var(--sa-line-strong); }
+#video-title-input:focus-visible {
+    outline: 2px solid var(--sa-accent);
+    outline-offset: 2px;
+    border-color: var(--sa-accent);
+}
+#video-title-input:disabled { opacity: 0.45; cursor: not-allowed; }
+/* Only the two inline colors called out in the contract are overridden. */
+#group-script-input .form-label[for="video-title-input"] span {
+    color: var(--sa-text-2) !important;
+}
+#group-script-input .input-tip-hint i { color: var(--sa-accent) !important; }
+
+/* B) Connected Accounts — everything confined to #view-antigravity. */
+#view-antigravity .sa-wrap {
+    max-width: 1280px;
+    padding: 24px 24px 32px;
+}
+#view-antigravity .ca-page-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 16px;
+}
+#view-antigravity .ca-page-head .sa-status-strip {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    align-self: center;
+    gap: 8px;
+}
+#view-antigravity .ca-account-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+#view-antigravity .ca-account-grid .sa-card {
+    padding: 16px;
+    gap: 12px;
+}
+#view-antigravity .ca-account-grid .sa-card-head { gap: 8px; }
+#view-antigravity .ca-account-grid .sa-card-desc { line-height: 1.4; }
+#view-antigravity .ca-account-grid .sa-empty {
+    padding: 16px 12px;
+    gap: 8px;
+}
+#view-antigravity .ca-account-grid .sa-empty i { width: 20px; height: 20px; }
+#view-antigravity .ca-account-grid .sa-row {
+    min-height: 56px;
+    padding: 8px 12px;
+}
+#view-antigravity .ca-account-grid .sa-avatar { width: 32px; height: 32px; }
+#view-antigravity .ca-account-grid .sa-icon-btn {
+    width: 40px; height: 40px; min-height: 40px;
+}
+#view-antigravity .ca-advanced {
+    border: 1px solid var(--sa-line);
+    border-radius: var(--sa-r-16);
+    background: var(--sa-surface);
+}
+#view-antigravity .ca-disclosure-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--sa-text);
+    transition: background-color 150ms ease, color 150ms ease;
+}
+#view-antigravity .ca-disclosure-summary::-webkit-details-marker { display: none; }
+#view-antigravity .ca-disclosure-summary::after {
+    content: '+';
+    flex: none;
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--sa-text-2);
+}
+#view-antigravity details[open] .ca-disclosure-summary::after,
+#view-antigravity .ca-advanced[open] .ca-disclosure-summary::after { content: '\2212'; }
+#view-antigravity .ca-disclosure-summary:hover { background: var(--sa-surface-2); }
+#view-antigravity .ca-disclosure-summary:focus-visible {
+    outline: 2px solid var(--sa-accent);
+    outline-offset: 2px;
+}
+#view-antigravity .ca-advanced-body {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+}
+#view-antigravity .ca-advanced-body .sa-grid-voice { margin-top: 0; }
+
+@media (max-width: 900px) {
+    #view-antigravity .ca-page-head { grid-template-columns: minmax(0, 1fr); }
+    #view-antigravity .ca-page-head .sa-status-strip { flex-wrap: wrap; }
+    #view-antigravity .ca-account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    /* Preserve the compact phone padding against the wider desktop wrapper. */
+    #view-antigravity .sa-wrap { max-width: none; padding: 16px 12px 32px; }
+    #view-antigravity .ca-account-grid { grid-template-columns: minmax(0, 1fr); }
+    #view-antigravity .ca-account-grid .sa-icon-btn {
+        width: 44px; height: 44px; min-height: 44px;
+    }
+    /* Keep the 44px touch target without collapsing the switch track. */
+    #view-antigravity .sa-switch {
+        width: 44px; height: 44px; min-height: 44px;
+    }
+    #view-antigravity .sa-slider,
+    #view-settings .sa-slider {
+        inset: 9px 0;
+        top: 9px !important; bottom: 9px !important; left: 0; right: 0;
+        height: auto; border-radius: var(--sa-r-22);
+    }
+    #view-antigravity .sa-slider::before,
+    #view-settings .sa-slider::before {
+        top: 2px; left: 2px; width: 20px; height: 20px;
+    }
+    #view-antigravity .sa-switch input:checked + .sa-slider::before,
+    #view-settings .sa-switch input:checked + .sa-slider::before {
+        transform: translateX(20px);
+    }
+}
+
+/* C) Settings — compact Video Quality card.
+   Flatten the three .sa-field boxes so the hint cannot stretch the selects. */
+#view-settings .sa-settings-grid > .sa-card:first-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        "head head head"
+        "resLabel fpsLabel kbpsLabel"
+        "res fps kbps"
+        "hint hint hint"
+        "status status actions";
+    gap: 4px 12px;
+    padding: 12px;
+    align-content: start;
+}
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-field { display: contents; }
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-card-head {
+    grid-area: head;
+    display: grid;
+    gap: 4px;
+    align-items: start;
+    justify-items: start;
+    text-align: left;
+    min-width: 0;
+}
+#view-settings .sa-settings-grid > .sa-card:first-child label[for="video-settings-resolution"] { grid-area: resLabel; }
+#view-settings .sa-settings-grid > .sa-card:first-child label[for="video-settings-fps"] { grid-area: fpsLabel; }
+#view-settings .sa-settings-grid > .sa-card:first-child label[for="video-settings-kbps"] { grid-area: kbpsLabel; }
+#view-settings .sa-settings-grid > .sa-card:first-child #video-settings-resolution { grid-area: res; }
+#view-settings .sa-settings-grid > .sa-card:first-child #video-settings-fps { grid-area: fps; }
+#view-settings .sa-settings-grid > .sa-card:first-child #video-settings-kbps { grid-area: kbps; }
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-hint {
+    grid-area: hint;
+    font-size: 14px;
+    line-height: 1.4;
+    margin-top: 4px;
+}
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-status { grid-area: status; margin-top: 4px; }
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-actions {
+    grid-area: actions;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+@media (max-width: 560px) {
+    #view-settings .sa-settings-grid > .sa-card:first-child {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "head head"
+            "resLabel fpsLabel"
+            "res fps"
+            "kbpsLabel kbpsLabel"
+            "kbps kbps"
+            "hint hint"
+            "status status"
+            "actions actions";
+        padding: 12px;
+        gap: 4px 8px;
+    }
+    #view-settings .sa-settings-grid > .sa-card:first-child label[for="video-settings-kbps"] { margin-top: 4px; }
+    #view-settings .sa-settings-grid > .sa-card:first-child .sa-card-desc { display: none; }
+    #view-settings .sa-settings-grid > .sa-card:first-child .sa-control { min-height: 44px; }
+    #view-settings .sa-settings-grid > .sa-card:first-child .sa-actions .sa-primary { width: 100%; }
+}
+
+/* ============================================================
+   A-Z BUG AUDIT FIXES — CSS-only overrides (append-only).
+   The inline <style id="wizard-steps-layout"> in index.html is parsed
+   AFTER every external stylesheet, so the overrides below are anchored
+   to IDs / :root and use !important where that inline sheet would
+   otherwise win on source order. Round 23 rules above are untouched.
+   ============================================================ */
+
+/* UI-148 — completed wizard step title/number.
+   style.css:930 paints the completed title with var(--success) #10B981
+   while the active step uses lime. Neutralize completed step text to
+   the primary text token so lime marks the active/valid state only. */
+:root #wizard-stepper .wizard-step-item.completed .wizard-step-title,
+:root #wizard-stepper .wizard-step-item.completed .step-title-full,
+:root #wizard-stepper .wizard-step-item.completed .step-title-short,
+:root #wizard-stepper .wizard-step-item.completed .wizard-step-badge {
+    color: var(--text-primary, #EDEFF2) !important;
+}
+
+/* UI-156 — five equal visual-source tiles.
+   index.html:576 forces repeat(3, minmax(0,1fr)) with !important and its
+   @container branches can leave an orphan 3+1 / 3+2 row. The extra
+   [data-multi="1"] attribute raises specificity above that inline
+   selector; minmax(0,1fr) keeps every tile inside its column track. */
+:root #wizard-step-3 #visual-source-cards.wz-source-grid[data-multi="1"] {
+    display: grid !important;
+    grid-auto-flow: row !important;
+    grid-auto-columns: auto !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+}
+:root #wizard-step-3 #visual-source-cards.wz-source-grid[data-multi="1"] > .visual-source-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+@media (max-width: 900px) {
+    :root #wizard-step-3 #visual-source-cards.wz-source-grid[data-multi="1"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 560px) {
+    :root #wizard-step-3 #visual-source-cards.wz-source-grid[data-multi="1"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* UI-157 — camera-motion chips: a 4-column equal grid (2 columns on
+   phones) instead of ragged inline-flex wrapping. #motion-chips is the
+   audit hook; #anim-picker is the live DOM id populated by dashboard.js,
+   so both are covered. :root raises specificity above the inline
+   `#wizard-step-3 #anim-picker` display:flex !important rule. */
+:root #wizard-step-3 #motion-chips,
+:root #wizard-step-3 #anim-picker {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+:root #wizard-step-3 #motion-chips > button,
+:root #wizard-step-3 #anim-picker > button,
+:root #wizard-step-3 #motion-chips > .mfx-card,
+:root #wizard-step-3 #anim-picker > .mfx-card {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+@media (max-width: 560px) {
+    :root #wizard-step-3 #motion-chips,
+    :root #wizard-step-3 #anim-picker {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* UI-161 — explicit 2px lime focus rings with 2px offset on the three
+   legacy interactive card classes that previously had none. */
+:root #wizard-step-3 #visual-source-cards .visual-source-btn:focus-visible,
+:root #wizard-step-3 .visual-pacing-chips .btn-pacing-chip:focus-visible,
+:root #wizard-step-3 .ai-style-grid .ai-style-card:focus-visible {
+    outline: 2px solid var(--primary, #BEFF00) !important;
+    outline-offset: 2px !important;
+}
+
+/* UI-219 — inherited 11-12px secondary copy raised to 14px where it is
+   body/help text. Purely numeric step/group badges (.wizard-step-badge,
+   .wz-num) are intentionally compact and deliberately stay small. */
+:root .wz-label,
+:root .form-label.wz-label,
+:root .wz-label-value,
+:root .wz-note,
+:root .wz-group-hint,
+:root .vsb-desc,
+:root #visual-source-note {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+}
+/* "Step 3 of 4" is an inline-styled span in the sticky nav footer. */
+:root .wizard-step-pane > .wizard-nav-footer > span[style*="font-size:0.8rem"] {
+    font-size: 14px !important;
+}
+
+/* ============================================================
+   ROUND 29 — Settings / Accounts fixes (append-only; scoped)
+   A) Video Quality: smaller heading + one compact GPU switch row.
+   B) Connect Accounts: Groq API key card.
+   ============================================================ */
+
+/* A) The shared .sa-card-title is 16px/650; only the Video Quality card
+   uses the compact 14px/600 treatment required by the round-29 contract. */
+#view-settings .sa-settings-grid > .sa-card:first-child .vq-compact-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+/* Insert the GPU row into the existing compact grid. The tighter padding
+   and row gap keep the measured card height inside the harness ceiling. */
+#view-settings .sa-settings-grid > .sa-card:first-child {
+    grid-template-areas:
+        "head head head"
+        "resLabel fpsLabel kbpsLabel"
+        "res fps kbps"
+        "hint hint hint"
+        "gpu gpu gpu"
+        "status status actions";
+    padding: 10px 12px;
+    row-gap: 2px;
+}
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-gpu-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    grid-area: gpu;
+    min-width: 0;
+    margin-top: 2px;
+}
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-gpu-field .sa-label {
+    white-space: nowrap;
+}
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-gpu-field .sa-hint {
+    flex: 1 1 320px;
+    margin: 0;
+    line-height: 1.35;
+}
+#view-settings #video-gpu-enabled:focus-visible + .sa-slider {
+    outline: 2px solid var(--sa-accent);
+    outline-offset: 2px;
+}
+
+/* B) Groq key card inside the Connect Accounts grid. Only the masked
+   status is ever rendered by the controller; no gradients or glows here. */
+#view-antigravity #groq-key-card { min-width: 0; }
+#view-antigravity #groq-key-card .sa-card-head { align-items: center; }
+#view-antigravity #groq-key-card .sa-card-title { font-size: 16px; font-weight: 650; }
+#view-antigravity #groq-key-card .sa-card-body { gap: 12px; }
+#view-antigravity #groq-api-key-input {
+    min-height: 40px;
+    font-family: var(--font-mono, monospace);
+    letter-spacing: 0.02em;
+}
+#view-antigravity #groq-key-card .sa-status { min-height: 24px; }
+#view-antigravity #groq-key-save,
+#view-antigravity #groq-key-clear,
+    #view-antigravity #groq-key-test { min-height: 40px; }
+#view-antigravity #groq-key-card :focus-visible {
+    outline: 2px solid var(--sa-accent);
+    outline-offset: 2px;
+}
+
+/* 1440px — desktop: single compact row for the GPU switch. */
+@media (min-width: 1201px) {
+    #view-settings .sa-settings-grid > .sa-card:first-child .sa-gpu-field {
+        flex-wrap: nowrap;
+    }
+    #view-antigravity #groq-key-card .sa-card-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* 768px — tablet: keep inputs and buttons at 44px touch targets. */
+@media (min-width: 561px) and (max-width: 1200px) {
+    /* 44px belongs to the visible switch label, not the hidden absolute input. */
+    #view-settings .sa-switch {
+        width: 44px; height: 44px; min-height: 44px; align-items: center;
+    }
+    #view-settings .sa-slider {
+        inset: 9px 0; top: 9px !important; bottom: 9px !important; height: auto;
+    }
+    #view-antigravity #groq-api-key-input,
+    #view-antigravity #groq-key-save,
+    #view-antigravity #groq-key-clear,
+    #view-antigravity #groq-key-test {
+        min-height: 44px;
+    }
+    #view-antigravity #groq-key-card .sa-actions {
+        width: 100%;
+    }
+}
+
+/* 375px — phone: stack the GPU hint under its switch, preserve 44px
+   targets on the switch and both Groq buttons. */
+@media (max-width: 560px) {
+    #view-settings .sa-settings-grid > .sa-card:first-child {
+        grid-template-areas:
+            "head head"
+            "resLabel fpsLabel"
+            "res fps"
+            "kbpsLabel kbpsLabel"
+            "kbps kbps"
+            "hint hint"
+            "gpu gpu"
+            "status status"
+            "actions actions";
+        row-gap: 2px;
+    }
+    #view-settings .sa-settings-grid > .sa-card:first-child .sa-gpu-field .sa-hint {
+        flex-basis: 100%;
+    }
+    #view-settings #video-gpu-enabled,
+    #view-antigravity #groq-api-key-input,
+    #view-antigravity #groq-key-save,
+    #view-antigravity #groq-key-clear,
+    #view-antigravity #groq-key-test {
+        min-height: 44px;
+    }
+    #view-antigravity #groq-key-card .sa-actions {
+        width: 100%;
+    }
+}
+
+/* ROUND 29 final compaction: keep the new GPU control while preserving the
+   accepted Video Quality card-height ceilings and 14px body copy. */
+#view-settings .sa-settings-grid > .sa-card:first-child {
+    padding: 8px 12px;
+    row-gap: 1px;
+}
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-status,
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-actions {
+    margin-top: 0;
+}
+#view-settings .sa-settings-grid > .sa-card:first-child .sa-card-head .sa-card-desc {
+    margin: 0;
+}
+@media (max-width: 560px) {
+    #view-antigravity #groq-key-card .sa-card-body { gap: 8px; }
+    #view-antigravity #groq-key-card .sa-status { min-height: 20px; }
+}
+
+/* ============================================================
+   ROUND 40 — YouTube Data API key card (append-only; scoped)
+   Mirrors the Groq key card. Only the masked status is rendered by
+   the controller; no gradients, glows or heavy shadows here.
+   ============================================================ */
+#view-antigravity .sa-card#youtube-data-key-card {
+    min-width: 0;
+    border: 1px solid var(--sa-line);
+    border-radius: var(--sa-r-16);
+    font-size: 14px;
+    line-height: 1.55;
+}
+#view-antigravity .sa-card#youtube-data-key-card .sa-card-head { align-items: center; }
+#view-antigravity .sa-card#youtube-data-key-card .sa-card-title {
+    font-size: 16px; font-weight: 650;
+}
+#view-antigravity .sa-card#youtube-data-key-card .sa-card-body { gap: 12px; min-width: 0; }
+#view-antigravity #yt-data-api-key-input {
+    min-height: 40px;
+    font-family: var(--font-mono, monospace);
+    letter-spacing: 0.02em;
+}
+#view-antigravity .sa-card#youtube-data-key-card .sa-status { min-height: 24px; }
+#view-antigravity #yt-data-key-save,
+#view-antigravity #yt-data-key-clear,
+#view-antigravity #yt-data-key-test { min-height: 40px; }
+#view-antigravity .sa-card#youtube-data-key-card :focus-visible {
+    outline: 2px solid var(--sa-accent);
+    outline-offset: 2px;
+}
+@media (min-width: 1201px) {
+    #view-antigravity .sa-card#youtube-data-key-card .sa-card-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (min-width: 561px) and (max-width: 1200px) {
+    #view-antigravity #yt-data-api-key-input,
+    #view-antigravity #yt-data-key-save,
+    #view-antigravity #yt-data-key-clear,
+    #view-antigravity #yt-data-key-test { min-height: 44px; }
+    #view-antigravity .sa-card#youtube-data-key-card .sa-actions { width: 100%; }
+}
+@media (max-width: 560px) {
+    #view-antigravity .sa-card#youtube-data-key-card {
+        border-radius: var(--sa-r-12);
+    }
+    #view-antigravity .sa-card#youtube-data-key-card .sa-card-body { gap: 8px; }
+    #view-antigravity .sa-card#youtube-data-key-card .sa-status { min-height: 20px; }
+    #view-antigravity #yt-data-api-key-input,
+    #view-antigravity #yt-data-key-save,
+    #view-antigravity #yt-data-key-clear,
+    #view-antigravity #yt-data-key-test { min-height: 44px; }
+    #view-antigravity .sa-card#youtube-data-key-card .sa-actions { width: 100%; }
+}
+
+/* ============================================================
+   ROUND 47 — per-Gmail Open YouTube action.
+   Scoped to the connected-accounts card; the exact Gmail address
+   is always visible beneath the display name.
+   ============================================================ */
+#view-antigravity .ca-account-grid .sa-row-email {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+#view-antigravity .ca-account-grid .sa-open-youtube {
+    min-height: 40px;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+@media (max-width: 560px) {
+    #view-antigravity .ca-account-grid .sa-open-youtube {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+/* A labeled Open YouTube button needs the account metadata to keep the full
+   card width; actions wrap to their own line instead of squeezing the email. */
+#view-antigravity .ca-account-grid .sa-youtube-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+#view-antigravity .ca-account-grid .sa-youtube-row .sa-row-main {
+    flex: 1 1 100%;
+}
+#view-antigravity .ca-account-grid .sa-youtube-row .sa-row-actions {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+}
+
+/* ---------------------------------------------------------------------------
+   ROUND 57 — Quota-aware multi-account switching (Connect Accounts)
+   Per-account / per-model remaining quota, auto-switch state and the
+   "no other account available" banner.
+   --------------------------------------------------------------------------- */
+:is(#view-settings, #view-antigravity) .sa-ag-item {
+    display: grid; gap: 8px; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-ag-item .sa-ag-row {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+:is(#view-settings, #view-antigravity) .sa-ag-item .sa-ag-row .sa-row-main {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .sa-ag-item .sa-row-actions { align-self: center; }
+
+/* The account card carries quota data: give it the full row instead of a third column. */
+#view-antigravity .ca-account-grid .sa-card-accounts {
+    grid-column: 1 / -1;
+    order: -1;
+}
+@media (max-width: 560px) {
+    #view-antigravity .ca-account-grid .sa-card-accounts { grid-column: auto; }
+}
+
+:is(#view-settings, #view-antigravity) .ag-quota-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    margin: 0 16px 12px; padding: 10px 12px;
+    border: 1px solid var(--sa-line); border-radius: var(--sa-r-12);
+    background: rgba(255, 255, 255, 0.02);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-bar-title {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 650; color: var(--sa-text);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-bar-summary {
+    flex: 1 1 240px; min-width: 0;
+    font-size: 12.5px; color: var(--sa-text-2); line-height: 1.45;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-best { white-space: nowrap; }
+:is(#view-settings, #view-antigravity) .ag-quota-bar-actions {
+    display: inline-flex; align-items: center; gap: 12px; margin-left: auto;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-switch-row {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px;
+    color: var(--sa-text-2); cursor: pointer;
+}
+
+:is(#view-settings, #view-antigravity) .ag-quota-banner {
+    display: flex; align-items: flex-start; gap: 8px;
+    margin: 0 16px 12px; padding: 10px 12px;
+    border: 1px solid rgba(239, 68, 68, 0.35); border-radius: var(--sa-r-12);
+    background: rgba(239, 68, 68, 0.08); color: #FCA5A5;
+    font-size: 12.5px; line-height: 1.5;
+}
+
+:is(#view-settings, #view-antigravity) .ag-quota {
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--sa-line); border-radius: var(--sa-r-12);
+    background: rgba(0, 0, 0, 0.22);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-skeleton {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12.5px; color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    font-size: 12.5px; color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-avg {
+    font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--sa-text);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-avg[data-tone="high"] { color: var(--sa-accent); }
+:is(#view-settings, #view-antigravity) .ag-quota-avg[data-tone="mid"] { color: #FBBF24; }
+:is(#view-settings, #view-antigravity) .ag-quota-avg[data-tone="low"],
+:is(#view-settings, #view-antigravity) .ag-quota-avg[data-tone="empty"] { color: #F87171; }
+:is(#view-settings, #view-antigravity) .ag-quota-avg-label {
+    font-size: 11.5px; font-weight: 500; color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-tier {
+    padding: 1px 7px; border-radius: 999px;
+    border: 1px solid var(--sa-line-strong);
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-count { font-size: 11.5px; color: var(--sa-text-2); }
+:is(#view-settings, #view-antigravity) .ag-quota-error { font-size: 12px; color: #FCA5A5; }
+
+:is(#view-settings, #view-antigravity) .ag-quota-list {
+    list-style: none; margin: 8px 0 0; padding: 0;
+    display: grid; gap: 4px;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-row {
+    display: grid; grid-template-columns: minmax(150px, 1.4fr) minmax(90px, 2fr) 52px 104px;
+    align-items: center; gap: 12px;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-name {
+    font-size: 12.5px; color: var(--sa-text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-meter {
+    display: block; height: 6px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08); overflow: hidden;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-fill {
+    display: block; height: 100%; border-radius: 999px;
+    background: var(--sa-accent); transition: width 0.3s ease;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-fill[data-tone="mid"] { background: #FBBF24; }
+:is(#view-settings, #view-antigravity) .ag-quota-fill[data-tone="low"] { background: #F59E0B; }
+:is(#view-settings, #view-antigravity) .ag-quota-fill[data-tone="empty"] { background: #EF4444; }
+:is(#view-settings, #view-antigravity) .ag-quota-pct {
+    font-size: 12px; font-weight: 650; text-align: right; color: var(--sa-text);
+    font-variant-numeric: tabular-nums;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-pct[data-tone="empty"] { color: #F87171; }
+:is(#view-settings, #view-antigravity) .ag-quota-reset {
+    font-size: 11px; color: var(--sa-text-2); text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-more summary {
+    cursor: pointer; font-size: 11.5px; color: var(--sa-text-2);
+    padding: 2px 0; list-style: none;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-more summary::-webkit-details-marker { display: none; }
+:is(#view-settings, #view-antigravity) .ag-quota-list-more { margin-top: 4px; }
+:is(#view-settings, #view-antigravity) .ag-quota-note {
+    margin-top: 8px; font-size: 11.5px; line-height: 1.5; color: #FCD34D;
+}
+
+/* ROUND 57b — one row per shared quota group + a chip per model */
+:is(#view-settings, #view-antigravity) .ag-quota-list { gap: 10px; }
+:is(#view-settings, #view-antigravity) .ag-quota-row {
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-row:last-child {
+    padding-bottom: 0; border-bottom: 0;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-name { font-weight: 600; }
+:is(#view-settings, #view-antigravity) .ag-quota-group-sub {
+    grid-column: 1 / -1;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0;
+    margin-top: 2px; font-size: 11px; color: var(--sa-text-2);
+    font-variant-numeric: tabular-nums;
+}
+/* Separator drawn between items, so a line never ends on a dangling dot. */
+:is(#view-settings, #view-antigravity) .ag-quota-group-sub > span + span::before {
+    content: '·'; margin: 0 6px; color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-dot { opacity: 0.45; margin: 0 5px; }
+:is(#view-settings, #view-antigravity) .ag-quota-chips {
+    grid-column: 1 / -1;
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin: 8px 0 0; padding: 0; list-style: none; min-width: 0;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-chip {
+    display: inline-flex; align-items: baseline; gap: 6px;
+    min-width: 0; max-width: 100%;
+    padding: 3px 8px; border-radius: 999px;
+    border: 1px solid var(--sa-line); background: rgba(255, 255, 255, 0.03);
+    font-size: 11px; line-height: 1.35;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-chip-name {
+    color: var(--sa-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-chip-state {
+    color: var(--sa-text-2); font-size: 10.5px; white-space: nowrap;
+}
+:is(#view-settings, #view-antigravity) .ag-quota-chip[data-tone="ok"] .ag-quota-chip-state { color: #86EFAC; }
+:is(#view-settings, #view-antigravity) .ag-quota-chip[data-tone="out"] { opacity: 0.62; }
+:is(#view-settings, #view-antigravity) .ag-quota-chip[data-tone="out"] .ag-quota-chip-state { color: var(--sa-text-2); }
+:is(#view-settings, #view-antigravity) .ag-quota-chip[data-tone="cooled"] {
+    border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.09);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-chip[data-tone="cooled"] .ag-quota-chip-state { color: #FCA5A5; }
+:is(#view-settings, #view-antigravity) .ag-quota-chip[data-tone="empty"] .ag-quota-chip-state { color: #FCA5A5; }
+:is(#view-settings, #view-antigravity) .ag-quota-shared {
+    display: flex; align-items: flex-start; gap: 6px;
+    margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--sa-text-2);
+}
+:is(#view-settings, #view-antigravity) .ag-quota-shared > span { min-width: 0; flex: 1 1 auto; }
+:is(#view-settings, #view-antigravity) .ag-quota-shared svg { flex: none; margin-top: 2px; }
+:is(#view-settings, #view-antigravity) .ag-quota-shared b { color: var(--sa-text); font-weight: 650; }
+
+@media (max-width: 900px) {
+    :is(#view-settings, #view-antigravity) .ag-quota-bar-summary {
+        flex: 1 1 100%; white-space: normal; order: 2;
+    }
+    :is(#view-settings, #view-antigravity) .ag-quota-bar-actions {
+        margin-left: 0; width: 100%; order: 3;
+        justify-content: space-between; align-items: center; flex-wrap: nowrap;
+    }
+    :is(#view-settings, #view-antigravity) .ag-quota-switch-row { white-space: nowrap; flex: none; }
+}
+
+@media (max-width: 720px) {
+    :is(#view-settings, #view-antigravity) .ag-quota-row {
+        grid-template-columns: minmax(96px, 1.2fr) minmax(48px, 1fr) 40px;
+    }
+    :is(#view-settings, #view-antigravity) .ag-quota-reset { display: none; }
+}
+
+@media (max-width: 460px) {
+    :is(#view-settings, #view-antigravity) .ag-quota-name { white-space: normal; }
+    :is(#view-settings, #view-antigravity) .ag-quota-row { align-items: start; }
+    /* One model per line: name on top, state underneath, nothing clipped. */
+    :is(#view-settings, #view-antigravity) .ag-quota-chip {
+        width: 100%; flex-direction: column; align-items: flex-start; gap: 2px;
+        padding: 6px 9px;
+    }
+    :is(#view-settings, #view-antigravity) .ag-quota-chip-name,
+    :is(#view-settings, #view-antigravity) .ag-quota-chip-state { white-space: normal; }
+    :is(#view-settings, #view-antigravity) .ag-quota-chips { gap: 4px; }
+}

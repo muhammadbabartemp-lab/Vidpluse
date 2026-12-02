@@ -1,0 +1,425 @@
+/**
+ * ROUND 28 — scoped visual upgrade for Create Video step 3 only.
+ * Loaded after the inline wizard style block. Every selector is anchored to
+ * #wizard-step-3; no other page, component, IPC channel or data path is touched.
+ */
+:root #wizard-step-3 {
+    --vm-surface: #0F1013;
+    --vm-surface-2: #121418;
+    --vm-surface-3: #15171B;
+    --vm-border: rgba(255, 255, 255, 0.09);
+    --vm-border-strong: rgba(255, 255, 255, 0.16);
+    --vm-text: #EDEFF2;
+    --vm-text-2: #A3A8B1;
+    --vm-text-3: #8A8F98;
+    --vm-primary: #BEFF00;
+    --vm-primary-outline: rgba(190, 255, 0, 0.55);
+    --vm-primary-soft: rgba(190, 255, 0, 0.10);
+    --wz-dim: #8A8F98;
+    --wz-muted: #A3A8B1;
+}
+
+/* ---------- Card shell and section rhythm ---------- */
+:root #wizard-step-3 .studio-card {
+    background: var(--vm-surface) !important;
+    border: 1px solid var(--vm-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset !important;
+}
+:root #wizard-step-3 .studio-card-header {
+    padding: 16px 24px !important;
+    border-bottom: 1px solid var(--vm-border) !important;
+    gap: 12px;
+}
+:root #wizard-step-3 .studio-icon-badge {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--vm-primary-soft) !important;
+    border-color: var(--vm-primary-outline) !important;
+}
+:root #wizard-step-3 .studio-icon-badge svg { color: var(--vm-primary); }
+:root #wizard-step-3 .studio-card-title {
+    font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: var(--vm-text);
+}
+:root #wizard-step-3 .studio-card-desc {
+    margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--vm-text-2);
+}
+:root #wizard-step-3 .studio-card-body.wz-body {
+    gap: 24px; padding: 24px 24px 104px;
+}
+:root #wizard-step-3 .wz-body > .wz-group + .wz-group,
+:root #wizard-step-3 .wz-body > .wz-group + input + .wz-group {
+    padding-top: 24px; border-top-color: var(--vm-border);
+}
+:root #wizard-step-3 .wz-group { gap: 12px; }
+:root #wizard-step-3 .wz-group-head { gap: 12px; }
+:root #wizard-step-3 .wz-num {
+    width: 24px; height: 24px; border-radius: 8px;
+    background: rgba(190, 255, 0, 0.12); color: var(--vm-primary);
+    font-size: 12px; font-weight: 700;
+}
+:root #wizard-step-3 .wz-group-title {
+    font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--vm-text);
+}
+:root #wizard-step-3 .wz-group-hint,
+:root #wizard-step-3 .wz-note,
+:root #wizard-step-3 .wz-sub-title,
+:root #wizard-step-3 .wz-style-empty,
+:root #wizard-step-3 .wz-more > summary,
+:root #wizard-step-3 .wz-more-hint,
+:root #wizard-step-3 .wz-summary > div,
+:root #wizard-step-3 .wz-label,
+:root #wizard-step-3 .form-label.wz-label {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+}
+:root #wizard-step-3 .wz-group-hint,
+:root #wizard-step-3 .wz-note { color: var(--vm-text-3); }
+:root #wizard-step-3 .wz-sub-title { color: var(--vm-text); font-weight: 600; }
+:root #wizard-step-3 .wz-label-value { color: var(--vm-text); font-size: 14px; }
+:root #wizard-step-3 .vm-side-label-short { display: none; }
+
+/* ---------- 1 · Visual source cards and provider row ---------- */
+:root #wizard-step-3 .wz-source-wrap { display: contents; }
+:root #wizard-step-3 #visual-source-cards.wz-source-grid[data-multi="1"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    align-items: stretch;
+}
+:root #wizard-step-3 .visual-source-btn {
+    min-height: 116px !important;
+    padding: 16px !important;
+    gap: 8px;
+    border: 1px solid var(--vm-border) !important;
+    border-radius: 12px !important;
+    background: var(--vm-surface-2) !important;
+    box-shadow: none !important;
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+:root #wizard-step-3 .visual-source-btn:hover {
+    border-color: var(--vm-border-strong) !important;
+    background: var(--vm-surface-3) !important;
+    box-shadow: none !important;
+}
+:root #wizard-step-3 .visual-source-btn.active {
+    border-color: var(--vm-primary-outline) !important;
+    background: var(--vm-primary-soft) !important;
+    box-shadow: inset 0 0 0 1px rgba(190, 255, 0, 0.18) !important;
+}
+:root #wizard-step-3 .vsb-title { font-size: 14px; font-weight: 700; color: var(--vm-text); }
+:root #wizard-step-3 .vsb-title svg { width: 16px; height: 16px; color: var(--vm-text-2); }
+:root #wizard-step-3 .visual-source-btn.active .vsb-title svg { color: var(--vm-primary); }
+:root #wizard-step-3 .vsb-desc {
+    font-size: 14px !important; line-height: 1.4 !important; color: var(--vm-text-3);
+    -webkit-line-clamp: 3;
+}
+:root #wizard-step-3 .vsb-new {
+    font-size: 12px; padding: 2px 6px; border-radius: 6px;
+    background: var(--vm-primary-soft); color: var(--vm-primary);
+}
+:root #wizard-step-3 .source-check-badge {
+    top: 12px; right: 12px; width: 20px; height: 20px;
+    background: var(--vm-primary); color: #0A0D02;
+}
+:root #wizard-step-3 .wz-source-providers {
+    grid-column: 1 / -1;
+    order: 10;
+    margin-top: 0;
+    padding: 16px;
+    border: 1px solid var(--vm-border) !important;
+    border-left: 1px solid var(--vm-border-strong) !important;
+    border-radius: 12px !important;
+    background: var(--vm-surface-2) !important;
+}
+:root #wizard-step-3 .wz-source-providers[hidden] { display: none !important; }
+:root #wizard-step-3 .wz-source-providers-label { font-size: 14px; color: var(--vm-text); }
+:root #wizard-step-3 .wz-provider-chip { min-height: 44px; font-size: 14px; }
+
+/* ---------- 2 · Style / locks ---------- */
+:root #wizard-step-3 .wz-style-empty {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 16px;
+    border: 1px dashed var(--vm-border-strong) !important;
+    border-radius: 12px !important;
+    background: var(--vm-surface);
+    color: var(--vm-text-2);
+}
+:root #wizard-step-3 .wz-style-empty::before {
+    content: ''; flex: 0 0 auto; width: 8px; height: 8px; margin-top: 7px;
+    border-radius: 50%; background: var(--vm-primary);
+}
+:root #wizard-step-3 .wz-style-empty b { color: var(--vm-text); font-weight: 600; white-space: nowrap; }
+:root #wizard-step-3 .vm-use-ai {
+    align-self: flex-start; min-height: 44px; padding: 0 4px; margin: -6px 0 -6px auto;
+    border: 0; background: none; color: var(--vm-primary);
+    font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 4px;
+}
+:root #wizard-step-3 .vm-use-ai:hover { color: var(--vm-text); }
+:root #wizard-step-3 .ai-flow-row { padding: 12px 16px; border-radius: 12px; background: var(--vm-surface-2); }
+:root #wizard-step-3 .ai-flow-actions .btn-primary {
+    background: var(--vm-surface-3) !important;
+    border-color: var(--vm-primary-outline) !important;
+    color: var(--vm-primary) !important;
+    box-shadow: none !important;
+}
+:root #wizard-step-3 .ai-flow-actions .btn-primary:hover {
+    background: var(--vm-primary-soft) !important; color: var(--vm-text) !important;
+}
+:root #wizard-step-3 .ai-style-grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+:root #wizard-step-3 .ai-style-card { border-radius: 12px !important; }
+:root #wizard-step-3 .wz-lock-panel {
+    margin-top: 4px; padding: 16px;
+    border: 1px solid var(--vm-border) !important;
+    border-radius: 12px !important;
+    background: var(--vm-surface) !important;
+}
+:root #wizard-step-3 .wz-lock-row {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+:root #wizard-step-3 .wz-lock-switch {
+    min-height: 56px; padding: 12px;
+    border: 1px solid var(--vm-border); border-radius: 12px;
+    background: var(--vm-surface-3);
+    transition: border-color 180ms ease, background-color 180ms ease;
+}
+:root #wizard-step-3 .wz-lock-switch:hover { border-color: var(--vm-border-strong); }
+:root #wizard-step-3 .wz-lock-switch.is-on {
+    border-color: var(--vm-primary-outline);
+    background: var(--vm-primary-soft);
+}
+:root #wizard-step-3 .wz-lock-name {
+    font-size: 14px; font-weight: 600; color: var(--vm-text-2);
+}
+:root #wizard-step-3 .wz-lock-switch.is-on .wz-lock-name { color: var(--vm-text); }
+:root #wizard-step-3 .wz-lock-track { width: 44px; height: 24px; border-radius: 12px; }
+:root #wizard-step-3 .wz-lock-track::after { width: 20px; height: 20px; top: 2px; left: 2px; }
+:root #wizard-step-3 .wz-lock-switch.is-on .wz-lock-track::after { transform: translateX(20px); }
+:root #wizard-step-3 .wz-lock-fields { gap: 12px; }
+:root #wizard-step-3 .wz-lock-fields textarea { min-height: 80px; font-size: 14px; }
+:root #wizard-step-3 .wz-lock-fields .form-label { color: var(--vm-text); font-weight: 600; }
+:root #wizard-step-3 .wz-lock-file-row { gap: 8px; }
+:root #wizard-step-3 .wz-lock-file-row .btn { min-height: 44px; }
+:root #wizard-step-3 .wz-lock-file-row .btn-secondary { background: var(--vm-primary-soft); border-color: var(--vm-primary-outline); color: var(--vm-primary); }
+:root #wizard-step-3 .vm-preview-label {
+    margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--vm-text-2);
+}
+:root #wizard-step-3 .wz-lock-preview img {
+    width: 112px; height: 112px; border-radius: 12px;
+    border-color: var(--vm-border-strong);
+}
+:root #wizard-step-3 .wz-lock-preview:has(img[hidden])::after {
+    content: 'No portrait imported yet';
+    width: 100%; max-width: 280px; height: 112px;
+    border: 1px dashed var(--vm-border-strong); border-radius: 12px;
+    font-size: 14px; color: var(--vm-text-2);
+}
+
+/* ---------- 3 · Motion and effects ---------- */
+:root #wizard-step-3 .visual-pacing-chips { gap: 8px; }
+:root #wizard-step-3 .btn-pacing-chip {
+    min-height: 44px !important; height: 44px !important;
+    padding: 0 16px !important;
+    border-radius: 999px !important;
+    border-color: var(--vm-border) !important;
+    background: var(--vm-surface-2) !important;
+    color: var(--vm-text-2) !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+:root #wizard-step-3 .btn-pacing-chip .bpc-title i { color: var(--vm-text-3) !important; }
+:root #wizard-step-3 .btn-pacing-chip:hover:not(.active) {
+    border-color: var(--vm-border-strong) !important;
+    background: var(--vm-surface-3) !important;
+    color: var(--vm-text) !important;
+}
+/* Selected pacing must look selected: the base pill style otherwise wins. */
+:root #wizard-step-3 #visual-pacing-chips .btn-pacing-chip.active {
+    border-color: var(--vm-primary-outline) !important;
+    background: var(--vm-primary-soft) !important;
+    color: var(--vm-primary) !important;
+    box-shadow: inset 0 0 0 1px rgba(190, 255, 0, 0.18) !important;
+}
+:root #wizard-step-3 .btn-pacing-chip.active .bpc-title i { color: var(--vm-primary) !important; }
+:root #wizard-step-3 #long-form-badge {
+    min-height: 44px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 0 12px; border-radius: 999px; font-size: 14px;
+    background: var(--vm-primary-soft); border-color: var(--vm-primary-outline);
+    color: var(--vm-primary); transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+/* Visible unit without changing the button textContent contract. */
+:root #wizard-step-3 #long-form-badge::after { content: ' · min (long videos)'; }
+:root #wizard-step-3 #long-form-badge .vm-pace-state {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 22px; padding: 0 7px; border-radius: 999px;
+    font-size: 14px; font-weight: 700; line-height: 1; letter-spacing: 0.02em;
+    background: var(--vm-primary); color: #0F1013;
+}
+:root #wizard-step-3 #long-form-badge.is-inactive {
+    background: rgba(255, 107, 107, 0.10) !important;
+    border-color: rgba(255, 107, 107, 0.55) !important;
+    color: #FF9B9B !important;
+}
+:root #wizard-step-3 #long-form-badge.is-inactive .vm-pace-state {
+    background: #FF6B6B; color: #1A0D0F;
+}
+:root #wizard-step-3 #long-form-badge.is-inactive:hover {
+    background: rgba(255, 107, 107, 0.16) !important;
+    border-color: rgba(255, 107, 107, 0.8) !important;
+}
+:root #wizard-step-3 .wz-sub-head:has(#motion-selection-note) { display: block; }
+:root #wizard-step-3 #motion-selection-note {
+    display: block; margin-top: 8px; font-size: 14px;
+    color: var(--vm-text); font-weight: 600;
+}
+:root #wizard-step-3 #anim-picker,
+:root #wizard-step-3 #anim-picker.mfx-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 8px !important;
+}
+:root #wizard-step-3 #anim-picker .mfx-card {
+    height: 44px !important; min-height: 44px !important;
+    padding: 0 12px !important;
+    border: 1px solid var(--vm-border) !important;
+    border-radius: 999px !important;
+    background: var(--vm-surface-2) !important;
+    color: var(--vm-text-2) !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+:root #wizard-step-3 #anim-picker .mfx-card:hover {
+    border-color: var(--vm-border-strong) !important;
+    background: var(--vm-surface-3) !important;
+    color: var(--vm-text) !important;
+}
+:root #wizard-step-3 #anim-picker .mfx-card.is-selected {
+    border-color: var(--vm-primary-outline) !important;
+    background: var(--vm-primary-soft) !important;
+    color: var(--vm-primary) !important;
+    box-shadow: inset 0 0 0 1px rgba(190, 255, 0, 0.18) !important;
+}
+:root #wizard-step-3 #anim-picker .mfx-card[data-val="random"] { grid-column: span 2; }
+:root #wizard-step-3 #anim-picker .mfx-foot svg { width: 16px; height: 16px; }
+
+/* ---------- 4 · Shot templates + More options ---------- */
+:root #wizard-step-3 .stg-cv-row { gap: 12px; }
+:root #wizard-step-3 .stg-cv-open {
+    min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--vm-border); border-radius: 12px;
+    background: var(--vm-surface-2); color: var(--vm-text-2);
+}
+:root #wizard-step-3 .stg-cv-open:hover { border-color: var(--vm-border-strong); color: var(--vm-text); }
+:root #wizard-step-3 .wz-more { border-radius: 12px; background: var(--vm-surface); }
+:root #wizard-step-3 .wz-more > summary { min-height: 44px; padding: 12px 16px; color: var(--vm-text); }
+:root #wizard-step-3 .wz-more > summary [style*="font-size:0.72rem"],
+:root #wizard-step-3 .wz-more [style*="font-size:0.72rem"] {
+    font-size: 14px !important; line-height: 1.45 !important; color: var(--vm-text-3) !important;
+}
+:root #wizard-step-3 .wz-more [style*="font-size:0.84rem"] {
+    font-size: 14px !important; color: var(--vm-text) !important;
+}
+
+/* ---------- Focus, reduced motion ---------- */
+:root #wizard-step-3 .visual-source-btn:focus-visible,
+:root #wizard-step-3 .btn-pacing-chip:focus-visible,
+:root #wizard-step-3 #anim-picker .mfx-card:focus-visible,
+:root #wizard-step-3 .wz-more > summary:focus-visible,
+:root #wizard-step-3 .av-layout:focus-visible,
+:root #wizard-step-3 .stg-cv-open:focus-visible,
+:root #wizard-step-3 .ai-style-card:focus-visible {
+    outline: 2px solid var(--vm-primary) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 2px #0F1013, 0 0 0 4px rgba(255, 255, 255, 0.55) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    :root #wizard-step-3 *, :root #wizard-step-3 *::before, :root #wizard-step-3 *::after {
+        animation: none !important; transition: none !important; scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Side recap: compact live strip below desktop ---------- */
+@media (max-width: 1259.98px) {
+    :root #wizard-step-3 .wz-side {
+        order: -1; position: sticky; top: calc(var(--header-h, 60px) + 8px); z-index: 18;
+    }
+    :root #wizard-step-3 .wz-panel {
+        display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+        align-items: center; gap: 16px; padding: 12px 16px;
+        background: #0C0D10; overflow: hidden;
+    }
+    :root #wizard-step-3 .wz-motion-preview { max-width: none; border-radius: 8px; }
+    :root #wizard-step-3 .wz-summary {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px;
+    }
+    :root #wizard-step-3 .wz-summary > div {
+        flex-direction: column; align-items: stretch; min-width: 0; gap: 2px;
+        padding: 4px 0; border-bottom: 0;
+    }
+    :root #wizard-step-3 .wz-summary dt { font-size: 14px; color: var(--vm-text-3); }
+    :root #wizard-step-3 .wz-summary dd { font-size: 14px; text-align: left; max-width: 100%; }
+    :root #wizard-step-3 .vm-side-label-full { display: none; }
+    :root #wizard-step-3 .vm-side-label-short { display: inline; }
+}
+
+/* ---------- Tablet and phone ---------- */
+/* Four sources are visible by default at this width; 2×2 avoids an orphan tile. */
+@media (min-width: 561px) and (max-width: 900px) {
+    :root #wizard-step-3 #visual-source-cards.wz-source-grid[data-multi="1"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 560px) {
+    :root #wizard-step-3 .studio-card-header { padding: 16px !important; }
+    :root #wizard-step-3 .studio-card-body.wz-body { padding: 16px 16px 96px; gap: 24px; }
+    :root #wizard-step-3 #visual-source-cards.wz-source-grid[data-multi="1"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+    :root #wizard-step-3 .visual-source-btn[data-source="ai_videos"] { grid-column: span 2; }
+    :root #wizard-step-3 .visual-source-btn { min-height: 96px !important; padding: 12px !important; }
+    :root #wizard-step-3 .wz-lock-row { grid-template-columns: minmax(0, 1fr); }
+    :root #wizard-step-3 #anim-picker,
+    :root #wizard-step-3 #anim-picker.mfx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    :root #wizard-step-3 #anim-picker .mfx-card[data-val="random"] { grid-column: span 2; }
+    :root #wizard-step-3 .wz-panel { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 12px; }
+    :root #wizard-step-3 .wz-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+    :root #wizard-step-3 .wz-label { margin-bottom: 4px; font-size: 14px !important; }
+    :root #wizard-step-3 .vm-side-label-full { display: none; }
+    :root #wizard-step-3 .vm-side-label-short { display: inline; }
+    :root #wizard-step-3 > .wizard-nav-footer {
+        flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 12px;
+    }
+    :root #wizard-step-3 > .wizard-nav-footer > span { order: 3; width: 100%; text-align: center; }
+    :root #wizard-step-3 .wizard-next-btn {
+        flex: 1 1 auto; justify-content: center; min-height: 44px;
+        padding: 0 12px; font-size: 14px; white-space: normal;
+    }
+}
+
+/* ---------- ROUND 39: motion policy notice and disabled picker ---------- */
+:root #wizard-step-3 #motion-managed-note {
+    display: block;
+    margin: 2px 0 8px;
+    padding: 7px 10px;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-size: 12px;
+    line-height: 1.45;
+}
+:root #wizard-step-3 #motion-managed-note[hidden] {
+    display: none !important;
+}
+:root #wizard-step-3 #anim-picker .mfx-card[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+:root #wizard-step-3 #anim-picker .mfx-card[disabled] .mfx-stage,
+:root #wizard-step-3 #anim-picker .mfx-card[disabled] .mfx-img {
+    pointer-events: none;
+}

@@ -1,0 +1,101 @@
+{
+  "example": "ROUND 39 — script in, fully wired scene JSON out",
+  "input": {
+    "script": "SpaceX engineers rebuilt Starship to survive re-entry. The heat shield glows as it crosses the atmosphere. The booster then lands back at the launch pad.",
+    "payload": {
+      "topic": "SpaceX Starship re-entry",
+      "aspect_ratio": "16:9",
+      "shot_templates_enabled": true,
+      "ai_motion_enabled": true,
+      "image_source": "web,stock_images,videos,ai_images",
+      "project_id": "EXAMPLE-STARSHIP-01",
+      "video_length": 20,
+      "ai_motion_suggestions": {
+        "1": "camera_push",
+        "2": "drift",
+        "3": "zoom_in"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "narration": "SpaceX engineers rebuilt Starship to survive re-entry.",
+      "search_terms": [
+        "SpaceX Starship engineers",
+        "Starship hangar"
+      ],
+      "image_prompt": "Low-angle 35mm anamorphic view of SpaceX engineers in a bright hangar, Starship stainless steel hull towering behind them, warm volumetric work lights, high detail, 16:9, no text, no watermarks",
+      "visual_source": "web",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-archive-1",
+        "titles": "tt-bar-10",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-hud-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: HUD Frame · Bold",
+      "motion": "camera_push",
+      "motion_source": "ai",
+      "motion_cue": "keep the subject steady with clear space ahead for the dolly",
+      "film_look": "archive"
+    },
+    {
+      "scene_number": 2,
+      "narration": "The heat shield glows as it crosses the atmosphere.",
+      "search_terms": [
+        "SpaceX Starship reentry",
+        "Starship heat shield"
+      ],
+      "image_prompt": "Wide cinematic shot of Starship descending through violet atmospheric haze at dusk, incandescent heat shield glowing orange, volumetric rim light, deep blue and orange palette, 16:9, no text, no watermarks",
+      "visual_source": "web",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-mapheat-3",
+        "film_looks": "lk-archive-1",
+        "camera_motion": "mv-drift-0",
+        "titles": "tt-bar-10",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Heatmap Overlay · Navy · Film looks: Archive Film · Light · Camera motion: Drift · Gentle · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "drift",
+      "motion_source": "template",
+      "motion_cue": "give the subject breathing room on all sides",
+      "film_look": "archive"
+    },
+    {
+      "scene_number": 3,
+      "narration": "The booster then lands back at the launch pad.",
+      "search_terms": [
+        "SpaceX booster landing",
+        "Super Heavy pad"
+      ],
+      "image_prompt": "Telephoto documentary view of the Super Heavy booster settling onto the launch pad, dust and steam around the landing legs, golden hour light, 16:9, no text, no watermarks",
+      "visual_source": "web",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-archive-1",
+        "camera_motion": "mv-pushright-1",
+        "titles": "tt-bar-10",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Push In + Right · Slow · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "zoom_in",
+      "motion_source": "template",
+      "motion_cue": "leave headroom above the subject for a gentle push-in",
+      "film_look": "archive"
+    }
+  ],
+  "notes": [
+    "Motion source: template when apply-shot-templates supplies a matching move; ai when the opt-in suggestion owns the move (templates off, or no matching template base); manual otherwise.",
+    "Web/stock consume search_terms. AI images consume image_prompt plus the Motion line.",
+    "The renderer uses scene.motion; #animation-select is the fallback only when the scene has no motion."
+  ]
+}

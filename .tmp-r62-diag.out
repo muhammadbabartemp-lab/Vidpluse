@@ -1,0 +1,122 @@
+
+== 1. module load, CommonJS, hostile input ==
+PASS module-loads-in-vm
+PASS global-window.AP2.settingsStage - 24 keys
+PASS commonjs-require - render exported
+PASS render-api
+PASS bind-api
+PASS normal-render-no-throw - string length 22039
+PASS normal-render-returns-string - length 22039
+PASS hostile-render-no-throw-undefined - ok
+PASS hostile-render-escaped-undefined - len 115
+PASS hostile-render-finite-undefined - no NaN/Infinity/undefined
+PASS hostile-render-no-throw-null - ok
+PASS hostile-render-escaped-null - len 115
+PASS hostile-render-finite-null - no NaN/Infinity/undefined
+PASS hostile-render-no-throw-empty-objects - ok
+PASS hostile-render-escaped-empty-objects - len 115
+PASS hostile-render-finite-empty-objects - no NaN/Infinity/undefined
+PASS hostile-render-no-throw-primitives - ok
+PASS hostile-render-escaped-primitives - len 115
+PASS hostile-render-finite-primitives - no NaN/Infinity/undefined
+PASS hostile-render-no-throw-hostile-values - ok
+PASS hostile-render-escaped-hostile-values - len 21471
+PASS hostile-render-finite-hostile-values - no NaN/Infinity/undefined
+
+== 2. render feature groups ==
+PASS feature-avatar - render contains avatar
+PASS feature-test-length - render contains test length
+PASS feature-voice - render contains voice
+PASS feature-videos-per-day - render contains videos per day
+PASS feature-video-length - render contains video length
+PASS feature-weekday-plan - render contains weekday plan
+PASS feature-image-style - render contains image style
+PASS feature-visual-source - render contains visual source
+PASS feature-build-mode - render contains build mode
+PASS feature-output-package - render contains output package
+PASS feature-dubbing - render contains dubbing
+PASS feature-settings-care - render contains settings care
+PASS feature-portability/export - render contains portability/export
+PASS feature-prompts-studio - render contains prompts studio
+PASS feature-test-all - render contains test-all
+PASS feature-freshness - render contains freshness
+PASS feature-diagnostics - render contains diagnostics
+PASS source-action-channels-update - action present in module source
+PASS source-action-settings-update - action present in module source
+PASS source-action-test-all - action present in module source
+PASS source-action-export-channel - action present in module source
+PASS source-action-channels-research - action present in module source
+
+== 3. local action markers ==
+PASS interactive-controls-found - 89 local controls
+PASS all-controls-have-data-ap2-local - all marked
+PASS no-global-data-ap2-action-on-local-controls - none
+PASS source-uses-ahs-action
+PASS source-uses-ap2-local
+
+== 4. pure helpers (reference semantics) ==
+PASS export-minutes - testMinutes
+PASS export-band - testBandLabel
+PASS export-build - buildModeLabel
+PASS export-freshRows - freshnessRows
+PASS export-freshStale - freshnessStaleCount
+PASS export-promptTokens - promptTokens
+PASS export-promptLint - promptLint
+PASS export-summary - settingsSummary
+PASS export-changeLog - changeLogRows
+PASS export-dubPinned - dubbingPinned
+PASS export-dubEffective - dubbingEffective
+PASS test-minutes-clamp-labels - 0.5/1/5/60 + bounds ok
+PASS test-minutes-hostile-finite - 1
+PASS test-band-label - 0.5/1/5/60 labels ok
+PASS test-band-hostile-no-throw - 1 minute (100–150 words)
+PASS build-mode-label - Audio + one static thumbnail / Full visuals (script → scenes → video)
+PASS freshness-rows-safe - []
+PASS freshness-stale-logic - 2 / 0
+PASS freshness-stale-hostile - 0
+PASS prompt-token-checks - all tabs
+PASS prompt-tokens-hostile-no-throw - 2
+PASS prompt-lint-token-checks - tokens recognised; empty allowed
+PASS settings-summary-handling - [] / [{"channel":"Channel A","rows":[]}]
+PASS changelog-handling - [] / [{"at":"2026-12-01","what":"voice","change":"x"}]
+PASS dubbing-pinned-logic - true/false/false
+PASS dubbing-follow-main-effective-list - ["German"]/["French","Spanish"]/[]
+
+== 5. state write safety ==
+DIAG_A settings-update {"settings":{"channels":{"ch-A":{"avatarThumbnails":false}},"changeLog":[{"at":"2026-12-01T16:26:07.620Z","channelId":"ch-A","what":"Avatar in thumbnails off"}]}}
+channels-update {"id":"ch-A","patch":{"avatarPrompt":""}}
+channels-update {"id":"ch-A","patch":{"avatarPrompt":""}}
+settings-update {"settings":{"channels":{"ch-A":{"testLengthMinutes":1}},"changeLog":[{"at":"2026-12-01T16:26:07.625Z","channelId":"ch-A","what":"Test length 1"}]}}
+settings-update {"settings":{"channels":{"ch-A":{"testLengthMinutes":1}},"changeLog":[{"at":"2026-12-01T16:26:07.625Z","channelId":"ch-A","what":"Test length 1"}]}}
+channels-update {"id":"ch-A","patch":{"voice":{"name":"","mode":"automatic","gender":"male"}}}
+channels-update {"id":"ch-A","patch":{"schedule":{"videosPerDay":1}}}
+channels-update {"id":"ch-A","patch":{"schedule":{"videosPerDay":1}}}
+settings-update {"settings":{"channels":{"ch-A":{"targetLengthMin":"0","targetLengthMax":"0"}},"changeLog":[{"at":"2026-12-01T16:26:07.626Z","channelId":"ch-A","what":"Video length 0–0"}]}}
+settings-update {"settings":{"channels":{"ch-A":{"weekPlan":{}}},"changeLog":[{"at":"2026-12-01T16:26:07.627Z","channelId":"ch-A","what":"Weekday plan saved"}]}}
+settings-update {"settings":{"channels":{"ch-A":{"dubbingLanguages":[],"dubbingFollowMain":false}},"changeLog":[{"at":"2026-12-01T16:26:07.627Z","channelId":"ch-A","what":"Dubbing languages saved"}]}}
+settings-update {"settings":{"channels":{"ch-A":{"testLengthMinutes":1,"voiceMode":"automatic","voiceGender":"male","videosPerDay":1,"targetLengthMin":"","targetLengthMax":"","weekPlan":{},"visualModeInherit":true,"videoBuildMode":"full
+settings-update {"settings":{"channels":{},"changeLog":[{"at":"2026-12-01T16:26:07.627Z","channelId":"","what":"Defaults everywhere"}]}}
+export-channel {"id":"ch-A"}
+settings-update {"settings":{"prompts":{"phase1":""}}}
+test-all {"id":"ch-A"}
+channels-research {"id":"ch-A","force":true}
+PASS bind-no-throw - ok
+PASS dispatch-no-throw-all-actions - 49 actions
+PASS actions-dispatched-at-all - 17 calls
+PASS writes-bounded - all <= 200KB
+PASS writes-keyed-by-channel - settings-update:ch-A,channels-update:ch-A,channels-update:ch-A,settings-update:ch-A,settings-update:ch-A,channels-update:ch-A,channels-update:ch-A,channels-update:ch-A,settings-update:ch-A,settings-update:ch-A,settings-update:ch-A,settings-update:ch-A,export-channel:ch-A,test-all:ch-A,channels-research:ch-A
+PASS no-channel-leak-in-A - A payloads contain no ch-B marker
+PASS second-channel-dispatch - ok
+PASS no-channel-leak-in-B - B payloads contain no ch-A marker
+PASS writes-keyed-by-channel-B - settings-update:ch-B,channels-update:ch-B,channels-update:ch-B,settings-update:ch-B,settings-update:ch-B,channels-update:ch-B,channels-update:ch-B,channels-update:ch-B,settings-update:ch-B,settings-update:ch-B,settings-update:ch-B,settings-update:ch-B,export-channel:ch-B,test-all:ch-B,channels-research:ch-B
+PASS confirm-gate-source - module contains confirm gate
+PASS confirm-gate-not-bypassed - 9 destructive actions blocked
+PASS no-raw-unsanitized-html-in-render - hostile channel values escaped
+
+== 6. scope gates ==
+PASS scope-ledger-covers-allowed-files - 5 declared files
+PASS scope-no-research-or-transcript-edits - protected files byte-identical
+PASS scope-no-reference-workspace-writes - reference files unchanged
+
+== 7. syntax gate ==
+PASS edited-js-parses - 3 files

@@ -1,0 +1,22 @@
+[ShotTemplateEngine] motion_source counts: template=4 ai=0 manual=0
+PASS build-storyboard-ran — scenes=4
+PASS retention-applied-to-every-scene — first={"hook_packs":"hp-archival_cold_open-0","retention_devices":"rd-scoreboard-1","sound_design":"sd-marker_stroke-0","sfx_cues":"sfx-projector_whir-0"}
+PASS source-catalogue-not-applied-when-disabled
+PASS sfx-cues-selected — projector_whir,metal_creak,pan_whoosh,radio_static
+[Gemini Visuals] Prioritizing connected real Chrome account profile: google_user_4171
+[Gemini Visuals] Launching separate real Chrome browser (chrome.exe) on port 9634...
+[Gemini Visuals] Connected to separate real Chrome browser via CDP successfully (stealth mode active)!
+[Gemini Visuals] Starting batch 1 (1 scenes, range 0..0)...
+[Gemini Visuals] Found custom app inside execution context 9 (https://1drqec17dvqwwtj2ij6gqqhwl743orze615fpf5p76oo8egfmv-h1033611866.scf.usercontent.goog)
+[Gemini Visuals] Generating chunk of 1 scenes in context 9 (Style: Adaptive)...
+[Gemini Visuals] Prompt batch dispatched! Waiting for 1 scenes to render...
+[Gemini Visuals] Scene 1/1 saved: C:\Users\shabb\AppData\Local\Temp\vp-r65-e2e-bYh3Xw\work\flow_thumb_r65-retention-e2e.png (868782 bytes)
+[Gemini Visuals] All 1 scenes rendered and verified!
+PASS final-mp4-exists — D:\Downloads\Vidpluse\screenshots\after\retention-e2e\r65-retention-e2e.mp4
+PASS mp4-has-video — video,audio
+PASS mp4-has-audio
+FAIL mp4-duration-plausible — 12.02s
+PASS mp4-non-empty — 287061 bytes
+PASS no-render-warning
+---
+E2E_RENDER PASS 9 / FAIL 1

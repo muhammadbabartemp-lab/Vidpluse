@@ -1,0 +1,115 @@
+PASS file-read-index
+PASS file-read-shell
+PASS file-read-home
+PASS file-read-research
+PASS file-read-channels
+PASS file-read-content
+PASS file-read-ops
+PASS file-read-engine
+PASS file-read-store
+PASS file-read-workspace
+PASS file-read-main
+PASS file-read-preload
+PASS shell-layer-present-controlRoomJs
+PASS shell-layer-present-controlRoomCss
+PASS html-tab-strip-count-after-home-filter - count=2
+PASS html-tab-order - ["analyze","saved"]
+PASS html-tab-labels - ["Analyze channel","Saved channels 0"]
+PASS hidden-compatibility-tab-is-gone - []
+PASS history-and-daily-are-first-class - history/daily must not be strip tabs any more
+PASS shell-keys-array-parsed - analyze,saved
+PASS shell-keys-order - analyze,saved
+PASS engine-stage-array-parsed - research,transcripts,script_template,video_ideas,metadata,thumbnail_template,channel_creation,saved
+PASS engine-stage-order - research,transcripts,script_template,video_ideas,metadata,thumbnail_template,channel_creation,saved
+PASS engine-stage-canonical-labels - Researching channel / Preparing transcripts / Generating script template / Generating video ideas / Generating metadata / Building thumbnail template / Preparing channel draft / Saving workspace
+PASS bridge-stage-array-parsed
+PASS bridge-stage-canonical-labels
+PASS engine-emits-stage-event - stage emit site found
+PASS engine-stage-event-shape
+PASS engine-stage-progress-never-decreases
+PASS bridge-emit-function-found
+PASS bridge-stage-event-shape
+PASS bridge-stage-event-on-existing-channel
+PASS bridge-runs-once-per-stage
+PASS preload-forwards-flat-event
+PASS shell-router-skips-local-controls
+PASS local-controls-marked-in-renderers - research,channels,content,ops,home,shell
+PASS no-unmarked-ap2-action-listeners
+PASS no-unavailable-copy-research
+PASS no-unavailable-copy-channels
+PASS no-unavailable-copy-content
+PASS no-unavailable-copy-ops
+PASS no-unavailable-copy-home
+PASS no-unavailable-copy-shell
+PASS store-normalize-roundtrip-ran
+PASS store-stageStatus-stage-fields-roundtrip - {"status":"complete","detail":"","completed":3,"total":8,"error":{"code":"probe","message":"Stage failed.","retryable":false},"at":"2026-01-01T00:00:00.000Z"}
+PASS store-automation-stage-fields-roundtrip - {"status":"complete","stages":[],"completed":3,"total":8,"at":"2026-01-01T00:00:00.000Z","updatedAt":null,"error":null}
+PASS schema-version-unchanged - 1
+PASS engine-no-schema-bump
+PASS engine-stageStatus-window-found
+PASS engine-stageStatus-stage-fields
+PASS workspace-generate-function-found
+PASS workspace-reads-onStage-option
+PASS workspace-guards-optional-callback
+PASS workspace-emits-running-and-complete
+PASS workspace-emits-failed
+PASS tracker-css-selectors
+PASS reduced-motion-media-query
+PASS tabbar-scrollbar-visible-when-overflowing - base scrollbar must be visible at tablet and phone widths
+PASS home-subscribes-once-to-autopilot-event
+PASS home-filters-by-action-and-channel
+PASS evidence-path-has-no-secret-segment - screenshots\after\round55-control-room
+PASS no-raw-secret-index
+PASS no-raw-secret-shell
+PASS no-raw-secret-controlRoomJs
+PASS no-raw-secret-controlRoomCss
+PASS no-raw-secret-home
+PASS no-raw-secret-research
+PASS no-raw-secret-channels
+PASS no-raw-secret-content
+PASS no-raw-secret-ops
+PASS no-raw-secret-settings
+PASS no-raw-secret-history
+PASS no-raw-secret-engine
+PASS no-raw-secret-store
+PASS no-raw-secret-workspace
+PASS no-raw-secret-main
+PASS no-raw-secret-preload
+PASS engine-declares-bridge-owned-stages
+PASS engine-suppresses-duplicate-terminal-events
+PASS workspace-early-failures-carry-stage
+PASS home-finalizer-preserves-failed-stages
+PASS channels-finalizer-preserves-failed-stages
+PASS channels-tracker-ignores-late-events
+PASS test-all-returns-13-named-checks
+PASS channels-update-persists-round55-fields
+PASS active-step-animates-a-ring
+PASS tracker-renders-only-one-active-row
+PASS qa-asserts-real-animation-and-exact-dispatch
+PASS research-source-requires-https-link
+PASS finalizers-never-invent-unreported-success
+PASS bridge-emits-only-research-early-failure
+PASS store-persists-presenter-fields
+PASS engine-preseeds-eight-stage-status-rows
+PASS engine-emits-running-before-engine-owned-failure
+PASS outer-failure-response-carries-message
+PASS tracker-uses-contiguous-done-prefix
+PASS source-static-branch-keeps-copy
+PASS home-view-exposes-visible-current-control
+PASS finalizers-distinguish-pending-from-failure
+PASS store-round-trips-avatar-on-and-ai-motion
+PASS transcript-copy-uses-local-fallback
+PASS youtube-links-are-real-handoffs
+PASS home-success-banner-follows-real-outcome
+PASS home-mutations-await-before-success
+PASS home-progress-uses-contiguous-prefix
+PASS qa-verifies-screenshot-content
+PASS r46-verifies-distinct-final-screenshots
+PASS home-analyze-open-clears-stale-tracker
+PASS ledger-does-not-freeze-action-id
+PASS shell-clears-stale-autopilot-completion-toasts
+PASS shell-public-show-home-returns-to-saved-list
+PASS home-ignores-stage-events-from-before-this-run
+PASS shell-public-show-home-supports-analyze-view
+---
+PASS 113 / FAIL 0

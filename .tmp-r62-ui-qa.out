@@ -1,0 +1,60 @@
+
+[MasterKeys] Local-only network guard active (legacy host blocked, other hosts pass through)
+Error occurred in handler for 'character-lock-image-get': Error: No handler registered for 'character-lock-image-get'
+    at WebContents.<anonymous> (node:electron/js2c/browser_init:2:87136)
+    at WebContents.emit (node:events:518:28)
+Error occurred in handler for 'video-settings-get': Error: No handler registered for 'video-settings-get'
+    at WebContents.<anonymous> (node:electron/js2c/browser_init:2:87136)
+    at WebContents.emit (node:events:518:28)
+PASS desktop stage exists
+PASS desktop stage visible
+PASS desktop workspace cards
+PASS desktop no stage overflow
+PASS click suggest names
+PASS action suggest-names
+PASS click pick name
+PASS action name-pick
+PASS prompt input set
+PASS click save prompt
+PASS action prompt-save
+PASS click write logo
+PASS action write-logo
+PASS click create drafts
+PASS action create-drafts
+PASS click select child
+PASS child select stays local
+PASS click first delete click
+PASS child delete needs confirmation
+PASS click confirm delete
+PASS action child-delete
+PASS click forced failure clear
+PASS forced-failure-error-surfaced
+PASS forced-failure-no-success
+PASS shot stage-8-desktop
+SHOT d:\Downloads\Vidpluse\screenshots\after\r62-channel-draft\stage-8-desktop.png
+Error occurred in handler for 'character-lock-image-get': Error: No handler registered for 'character-lock-image-get'
+    at WebContents.<anonymous> (node:electron/js2c/browser_init:2:87136)
+    at WebContents.emit (node:events:518:28)
+Error occurred in handler for 'video-settings-get': Error: No handler registered for 'video-settings-get'
+    at WebContents.<anonymous> (node:electron/js2c/browser_init:2:87136)
+    at WebContents.emit (node:events:518:28)
+PASS tablet stage exists
+PASS tablet stage visible
+PASS tablet workspace cards
+PASS tablet no stage overflow
+PASS shot stage-8-tablet
+SHOT d:\Downloads\Vidpluse\screenshots\after\r62-channel-draft\stage-8-tablet.png
+Error occurred in handler for 'character-lock-image-get': Error: No handler registered for 'character-lock-image-get'
+    at WebContents.<anonymous> (node:electron/js2c/browser_init:2:87136)
+    at WebContents.emit (node:events:518:28)
+Error occurred in handler for 'video-settings-get': Error: No handler registered for 'video-settings-get'
+    at WebContents.<anonymous> (node:electron/js2c/browser_init:2:87136)
+    at WebContents.emit (node:events:518:28)
+PASS mobile stage exists
+PASS mobile stage visible
+PASS mobile workspace cards
+PASS mobile no stage overflow
+PASS shot stage-8-mobile
+SHOT d:\Downloads\Vidpluse\screenshots\after\r62-channel-draft\stage-8-mobile.png
+---
+R62 UI: 35/35

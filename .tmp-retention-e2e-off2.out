@@ -1,0 +1,12 @@
+[ShotTemplateEngine] motion_source counts: template=0 ai=0 manual=4
+PASS build-storyboard-ran — scenes=4
+PASS retention-applied-to-every-scene — first=undefined
+PASS source-catalogue-not-applied-when-disabled
+PASS overlay-off-has-no-retention
+FAIL harness-exception — TypeError: Cannot read properties of undefined (reading 'filter')
+    at D:\Downloads\Vidpluse\scripts\qa-retention-e2e.js:123:70
+    at Array.flatMap (<anonymous>)
+    at D:\Downloads\Vidpluse\scripts\qa-retention-e2e.js:123:35
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+---
+E2E_RENDER PASS 4 / FAIL 1

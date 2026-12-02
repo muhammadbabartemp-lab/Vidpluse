@@ -1,0 +1,68 @@
+/* Host styling for the exact videosprint TemplateGallery bundle.
+   The component renders in a shadow root with its own compiled stylesheet,
+   so only the host shell and CSS variables live here. */
+.vp-source-gallery {
+    --radius: 0.875rem;
+    --background: #0f1115;
+    --foreground: #e8eaed;
+    --card: #15181d;
+    --card-foreground: #e8eaed;
+    --popover: #1c2027;
+    --popover-foreground: #e8eaed;
+    --primary: #40c9e8;
+    --primary-foreground: #081014;
+    --secondary: #1d2229;
+    --secondary-foreground: #e8eaed;
+    --muted: #1b2027;
+    --muted-foreground: #a3a8b1;
+    --accent: #22313a;
+    --accent-foreground: #e8eaed;
+    --destructive: #e45959;
+    --destructive-foreground: #ffffff;
+    --border: rgba(64, 201, 232, 0.16);
+    --input: rgba(255, 255, 255, 0.12);
+    --ring: #40c9e8;
+    --frame-ink: #07080a;
+    --frame-text: #f4f6f8;
+    --frame-paper: #edf0f2;
+    --frame-line: #c9ced6;
+    --frame-teal: #2dd4bf;
+    --frame-navy: #183153;
+    display: block;
+    min-height: 520px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    color: var(--foreground);
+    font-family: inherit;
+}
+
+.vp-source-gallery::part(empty) {
+    color: var(--muted-foreground);
+}
+
+.vp-source-gallery [data-vp-source-react] {
+    min-height: 520px;
+}
+
+.ah-gallery.vp-source-gallery-card {
+    min-width: 0;
+}
+
+.ah-gallery.vp-source-gallery-card .vp-source-gallery {
+    margin-top: 16px;
+}
+
+#shot-template-panel .vp-source-gallery {
+    border: 0;
+    border-radius: 0;
+    min-height: 0;
+}
+
+@media (max-width: 768px) {
+    .vp-source-gallery {
+        min-height: 460px;
+        border-radius: 8px;
+    }
+}

@@ -1,0 +1,112 @@
+{
+    "name": "vidpulse-ai-studio",
+    "version": "1.1.54",
+    "description": "VidPulse AI - Professional Desktop Video Generation Studio",
+    "main": "bootstrap.js",
+    "author": "VidPulse AI",
+    "license": "Commercial",
+    "scripts": {
+        "start": "electron .",
+        "build": "electron-builder --win",
+        "pack": "electron-builder --dir",
+        "dist": "electron-builder --win --x64",
+        "fetch-binaries": "node scripts/fetch-binaries.js",
+        "build:installer": "node scripts/fetch-binaries.js && node build_package.js",
+        "fetch-fonts": "node scripts/fetch-fonts.js"
+    },
+    "dependencies": {
+        "archiver": "^5.3.2",
+        "axios": "^1.7.9",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2",
+        "fluent-ffmpeg": "^2.1.3",
+        "form-data": "^4.0.1",
+        "msedge-tts": "2.1.0",
+        "ws": "^8.18.0",
+        "yauzl": "^2.10.0"
+    },
+    "devDependencies": {
+        "electron": "^33.2.1",
+        "electron-builder": "^25.1.8",
+        "javascript-obfuscator": "^5.6.0",
+        "playwright-core": "^1.56.1"
+    },
+    "build": {
+        "appId": "com.vidpulse.studio",
+        "productName": "VidPulse AI Studio",
+        "directories": {
+            "output": "dist",
+            "buildResources": "build"
+        },
+        "win": {
+            "target": [
+                {
+                    "target": "nsis",
+                    "arch": [
+                        "x64"
+                    ]
+                },
+                {
+                    "target": "portable",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ],
+            "icon": "build/icon.ico",
+            "requestedExecutionLevel": "asInvoker"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true,
+            "allowElevation": true,
+            "createDesktopShortcut": true,
+            "createStartMenuShortcut": true,
+            "shortcutName": "VidPulse AI Studio",
+            "uninstallDisplayName": "VidPulse AI Studio",
+            "artifactName": "VidPulse-AI-Setup-${version}.${ext}"
+        },
+        "portable": {
+            "artifactName": "VidPulse-AI-Portable-${version}.${ext}"
+        },
+        "files": [
+            "ota/**/*",
+            "bootstrap.js",
+            "main.js",
+            "preload.js",
+            "config.js",
+            "src/**/*",
+            "!node_modules/electron",
+            "!node_modules/electron-builder",
+            "!node_modules/javascript-obfuscator"
+        ],
+        "asar": true,
+        "extraResources": [
+            {
+                "from": "bin/ffmpeg",
+                "to": "bin/ffmpeg"
+            },
+            {
+                "from": "bin/whisper",
+                "to": "bin/whisper"
+            },
+            {
+                "to": "bin/vosk-model",
+                "from": "bin/vosk-model"
+            },
+            {
+                "to": "bin/cli-proxy-api.exe",
+                "from": "bin/cli-proxy-api.exe"
+            },
+            {
+                "to": "bin/ddg_search_engine.py",
+                "from": "bin/ddg_search_engine.py"
+            },
+            {
+                "to": "bin/voice_align.py",
+                "from": "bin/voice_align.py"
+            }
+        ]
+    }
+}

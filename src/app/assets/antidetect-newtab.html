@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New Tab</title>
+    <link rel="stylesheet" href="css/antidetect-newtab.css">
+</head>
+<body>
+    <header id="ant-newtab-header" class="ant-newtab-header">
+        <span id="ant-newtab-profile" class="ant-newtab-chip" title="Profile" hidden></span>
+        <span id="ant-newtab-location" class="ant-newtab-chip" title="Location" hidden></span>
+    </header>
+
+    <main class="ant-newtab-main">
+        <h1 class="ant-newtab-title">New Tab</h1>
+        <form id="ant-newtab-form" class="ant-newtab-form" autocomplete="off">
+            <input type="text" id="ant-newtab-url" spellcheck="false"
+                   aria-label="Search or enter address" placeholder="Search or enter address">
+            <button type="submit" id="ant-newtab-go" aria-label="Go">Go</button>
+        </form>
+        <p id="ant-newtab-hint" class="ant-newtab-hint">Enter a web address to get started.</p>
+    </main>
+
+    <script src="js/antidetect-newtab.js"></script>
+</body>
+</html>

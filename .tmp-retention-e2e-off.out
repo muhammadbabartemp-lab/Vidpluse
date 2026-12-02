@@ -1,0 +1,10 @@
+[ShotTemplateEngine] motion_source counts: template=0 ai=0 manual=4
+PASS build-storyboard-ran — scenes=4
+PASS retention-applied-to-every-scene — first=undefined
+FAIL harness-exception — TypeError: Cannot read properties of undefined (reading 'shot_layouts')
+    at D:\Downloads\Vidpluse\scripts\qa-retention-e2e.js:121:97
+    at Array.every (<anonymous>)
+    at D:\Downloads\Vidpluse\scripts\qa-retention-e2e.js:121:70
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+---
+E2E_RENDER PASS 2 / FAIL 1

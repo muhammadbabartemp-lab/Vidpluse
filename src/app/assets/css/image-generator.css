@@ -1,0 +1,444 @@
+/* ROUND 22 — Tools Hub Image Generator.
+   Every selector is scoped to #view-image-generator; no global rules. */
+
+#view-image-generator {
+  --ig-primary: var(--primary, #BEFF00);
+  --ig-text: #EDEFF2;
+  --ig-text-2: #A3A8B1;
+  --ig-surface: #14161C;
+  --ig-well: #0B0C0F;
+  --ig-border: rgba(255, 255, 255, .08);
+  --ig-danger: #F87171;
+  max-width: 1280px;
+  margin: 0 auto;
+  color: var(--ig-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#view-image-generator *,
+#view-image-generator *::before,
+#view-image-generator *::after { box-sizing: border-box; }
+
+/* Author display rules must not defeat the shell's [hidden] placeholders. */
+#view-image-generator [hidden] { display: none !important; }
+
+/* Layout — shell-provided wrapper aliases. */
+#view-image-generator .ig-layout,
+#view-image-generator .ig-workspace,
+#view-image-generator .ig-grid,
+#view-image-generator .ig-shell,
+#view-image-generator .ig-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+#view-image-generator .ig-card,
+#view-image-generator .ig-panel,
+#view-image-generator .ig-section,
+#view-image-generator .ig-tool-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--ig-border);
+  border-radius: 12px;
+  background: var(--ig-surface);
+}
+
+#view-image-generator .ig-title,
+#view-image-generator .ig-heading,
+#view-image-generator .ig-card h2 {
+  margin: 0 0 12px;
+  color: var(--ig-text);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+#view-image-generator .ig-label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--ig-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#view-image-generator .ig-hint {
+  margin: 0 0 12px;
+  color: var(--ig-text-2);
+  font-size: 14px;
+}
+
+/* Prompt well */
+#view-image-generator #ig-prompts,
+#view-image-generator .ig-textarea {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ig-border);
+  border-radius: 12px;
+  background: var(--ig-well);
+  color: var(--ig-text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color 180ms ease;
+}
+
+#view-image-generator #ig-prompts::placeholder,
+#view-image-generator .ig-textarea::placeholder { color: var(--ig-text-2); opacity: 1; }
+
+#view-image-generator #ig-prompts:hover,
+#view-image-generator .ig-textarea:hover { border-color: rgba(255, 255, 255, .16); }
+
+#view-image-generator #ig-count,
+#view-image-generator .ig-count {
+  margin: 6px 0 12px;
+  color: var(--ig-text-2);
+  font-size: 14px;
+  text-align: right;
+}
+
+/* Aspect ratio chips */
+#view-image-generator #ig-ratio,
+#view-image-generator .ig-ratio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+#view-image-generator #ig-ratio button,
+#view-image-generator .ig-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ig-border);
+  border-radius: 8px;
+  background: var(--ig-surface);
+  color: var(--ig-text-2);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+#view-image-generator #ig-ratio button:hover,
+#view-image-generator .ig-chip:hover {
+  border-color: rgba(255, 255, 255, .18);
+  color: var(--ig-text);
+}
+
+#view-image-generator #ig-ratio button.is-active,
+#view-image-generator #ig-ratio button[aria-pressed="true"],
+#view-image-generator .ig-chip.is-active {
+  border-color: var(--ig-primary);
+  background: rgba(190, 255, 0, .06);
+  color: var(--ig-primary);
+}
+
+/* Actions */
+#view-image-generator #ig-generate,
+#view-image-generator #ig-retry,
+#view-image-generator #ig-open-folder,
+#view-image-generator .ig-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+#view-image-generator #ig-generate {
+  border: 1px solid var(--ig-primary);
+  background: var(--ig-primary);
+  color: #07080A;
+}
+
+#view-image-generator #ig-generate:hover:not(:disabled) { opacity: .9; }
+#view-image-generator #ig-generate:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Neutralize the global .btn-primary glow (theme-v2.css); this button uses a 1px border only.
+   The :focus-visible outline ring below is intentionally untouched. */
+#view-image-generator #ig-generate,
+#view-image-generator #ig-generate:hover,
+#view-image-generator #ig-generate:disabled { box-shadow: none; }
+
+#view-image-generator #ig-retry,
+#view-image-generator #ig-open-folder,
+#view-image-generator .ig-btn-secondary {
+  border: 1px solid var(--ig-border);
+  background: var(--ig-surface);
+  color: var(--ig-text);
+}
+
+#view-image-generator #ig-retry:hover,
+#view-image-generator #ig-open-folder:hover,
+#view-image-generator .ig-btn-secondary:hover { border-color: rgba(255, 255, 255, .18); }
+
+#view-image-generator #ig-generate svg,
+#view-image-generator #ig-retry svg,
+#view-image-generator #ig-open-folder svg,
+#view-image-generator .ig-btn svg { width: 16px; height: 16px; flex: none; }
+
+/* Progress */
+#view-image-generator #ig-progress,
+#view-image-generator .ig-progress { margin: 12px 0 0; }
+
+#view-image-generator .ig-bar-wrap {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .08);
+}
+
+#view-image-generator #ig-bar,
+#view-image-generator .ig-bar {
+  width: 0;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--ig-primary);
+  transition: width 180ms ease;
+}
+
+#view-image-generator #ig-msg,
+#view-image-generator .ig-msg {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: var(--ig-text-2);
+  font-size: 14px;
+}
+
+/* Inline error banner and recovery actions */
+#view-image-generator #ig-error,
+#view-image-generator .ig-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  gap: 8px 12px;
+  margin: 12px 0 0;
+  padding: 12px;
+  border: 1px solid var(--ig-border);
+  border-radius: 8px;
+  background: rgba(248, 113, 113, .06);
+  color: var(--ig-danger);
+  font-size: 14px;
+}
+
+#view-image-generator #ig-error .ig-error-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#view-image-generator .ig-connect { min-height: 44px; }
+
+#view-image-generator .ig-connect-hint {
+  flex: 1 1 100%;
+  color: var(--ig-text-2, #A3A8B1);
+  font-size: 14px;
+}
+
+/* Ordered per-prompt status */
+#view-image-generator #ig-status,
+#view-image-generator .ig-status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  counter-reset: ig-row;
+}
+
+#view-image-generator .ig-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ig-border);
+  border-radius: 8px;
+  background: var(--ig-well);
+  font-size: 14px;
+  counter-increment: ig-row;
+}
+
+#view-image-generator .ig-status-row::before {
+  content: counter(ig-row) ".";
+  flex: none;
+  color: var(--ig-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+#view-image-generator .ig-status-icon { display: inline-flex; flex: none; }
+#view-image-generator .ig-status-icon svg { width: 16px; height: 16px; color: var(--ig-primary); }
+#view-image-generator .ig-status-row.is-fail .ig-status-icon svg { color: var(--ig-danger); }
+
+#view-image-generator .ig-status-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ig-text);
+  overflow-wrap: anywhere;
+}
+
+#view-image-generator .ig-status-error {
+  flex: 1 1 100%;
+  color: var(--ig-danger);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Results */
+#view-image-generator #ig-results,
+#view-image-generator .ig-results { min-height: 120px; }
+
+#view-image-generator .ig-results-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* When empty, collapse the grid so the copy spans the full width. Specificity
+   (1,2,0) keeps this ahead of the 2-column tablet/phone override. */
+#view-image-generator .ig-results-body:has(.ig-empty) { grid-template-columns: 1fr; }
+
+#view-image-generator .ig-thumb {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ig-border);
+  border-radius: 8px;
+  background: var(--ig-well);
+}
+
+#view-image-generator .ig-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ig-thumb-ratio, 16 / 9);
+  object-fit: cover;
+  background: #07080A;
+}
+
+#view-image-generator .ig-thumb-cap {
+  padding: 8px;
+  color: var(--ig-text-2);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#view-image-generator .ig-thumb-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 140px;
+  padding: 12px;
+  text-align: center;
+}
+
+#view-image-generator .ig-failed-icon svg { width: 20px; height: 20px; color: var(--ig-danger); }
+
+#view-image-generator .ig-failed-text {
+  margin: 0;
+  color: var(--ig-danger);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#view-image-generator .ig-empty {
+  margin: 0;
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--ig-well);
+  color: var(--ig-text-2);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Keyboard focus */
+#view-image-generator #ig-prompts:focus-visible,
+#view-image-generator #ig-ratio button:focus-visible,
+#view-image-generator #ig-generate:focus-visible,
+#view-image-generator #ig-retry:focus-visible,
+#view-image-generator #ig-open-folder:focus-visible,
+#view-image-generator .ig-btn:focus-visible,
+#view-image-generator .ig-chip:focus-visible {
+  border-color: var(--ig-primary);
+  outline: 2px solid var(--ig-primary);
+  outline-offset: 2px;
+}
+
+/* Tablet / phone */
+@media (max-width: 900px) {
+  #view-image-generator .ig-layout,
+  #view-image-generator .ig-workspace,
+  #view-image-generator .ig-grid,
+  #view-image-generator .ig-shell,
+  #view-image-generator .ig-wrap { grid-template-columns: minmax(0, 1fr); }
+
+  #view-image-generator .ig-results-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  #view-image-generator #ig-prompts,
+  #view-image-generator .ig-textarea { min-height: 200px; }
+
+  #view-image-generator #ig-ratio button,
+  #view-image-generator .ig-chip { min-height: 44px; }
+
+  #view-image-generator #ig-generate,
+  #view-image-generator #ig-retry,
+  #view-image-generator #ig-open-folder,
+  #view-image-generator .ig-btn { width: 100%; min-height: 44px; }
+}
+
+/* Mobile compact header: consume the short title set by showView(). */
+@media (max-width: 600px) {
+  body[data-view="image-generator"] .app-header .header-title {
+    font-size: 0 !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+  }
+  body[data-view="image-generator"] .app-header .header-title::after {
+    content: attr(data-short-title);
+    font-size: 0.85rem !important;
+    font-weight: 650 !important;
+    color: inherit !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Motion is decorative only; never required to understand the workspace. */
+@media (prefers-reduced-motion: reduce) {
+  #view-image-generator #ig-bar,
+  #view-image-generator #ig-prompts,
+  #view-image-generator #ig-ratio button,
+  #view-image-generator #ig-generate,
+  #view-image-generator #ig-retry,
+  #view-image-generator #ig-open-folder,
+  #view-image-generator .ig-btn,
+  #view-image-generator .ig-chip { transition: none !important; }
+}

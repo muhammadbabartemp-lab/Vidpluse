@@ -1,0 +1,75 @@
+/* ROUND 62 — stage-8 Channel draft workspace. Scoped to .ah-sec-channel only. */
+#ap2-root .ah-sec-channel .cd-workspace { display: grid; gap: 14px; min-width: 0; }
+#ap2-root .ah-sec-channel .cd-card,
+#ap2-root .ah-sec-channel .cd-auto {
+  min-width: 0; padding: 14px; border: 1px solid var(--ah-line, #d7dde5);
+  border-radius: 12px; background: var(--ah-surface, #fff);
+}
+#ap2-root .ah-sec-channel .cd-auto { border-color: color-mix(in srgb, var(--ah-accent, #2563eb) 35%, var(--ah-line, #d7dde5)); }
+#ap2-root .ah-sec-channel .cd-card-head {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 8px 12px; min-width: 0; margin-bottom: 10px;
+}
+#ap2-root .ah-sec-channel .cd-card-head h4,
+#ap2-root .ah-sec-channel .cd-card-head h5 { margin: 0; font-size: 14px; color: var(--ah-text, #111827); }
+#ap2-root .ah-sec-channel .cd-card-head p { margin: 4px 0 0; font-size: 12px; color: var(--ah-text-2, #64748b); overflow-wrap: anywhere; }
+#ap2-root .ah-sec-channel .cd-section { min-width: 0; padding-top: 12px; border-top: 1px solid var(--ah-line, #d7dde5); }
+#ap2-root .ah-sec-channel .cd-section + .cd-section { margin-top: 14px; }
+#ap2-root .ah-sec-channel .cd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#ap2-root .ah-sec-channel .cd-prompt {
+  min-width: 0; padding: 10px; border: 1px solid var(--ah-line, #d7dde5); border-radius: 9px;
+  background: var(--ah-surface-3, #f8fafc);
+}
+#ap2-root .ah-sec-channel .cd-prompt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 7px; }
+#ap2-root .ah-sec-channel .cd-prompt-head strong { font-size: 12px; color: var(--ah-text, #111827); overflow-wrap: anywhere; }
+#ap2-root .ah-sec-channel .cd-prompt-head span { flex: 1 1 140px; font-size: 11px; color: var(--ah-text-2, #64748b); }
+#ap2-root .ah-sec-channel .cd-field { display: block; min-width: 0; margin-top: 8px; }
+#ap2-root .ah-sec-channel .cd-field > span { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 600; color: var(--ah-text, #111827); }
+#ap2-root .ah-sec-channel .cd-input,
+#ap2-root .ah-sec-channel .cd-number,
+#ap2-root .ah-sec-channel .cd-select,
+#ap2-root .ah-sec-channel .cd-textarea {
+  display: block; width: 100%; max-width: 100%; min-width: 0; padding: 8px 10px;
+  border: 1px solid var(--ah-line, #d7dde5); border-radius: 8px;
+  background: var(--ah-surface, #fff); color: var(--ah-text, #111827);
+  font: inherit; font-size: 13px; overflow-wrap: anywhere;
+}
+#ap2-root .ah-sec-channel .cd-textarea { resize: vertical; line-height: 1.55; }
+#ap2-root .ah-sec-channel .cd-prompt-box { min-height: 92px; font-size: 12px; }
+#ap2-root .ah-sec-channel .cd-input:focus-visible,
+#ap2-root .ah-sec-channel .cd-number:focus-visible,
+#ap2-root .ah-sec-channel .cd-select:focus-visible,
+#ap2-root .ah-sec-channel .cd-textarea:focus-visible { outline: 2px solid var(--ah-accent, #2563eb); outline-offset: 1px; }
+#ap2-root .ah-sec-channel .cd-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; margin-top: 8px; }
+#ap2-root .ah-sec-channel .cd-count { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ah-text-2, #64748b); }
+#ap2-root .ah-sec-channel .cd-number { width: 74px; }
+#ap2-root .ah-sec-channel .cd-hint { margin: 7px 0; font-size: 12px; color: var(--ah-text-2, #64748b); overflow-wrap: anywhere; }
+#ap2-root .ah-sec-channel .cd-error { padding: 9px 10px; border: 1px solid var(--ah-danger, #dc2626); border-radius: 8px; color: var(--ah-danger, #dc2626); font-size: 12px; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-channel .cd-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 10px; }
+#ap2-root .ah-sec-channel .cd-name {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px;
+  min-width: 0; padding: 9px 10px; border: 1px solid var(--ah-line, #d7dde5);
+  border-radius: 9px; background: var(--ah-surface, #fff); color: var(--ah-text, #111827);
+  text-align: left; cursor: pointer;
+}
+#ap2-root .ah-sec-channel .cd-name:hover { border-color: var(--ah-accent, #2563eb); }
+#ap2-root .ah-sec-channel .cd-name.is-active { border-color: var(--ah-accent, #2563eb); background: color-mix(in srgb, var(--ah-accent, #2563eb) 8%, var(--ah-surface, #fff)); }
+#ap2-root .ah-sec-channel .cd-name strong { grid-column: 2; font-size: 12px; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-channel .cd-name small { grid-column: 2; font-size: 11px; color: var(--ah-text-2, #64748b); overflow-wrap: anywhere; }
+#ap2-root .ah-sec-channel .cd-rank { grid-row: 1 / span 2; align-self: center; font-size: 11px; color: var(--ah-text-2, #64748b); }
+#ap2-root .ah-sec-channel .cd-badge { grid-column: 2; justify-self: start; padding: 1px 6px; border-radius: 999px; background: var(--ah-surface-3, #f8fafc); font-size: 10px; color: var(--ah-text-2, #64748b); }
+#ap2-root .ah-sec-channel .cd-children { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+#ap2-root .ah-sec-channel .cd-child { min-width: 0; padding: 10px; border: 1px solid var(--ah-line, #d7dde5); border-radius: 9px; background: var(--ah-surface, #fff); }
+#ap2-root .ah-sec-channel .cd-child-pick { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--ah-text, #111827); overflow-wrap: anywhere; }
+#ap2-root .ah-sec-channel .cd-child p { margin: 7px 0 0; font-size: 12px; color: var(--ah-text-2, #64748b); overflow-wrap: anywhere; }
+#ap2-root .ah-sec-channel .cd-child input[type="checkbox"] { accent-color: var(--ah-accent, #2563eb); }
+@media (max-width: 760px) {
+  #ap2-root .ah-sec-channel .cd-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  #ap2-root .ah-sec-channel .cd-card,
+  #ap2-root .ah-sec-channel .cd-auto { padding: 10px; }
+  #ap2-root .ah-sec-channel .cd-toolbar .ah-btn { flex: 1 1 auto; }
+  #ap2-root .ah-sec-channel .cd-names,
+  #ap2-root .ah-sec-channel .cd-children { grid-template-columns: minmax(0, 1fr); }
+}

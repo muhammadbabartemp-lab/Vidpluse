@@ -1,0 +1,2916 @@
+/**
+ * VidPulse Autopilot v2 — calm graphite "control room" visual system.
+ *
+ * Scope: everything is namespaced under #ap2-root. Legacy `ap2-*` and
+ * `av-*` selectors stay for harness compatibility; new `ux-*` presentation
+ * classes share one 12/14/16/20/24 type scale, an 8px spacing grid and
+ * 8/12/16 radii. Colors come only from existing VidPulse tokens via var()
+ * and color-mix(); no external palette is imported.
+ */
+
+/* ============================================================
+   1. SCOPE / LOCAL TOKENS
+   ============================================================ */
+#ap2-root {
+  /* Derive local aliases from the app's existing variables so this file
+     works whether theme-v2.css is present or the base tokens are used. */
+  --ap2-accent: var(--primary, #BEFF00);
+  /* Alpha variants are mixed from the accent token itself, so they stay in
+     sync with the active theme instead of freezing a source-palette hex. */
+  --ap2-accent-soft: color-mix(in srgb, var(--ap2-accent) 9%, transparent);
+  --ap2-accent-soft-2: color-mix(in srgb, var(--ap2-accent) 5%, transparent);
+  --ap2-accent-line: color-mix(in srgb, var(--ap2-accent) 32%, transparent);
+  --ap2-accent-glow: color-mix(in srgb, var(--ap2-accent) 18%, transparent);
+
+  --ap2-bg: var(--bg-950, #07080A);
+  --ap2-surface: var(--bg-900, #0B0C0F);
+  --ap2-surface-2: var(--bg-850, #131418);
+  --ap2-surface-3: var(--bg-800, #1C1D22);
+  --ap2-surface-4: var(--bg-700, #25272D);
+
+  --ap2-line: var(--border, rgba(255, 255, 255, 0.08));
+  --ap2-line-strong: var(--border-light, rgba(255, 255, 255, 0.13));
+  --ap2-text: var(--text-primary, #EDEFF2);
+  --ap2-text-2: var(--text-secondary, #A3A8B1);
+  /* Lift muted text toward the primary text so it keeps AA-ish contrast on
+     the darkest surfaces even when the app's --text-muted token is dim. */
+  --ap2-text-3: color-mix(in srgb, var(--text-muted, #9BA1AC) 70%, var(--ap2-text));
+  --ap2-danger: var(--danger, #EF4444);
+
+  /* Radii snap to the shared 8/12/16 scale; elevation is deliberately off. */
+  --ap2-r: 8px;
+  --ap2-r-lg: 12px;
+  --ap2-r-xl: 16px;
+  --ap2-shadow: none;
+
+  /* One Lucide icon system: 14px inline, 16px default, 20px headings. */
+  --ap2-icon-sm: 14px;
+  --ap2-icon-md: 16px;
+  --ap2-icon-lg: 20px;
+
+  box-sizing: border-box;
+  /* UI-040: theme native checkboxes/radios to the dark surface instead of
+     letting the OS paint bright white controls inside the Autopilot panels. */
+  color-scheme: dark;
+  accent-color: var(--ap2-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  /* UI-026: the surrounding app grid sizes its 1fr track from this subtree's
+     min-content. Inline-size containment severs that feedback loop so the
+     root always resolves to the available width instead of the 14-tab strip's
+     intrinsic width; clip is the final guard against document-level overflow. */
+  container-type: inline-size;
+  overflow-x: clip;
+  padding: 16px;
+  color: var(--ap2-text);
+  background: var(--ap2-bg);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+  font-family: var(--font-sans, inherit);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root *,
+#ap2-root *::before,
+#ap2-root *::after { box-sizing: border-box; }
+#ap2-root button,
+#ap2-root input,
+#ap2-root select,
+#ap2-root textarea { font: inherit; color: inherit; }
+#ap2-root svg.lucide,
+#ap2-root svg[data-lucide] {
+  width: var(--ap2-icon-md);
+  height: var(--ap2-icon-md);
+  stroke-width: 1.75;
+  flex: 0 0 auto;
+}
+#ap2-root .icon-xs,
+#ap2-root .ux-card-title svg,
+#ap2-root .ux-label svg,
+#ap2-root .ux-chip svg { width: var(--ap2-icon-sm); height: var(--ap2-icon-sm); stroke-width: 1.75; }
+#ap2-root .icon-md,
+#ap2-root .av-header-icon svg,
+#ap2-root .ux-title svg { width: var(--ap2-icon-lg); height: var(--ap2-icon-lg); stroke-width: 1.75; }
+#ap2-root .icon-sm { stroke-width: 1.75; }
+#ap2-root ::-webkit-scrollbar { width: 8px; height: 8px; }
+#ap2-root ::-webkit-scrollbar-track { background: transparent; }
+#ap2-root ::-webkit-scrollbar-thumb {
+  background: var(--ap2-surface-4);
+  border-radius: 99px;
+}
+
+/* ============================================================
+   2. TOP BAR
+   ============================================================ */
+/* Header/hero, status strip and banner DOM were removed in ROUND 11;
+   their dedicated brand/stat/status/banner rules are gone. The tab bar
+   now sits at the top of #ap2-root. */
+#ap2-root .ap2-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+}
+
+/* ============================================================
+   3. TAB BAR
+   ============================================================ */
+#ap2-root .ap2-tabbar,
+#ap2-root .ap2-tab-bar {
+  display: flex;
+  align-items: stretch;
+  /* UI-024: wrap instead of silently scrolling past tab 10. All 14 labels
+     stay in order, in the DOM and in the selected state. */
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+  scrollbar-width: none;
+}
+#ap2-root .ap2-tabbar::-webkit-scrollbar,
+#ap2-root .ap2-tab-bar::-webkit-scrollbar { display: none; }
+#ap2-root button[data-ap2-tab],
+#ap2-root .ap2-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  color: var(--ap2-text-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+#ap2-root button[data-ap2-tab]:hover,
+#ap2-root .ap2-tab:hover {
+  color: var(--ap2-text);
+  background: var(--ap2-accent-soft-2);
+}
+#ap2-root button[data-ap2-tab]:focus-visible,
+#ap2-root .ap2-tab:focus-visible {
+  outline: 2px solid var(--ap2-accent);
+  outline-offset: 2px;
+}
+#ap2-root button[data-ap2-tab].active,
+#ap2-root button[data-ap2-tab].is-active,
+#ap2-root button[data-ap2-tab][aria-selected="true"],
+#ap2-root .ap2-tab.active,
+#ap2-root .ap2-tab.is-active,
+#ap2-root .ap2-tab[aria-selected="true"] {
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border-color: var(--ap2-accent-line);
+  box-shadow: inset 0 -2px 0 var(--ap2-accent);
+}
+#ap2-root button[data-ap2-tab] i,
+#ap2-root button[data-ap2-tab] svg,
+#ap2-root .ap2-tab i,
+#ap2-root .ap2-tab svg { flex: 0 0 auto; }
+#ap2-root button[data-ap2-tab].active i,
+#ap2-root button[data-ap2-tab].active svg,
+#ap2-root .ap2-tab.active i,
+#ap2-root .ap2-tab.active svg { color: var(--ap2-accent); }
+/* 14 tabs now live in this bar: keep it pinned, scrollable and never clipped. */
+#ap2-root .ap2-tabbar,
+#ap2-root .ap2-tab-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  max-width: 100%;
+  scroll-snap-type: x proximity;
+}
+#ap2-root .ap2-tabbar .ap2-tab,
+#ap2-root .ap2-tab-bar .ap2-tab,
+#ap2-root .ap2-tabbar button[data-ap2-tab],
+#ap2-root .ap2-tab-bar button[data-ap2-tab] { scroll-snap-align: start; }
+
+/* Panel visibility: supports `.active` / `.is-active` classes and the
+   native `hidden` attribute. With no active marker, panels render normally.
+   The :has() subject is #ap2-root and both sides are descendants of it, so
+   these rules can never hide panels elsewhere on the page. */
+#ap2-root [id^="ap2-panel-"],
+#ap2-root .ap2-panel { display: block; min-width: 0; }
+#ap2-root:has([id^="ap2-panel-"].active, [id^="ap2-panel-"].is-active, .ap2-panel.active, .ap2-panel.is-active)
+  :is([id^="ap2-panel-"], .ap2-panel):not(.active):not(.is-active) {
+  display: none;
+}
+#ap2-root [id^="ap2-panel-"][hidden],
+#ap2-root .ap2-panel[hidden] { display: none !important; }
+#ap2-root .ap2-tab[hidden] { display: none !important; }
+
+/* ============================================================
+   4. SPLIT LAYOUT / GRIDS
+   ============================================================ */
+#ap2-root .ap2-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.55fr);
+  gap: 12px;
+  align-items: start;
+  min-width: 0;
+}
+#ap2-root .ap2-split.ap2-split-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#ap2-root .ap2-split.ap2-split-wide { grid-template-columns: minmax(260px, 0.5fr) minmax(0, 1fr); }
+#ap2-root .ap2-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+#ap2-root .ap2-grid.ap2-grid-tight { gap: 6px; }
+#ap2-root .ap2-grid.ap2-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#ap2-root .ap2-grid.ap2-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#ap2-root .ap2-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+#ap2-root .ap2-spacer { flex: 1 1 auto; }
+
+/* ============================================================
+   5. CARDS
+   ============================================================ */
+#ap2-root .ap2-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+  box-shadow: var(--ap2-shadow);
+  overflow: hidden;
+}
+#ap2-root .ap2-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-height: 44px;
+  padding: 12px 16px;
+  background: var(--ap2-surface-2);
+  border-bottom: 1px solid var(--ap2-line);
+}
+#ap2-root .ap2-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+#ap2-root .ap2-card-title::before { content: none; }
+#ap2-root .ap2-card-hint { color: var(--ap2-text-3); font-size: 12px; }
+#ap2-root .ap2-card-body { padding: 16px; min-width: 0; }
+#ap2-root .ap2-card-body.ap2-card-body-tight { padding: 8px; }
+#ap2-root .ap2-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--ap2-line);
+  background: var(--ap2-surface-2);
+}
+
+/* ============================================================
+   6. TABLES
+   ============================================================ */
+#ap2-root .ap2-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+}
+/* The shell's table helper emits core's `.data-table`, so theme it here with
+   the same rules as `.ap2-table` — still scoped to #ap2-root, no global CSS. */
+#ap2-root .ap2-table,
+#ap2-root .data-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+#ap2-root .ap2-table th,
+#ap2-root .ap2-table td,
+#ap2-root .data-table th,
+#ap2-root .data-table td {
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ap2-line);
+}
+#ap2-root .ap2-table tbody tr,
+#ap2-root .data-table tbody tr { height: 48px; }
+#ap2-root .ap2-table th,
+#ap2-root .data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .ap2-table td,
+#ap2-root .data-table td { color: var(--ap2-text-2); }
+#ap2-root .ap2-table td.ap2-cell-primary { color: var(--ap2-text); font-weight: 600; }
+#ap2-root .ap2-table td.ap2-cell-mono,
+#ap2-root .ap2-table th.ap2-cell-mono { font-family: var(--font-mono, monospace); }
+#ap2-root .ap2-table tbody tr:hover td,
+#ap2-root .data-table tbody tr:hover td { background: var(--ap2-accent-soft-2); }
+#ap2-root .ap2-table tbody tr.is-selected td,
+#ap2-root .ap2-table tbody tr[aria-selected="true"] td,
+#ap2-root .data-table tbody tr.is-selected td { background: var(--ap2-accent-soft); }
+#ap2-root .ap2-table tbody tr:last-child td,
+#ap2-root .data-table tbody tr:last-child td { border-bottom: 0; }
+#ap2-root .ap2-table td.ap2-num,
+#ap2-root .data-table td.ap2-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+   7. BUTTONS / CHIPS
+   ============================================================ */
+#ap2-root .ap2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface-3);
+  border: 1px solid var(--ap2-line-strong);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+#ap2-root .ap2-btn:hover:not(:disabled) {
+  color: var(--ap2-text);
+  background: var(--ap2-surface-4);
+  border-color: var(--ap2-line-strong);
+}
+#ap2-root .ap2-btn:active:not(:disabled) { transform: translateY(1px); }
+#ap2-root .ap2-btn:focus-visible { outline: 2px solid var(--ap2-accent); outline-offset: 2px; }
+#ap2-root .ap2-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+#ap2-root .ap2-btn-primary {
+  color: var(--ap2-bg);
+  background: var(--ap2-accent);
+  border-color: var(--ap2-accent);
+}
+#ap2-root .ap2-btn-primary:hover:not(:disabled) {
+  color: var(--ap2-bg);
+  background: var(--ap2-accent);
+  filter: brightness(1.1);
+  border-color: var(--ap2-accent);
+}
+#ap2-root .ap2-btn-ghost { color: var(--ap2-text-2); background: transparent; border-color: var(--ap2-line); }
+#ap2-root .ap2-btn-sm { min-height: 32px; padding: 5px 10px; font-size: 12px; }
+/* JS builders still emit ap2-btn-small — keep it an alias of ap2-btn-sm. */
+#ap2-root .ap2-btn-small { min-height: 32px; padding: 5px 10px; font-size: 12px; }
+#ap2-root .ap2-btn-icon { width: 40px; padding: 0; }
+#ap2-root .ap2-btn-danger {
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ap2-danger) 38%, transparent);
+}
+#ap2-root .ap2-btn-danger:hover:not(:disabled) {
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 16%, transparent);
+  border-color: color-mix(in srgb, var(--ap2-danger) 58%, transparent);
+}
+#ap2-root .ap2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#ap2-root .ap2-chip.ap2-chip-active,
+#ap2-root .ap2-chip.ap2-chip-on,
+#ap2-root .ap2-chip-on {
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border-color: var(--ap2-accent-line);
+}
+#ap2-root .ap2-chip::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ap2-text-3);
+  opacity: 0.8;
+}
+
+/* ============================================================
+   8. STATUS / LABELS / META
+   ============================================================ */
+#ap2-root .ap2-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  color: var(--ap2-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .ap2-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#ap2-root .ap2-status.ap2-status-live { color: var(--ap2-accent); border-color: var(--ap2-accent-line); background: var(--ap2-accent-soft); }
+#ap2-root .ap2-status.ap2-status-idle { color: var(--ap2-text-3); }
+#ap2-root .ap2-status.ap2-status-ok { color: var(--success, var(--ap2-accent)); }
+#ap2-root .ap2-status.ap2-status-warn { color: var(--warning, var(--ap2-text)); }
+#ap2-root .ap2-status.ap2-status-error { color: var(--ap2-danger); }
+#ap2-root .ap2-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ap2-text-3);
+}
+#ap2-root .ap2-dot.ap2-dot-muted { background: var(--ap2-text-3); }
+#ap2-root .ap2-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ap2-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .ap2-meta { color: var(--ap2-text-3); font-size: 12px; }
+#ap2-root .ap2-mono { font-family: var(--font-mono, monospace); font-variant-numeric: tabular-nums; }
+#ap2-root .ap2-divider { height: 1px; background: var(--ap2-line); margin: 8px 0; }
+#ap2-root .ap2-input,
+#ap2-root .ap2-select {
+  min-height: 40px;
+  padding: 8px 12px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line-strong);
+  border-radius: 8px;
+  font-size: 14px;
+  min-width: 0;
+}
+#ap2-root .ap2-input:focus-visible,
+#ap2-root .ap2-select:focus-visible,
+#ap2-root textarea:focus-visible {
+  outline: 2px solid var(--ap2-accent);
+  outline-offset: 2px;
+  border-color: var(--ap2-accent);
+}
+
+/* ============================================================
+   9. STEPPER
+   ============================================================ */
+#ap2-root .ap2-stepper {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 4px;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+}
+#ap2-root .ap2-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  color: var(--ap2-text-3);
+  border-right: 1px solid var(--ap2-line);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#ap2-root .ap2-step:last-child { border-right: 0; }
+#ap2-root .ap2-step-num {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--ap2-surface-3);
+  border: 1px solid var(--ap2-line-strong);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}
+#ap2-root .ap2-step.active { color: var(--ap2-accent); background: var(--ap2-accent-soft); border-radius: 8px; }
+#ap2-root .ap2-step.active .ap2-step-num { background: var(--ap2-accent); color: var(--ap2-bg); border-color: var(--ap2-accent); }
+#ap2-root .ap2-step.done { color: var(--ap2-text-2); }
+#ap2-root .ap2-step.done .ap2-step-num { color: var(--ap2-accent); border-color: var(--ap2-accent-line); }
+
+/* ============================================================
+   10. TREE
+   ============================================================ */
+#ap2-root .ap2-tree {
+  min-width: 0;
+  padding: 6px;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+}
+#ap2-root .ap2-tree-node { min-width: 0; }
+#ap2-root .ap2-tree-row {
+  display: flex;
+  align-items: center;
+  /* UI-027: channel Open / Research / Delete stay reachable on narrow cards. */
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 26px;
+  padding: 3px 7px;
+  color: var(--ap2-text-2);
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+#ap2-root .ap2-tree-row:hover { background: var(--ap2-accent-soft-2); }
+#ap2-root .ap2-tree-row.selected,
+#ap2-root .ap2-tree-row.active { color: var(--ap2-accent); background: var(--ap2-accent-soft); }
+#ap2-root .ap2-tree-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--ap2-text-3);
+  font-size: 12px;
+  cursor: pointer;
+}
+/* min-width:0 keeps the ellipsis effective now that the row wraps; the badge
+   and action buttons stay flex:0 0 auto. */
+#ap2-root .ap2-tree-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ap2-root .ap2-tree-children { margin-left: 14px; padding-left: 8px; border-left: 1px solid var(--ap2-line); }
+
+/* ============================================================
+   11. THUMBNAIL GRID
+   ============================================================ */
+#ap2-root .ap2-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+#ap2-root .ap2-thumb {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+#ap2-root .ap2-thumb:hover { border-color: var(--ap2-accent-line); transform: translateY(-1px); }
+#ap2-root .ap2-thumb.selected,
+#ap2-root .ap2-thumb.active { border-color: var(--ap2-accent); box-shadow: 0 0 0 1px var(--ap2-accent-line), 0 0 14px -4px var(--ap2-accent-glow); }
+#ap2-root .ap2-thumb img,
+#ap2-root .ap2-thumb video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#ap2-root .ap2-thumb-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3px 6px;
+  color: var(--ap2-text);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--ap2-bg) 75%, transparent));
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#ap2-root .ap2-thumb-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--ap2-bg);
+  background: var(--ap2-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   12. INSPECTOR
+   ============================================================ */
+#ap2-root .ap2-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+}
+#ap2-root .ap2-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ap2-line);
+  font-size: 14px;
+  font-weight: 600;
+}
+#ap2-root .ap2-inspector-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--ap2-line);
+}
+#ap2-root .ap2-inspector-row:last-child { border-bottom: 0; }
+#ap2-root .ap2-inspector-key { color: var(--ap2-text-3); font-size: 12px; }
+#ap2-root .ap2-inspector-val {
+  color: var(--ap2-text);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   13. STATES: EMPTY / LOADING / ERROR
+   ============================================================ */
+#ap2-root .ap2-empty,
+#ap2-root .ap2-loading,
+#ap2-root .ap2-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 120px;
+  padding: 24px 16px;
+  text-align: center;
+  border: 1px dashed var(--ap2-line-strong);
+  border-radius: var(--ap2-r);
+  background: var(--ap2-surface);
+}
+#ap2-root .ap2-empty { color: var(--ap2-text-3); }
+#ap2-root .ap2-empty-title { color: var(--ap2-text); font-size: 16px; font-weight: 600; }
+#ap2-root .ap2-empty-hint { color: var(--ap2-text-3); font-size: 12px; }
+/* Loading uses the shell's `.spinner` child only — no CSS ::before spinner,
+   otherwise the two stack into a double spinner. */
+#ap2-root .ap2-loading { color: var(--ap2-accent); }
+#ap2-root .ap2-loading::before { content: none; }
+#ap2-root .ap2-loading .spinner,
+#ap2-root .ap2-spinner {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ap2-line-strong);
+  border-top-color: var(--ap2-accent);
+  border-radius: 50%;
+  animation: ap2-spin 0.8s linear infinite;
+}
+@keyframes ap2-spin { to { transform: rotate(360deg); } }
+#ap2-root .ap2-error {
+  color: var(--ap2-danger);
+  border-color: color-mix(in srgb, var(--ap2-danger) 35%, transparent);
+  background: color-mix(in srgb, var(--ap2-danger) 5%, transparent);
+}
+#ap2-root .ap2-error-title { font-weight: 600; font-size: 14px; }
+#ap2-root .ap2-error-hint { color: var(--ap2-text-2); font-size: 12px; }
+
+/* Skeleton bars for dense placeholders */
+#ap2-root .ap2-skeleton {
+  display: block;
+  height: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--ap2-surface-2), var(--ap2-surface-3), var(--ap2-surface-2));
+  background-size: 200% 100%;
+  animation: ap2-shimmer 1.3s linear infinite;
+}
+@keyframes ap2-shimmer { to { background-position: -200% 0; } }
+
+/* ============================================================
+   14. SHELL COMPAT — class names emitted by the Autopilot shell
+   ============================================================ */
+#ap2-root .ap2-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+#ap2-root .ap2-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-width: 0;
+}
+#ap2-root .ap2-progress-track {
+  height: 8px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--ap2-surface-3);
+}
+#ap2-root .ap2-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ap2-accent);
+  transition: width 0.2s ease;
+}
+#ap2-root .ap2-run-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+  padding: 8px 12px;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+}
+#ap2-root .ap2-log {
+  margin: 0;
+  min-height: 80px;
+  max-height: 280px;
+  padding: 10px 12px;
+  overflow: auto;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+  font-family: var(--font-mono, monospace);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#ap2-root .ap2-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+}
+
+/* Form field + note shapes emitted by the shell's field()/note() helpers. */
+#ap2-root .ap2-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ap2-text-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+#ap2-root .ap2-field > span {
+  color: var(--ap2-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .ap2-field :is(input, select, textarea) { width: 100%; min-width: 0; }
+#ap2-root .ap2-note {
+  padding: 12px 16px;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-left: 2px solid var(--ap2-line-strong);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* UI-029: theme-v2 emits 0.72-0.74rem metadata (10.8-11.1px) on the shared
+   job/stat/field classes. Re-assert the 12px metadata floor only in scope. */
+#ap2-root :is(.ap-check-row .ap-check-meta, .ap-stat-label, .ap-preview-sub,
+              .ap-field > span, .ap-kv) { font-size: 12px; }
+
+/* Idle log content is informational, not a loading state: muted text only,
+   never a spinner or shimmer. */
+#ap2-root .ap2-log .ap2-muted,
+#ap2-root .ap2-log .ap2-log-empty,
+#ap2-root .ap2-log [data-ap2-log="idle"] {
+  color: var(--ap2-text-2);
+  font-style: italic;
+}
+#ap2-root .ap2-log :is(.ap2-muted, .ap2-log-empty, [data-ap2-log="idle"])::before { content: none; }
+#ap2-root .ap2-log-line { display: flex; gap: 8px; }
+#ap2-root .ap2-log-time { flex: 0 0 auto; color: var(--ap2-text-3); }
+
+/* ============================================================
+   15. SHARED UX-* PRESENTATION SYSTEM (tabs 1-14)
+   ============================================================ */
+/* These classes are presentation-only overlays. JS builders keep every
+   legacy ap2-* hook and add ux-* classes alongside them. */
+
+/* --- Page frame ------------------------------------------------ */
+#ap2-root .ux-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  max-width: 100%;
+}
+#ap2-root .ux-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  min-width: 0;
+}
+#ap2-root .ux-title {
+  margin: 0;
+  color: var(--ap2-text);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+#ap2-root .ux-lede {
+  max-width: 72ch;
+  margin: 8px 0 0;
+  color: var(--ap2-text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .ux-page-head-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+#ap2-root .ux-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+#ap2-root .ux-grid,
+#ap2-root .ux-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  /* UI-030: equal-height cards in each row; content still sizes the row. */
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+}
+#ap2-root .ux-grid > *,
+#ap2-root .ux-grid-cards > * { min-width: 0; }
+#ap2-root .ux-grid-cards { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+/* --- Cards / sections ------------------------------------------ */
+#ap2-root .ux-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+  box-shadow: none;
+  overflow: hidden;
+}
+#ap2-root .ux-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--ap2-surface-2);
+  border-bottom: 1px solid var(--ap2-line);
+}
+#ap2-root .ux-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  color: var(--ap2-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#ap2-root .ux-card-title::before { content: none; }
+#ap2-root .ux-card-insight { align-self: start; }
+#ap2-root .ux-card-note {
+  margin: 0;
+  color: var(--ap2-text-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#ap2-root .ux-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+}
+#ap2-root .ux-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--ap2-line);
+}
+#ap2-root .ux-section:first-child { padding-top: 0; border-top: 0; }
+#ap2-root .ux-section-title {
+  margin: 0;
+  color: var(--ap2-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* --- Fields / inputs ------------------------------------------- */
+#ap2-root .ux-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+/* UI-040: checkbox fields read as a single control row, not a stacked field. */
+#ap2-root label.ap-check.ux-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  color: var(--ap2-text-2);
+  font-size: 14px;
+  cursor: pointer;
+}
+#ap2-root label.ap-check.ux-field input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 0;
+}
+#ap2-root .ux-label {
+  color: var(--ap2-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .ux-input,
+#ap2-root .ux-select,
+#ap2-root .ux-textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line-strong);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .ux-input::placeholder,
+#ap2-root .ux-textarea::placeholder { color: var(--ap2-text-3); }
+#ap2-root .ux-textarea { min-height: 96px; resize: vertical; }
+/* Replaces the inline width:86px in the content builders. */
+#ap2-root .ux-input-wide { width: 100%; max-width: 320px; }
+#ap2-root .ux-field:has(.ux-input-wide) { max-width: 320px; }
+
+/* --- Buttons: one filled primary, tonal / ghost secondaries ----- */
+#ap2-root .ux-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface-3);
+  border: 1px solid var(--ap2-line-strong);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+#ap2-root .ux-btn:hover:not(:disabled) { background: var(--ap2-surface-4); color: var(--ap2-text); }
+#ap2-root .ux-btn:active:not(:disabled) { transform: translateY(1px); }
+#ap2-root .ux-btn-primary {
+  color: var(--ap2-bg);
+  background: var(--ap2-accent);
+  border-color: var(--ap2-accent);
+}
+#ap2-root .ux-btn-primary:hover:not(:disabled) {
+  color: var(--ap2-bg);
+  background: var(--ap2-accent);
+  filter: brightness(1.08);
+}
+#ap2-root .ux-btn-secondary {
+  color: var(--ap2-text);
+  background: color-mix(in srgb, var(--ap2-accent) 9%, var(--ap2-surface));
+  border-color: var(--ap2-accent-line);
+}
+#ap2-root .ux-btn-ghost {
+  color: var(--ap2-text-2);
+  background: transparent;
+  border-color: var(--ap2-line);
+}
+#ap2-root .ux-btn-danger {
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ap2-danger) 38%, transparent);
+}
+#ap2-root .ux-btn-danger:hover:not(:disabled) {
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 16%, transparent);
+  border-color: color-mix(in srgb, var(--ap2-danger) 58%, transparent);
+}
+/* Destructive verbs stay danger-toned even when JS reuses a generic button. */
+#ap2-root :is(button, .ux-btn)[data-ap2-action*="wipe"],
+#ap2-root .ux-board :is(button, .ux-btn)[data-ap2-action*="stop"],
+#ap2-root .ux-board :is(button, .ux-btn)[data-ap2-action*="delete"],
+#ap2-root .ux-board :is(button, .ux-btn)[data-ap2-action*="clear"] {
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ap2-danger) 38%, transparent);
+}
+
+/* --- Chips / stats --------------------------------------------- */
+#ap2-root .ux-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#ap2-root .ux-chip::before { content: none; }
+#ap2-root .ux-chip-active {
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border-color: var(--ap2-accent-line);
+}
+#ap2-root .ux-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+}
+#ap2-root .ux-stat-value {
+  color: var(--ap2-text);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+#ap2-root .ux-stat-label {
+  color: var(--ap2-text-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* --- Toolbars / tables ----------------------------------------- */
+#ap2-root .ux-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 16px;
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+}
+#ap2-root .ux-toolbar:empty { display: none; }
+#ap2-root .ux-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+}
+#ap2-root .ux-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+#ap2-root .ux-table th,
+#ap2-root .ux-table td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ap2-line);
+}
+#ap2-root .ux-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .ux-table td { color: var(--ap2-text-2); }
+#ap2-root .ux-table td:first-child { color: var(--ap2-text); font-weight: 500; }
+#ap2-root .ux-table tbody tr { height: 48px; }
+#ap2-root .ux-table tbody tr:hover td { background: var(--ap2-accent-soft-2); }
+#ap2-root .ux-table tbody tr.is-selected td,
+#ap2-root .ux-table tbody tr[aria-selected="true"] td { background: var(--ap2-accent-soft); }
+#ap2-root .ux-table tbody tr:last-child td { border-bottom: 0; }
+#ap2-root .ux-table :is(th, td).ux-num,
+#ap2-root .ux-table td.ap2-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* UI-027: the ideas builder uses .ux-table on a DIV wrapping cards, not a real
+   table. Give it a normal full-width column so its cards and actions wrap
+   inside the panel instead of sitting in a 560px scroll strip. */
+#ap2-root #ap2-idea-list.ux-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* --- Empty / state / code / notes ------------------------------- */
+#ap2-root .ux-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 160px;
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--ap2-text-3);
+  background: var(--ap2-surface);
+  border: 1px dashed var(--ap2-line-strong);
+  border-radius: var(--ap2-r-lg);
+}
+#ap2-root .ux-empty-title {
+  color: var(--ap2-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+#ap2-root .ux-empty-note {
+  max-width: 48ch;
+  color: var(--ap2-text-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#ap2-root .ux-empty-compact { min-height: 96px; padding: 16px; }
+#ap2-root .ux-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ap2-text-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+#ap2-root .ux-code {
+  display: block;
+  margin: 0;
+  padding: 12px 16px;
+  overflow: auto;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#ap2-root .ux-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 16px;
+  color: var(--ap2-text);
+  background: color-mix(in srgb, var(--warning, var(--ap2-accent)) 8%, var(--ap2-surface));
+  border: 1px solid color-mix(in srgb, var(--warning, var(--ap2-accent)) 32%, transparent);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* Replaces inline rgba(190,255,0,.4) radar guides with the accent token. */
+#ap2-root .ux-radar-grid {
+  background-image:
+    linear-gradient(to right, var(--ap2-accent-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ap2-accent-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+}
+#ap2-root .ux-note {
+  padding: 12px 16px;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* Builders combine both classes for warnings; keep the warning tint. */
+#ap2-root .ux-warn.ux-note {
+  color: var(--ap2-text);
+  background: color-mix(in srgb, var(--warning, var(--ap2-accent)) 8%, var(--ap2-surface));
+  border-color: color-mix(in srgb, var(--warning, var(--ap2-accent)) 32%, transparent);
+}
+#ap2-root .ux-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#ap2-root .ux-timeline > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 0 16px 24px;
+  border-left: 1px solid var(--ap2-line);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .ux-timeline > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+#ap2-root .ux-timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ap2-text-3);
+}
+#ap2-root .ux-progress {
+  height: 8px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--ap2-surface-3);
+}
+#ap2-root .ux-progress > * {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ap2-accent);
+  transition: width 0.2s ease;
+}
+/* ux-step is a vertical step card (ap2-step is the horizontal stepper). */
+#ap2-root .ux-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .ux-step.is-disabled,
+#ap2-root .ux-step[aria-disabled="true"] { opacity: 0.6; }
+#ap2-root .ux-step-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+#ap2-root .ux-step-number {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--ap2-r);
+  background: var(--ap2-surface-3);
+  border: 1px solid var(--ap2-line);
+  color: var(--ap2-text-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#ap2-root .ux-step-title {
+  margin: 0;
+  color: var(--ap2-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#ap2-root .ux-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+#ap2-root .ux-step.is-active .ux-step-number {
+  color: var(--ap2-bg);
+  background: var(--ap2-accent);
+  border-color: var(--ap2-accent);
+}
+
+/* --- Decision / prompt / validation / preview / generator ------- */
+#ap2-root .ux-decision {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .ux-decision small {
+  color: var(--ap2-text-3);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .ux-decision b { color: var(--ap2-text); font-size: 20px; font-weight: 600; }
+#ap2-root .ux-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root textarea.ux-prompt {
+  min-height: 160px;
+  font-family: var(--font-mono, monospace);
+  line-height: 1.6;
+  resize: vertical;
+}
+#ap2-root .ux-validation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ap2-text-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#ap2-root .ux-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .ux-generator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* --- Jobs board / settings ------------------------------------- */
+#ap2-root .ux-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  /* UI-030: board columns share the row height instead of ragging. */
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+  padding: 16px;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-xl);
+}
+#ap2-root .ux-board-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+#ap2-root .ux-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 0;
+  padding: 8px 12px;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .ux-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  /* UI-027/UI-030: equal-height settings cards, no bottom clipping. */
+  align-items: stretch;
+  min-width: 0;
+}
+@media (min-width: 1200px) {
+  #ap2-root .ux-settings-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* theme-v2's .ap-preview bottom-aligns its content and actually clips the
+   last settings card; top-align it inside the Autopilot scope only. */
+#ap2-root .ap-preview {
+  justify-content: flex-start;
+  align-items: flex-start;
+  border-radius: var(--ap2-r-lg);
+}
+#ap2-root .ux-sticky-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--ap2-surface) 92%, transparent);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+}
+#ap2-root .ux-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 3px 10px;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#ap2-root .ux-status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#ap2-root .ux-status-pill.is-active,
+#ap2-root .ux-status-pill.is-ok {
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border-color: var(--ap2-accent-line);
+}
+#ap2-root .ux-status-pill.is-error { color: var(--ap2-danger); }
+#ap2-root .ux-status-pill-on {
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border-color: var(--ap2-accent-line);
+}
+#ap2-root .ux-status-pill-off { color: var(--ap2-text-3); }
+#ap2-root .ux-stats {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+#ap2-root .ux-stat-hero {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  background: var(--ap2-accent-soft-2);
+  border-color: var(--ap2-accent-line);
+  font-size: 14px;
+}
+#ap2-root .ux-stat-hero .ux-stat-value { font-size: 20px; }
+#ap2-root .ux-stat-hero .ux-note { flex: 1 1 240px; padding: 0; background: none; border: 0; }
+#ap2-root .ux-state-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 5%, var(--ap2-surface));
+  border: 1px solid color-mix(in srgb, var(--ap2-danger) 35%, transparent);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+}
+#ap2-root .ux-details { min-width: 0; margin-top: 8px; }
+#ap2-root .ux-details > summary { cursor: pointer; }
+#ap2-root .ux-details[open] > summary { margin-bottom: 8px; }
+#ap2-root .ux-prompt-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .ux-prompt-preview ol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+}
+#ap2-root .ux-prompt-preview li { display: flex; align-items: flex-start; gap: 8px; }
+#ap2-root .ux-prompt-preview li .ux-note { flex: 0 0 auto; padding: 0; background: none; border: 0; }
+#ap2-root .ux-prompt-fields { min-width: 0; }
+
+/* --- Research heatmap: visual cells + legend, no raw text grid --- */
+#ap2-root .ux-heat-wrap,
+#ap2-root .ap2-heat-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+/* Builder markup is corner + 7 day labels, then 24 rows of hour + 7 cells. */
+#ap2-root .ux-heat {
+  display: grid;
+  grid-template-columns: 44px repeat(7, minmax(28px, 1fr));
+  gap: 2px;
+  min-width: 320px;
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+}
+#ap2-root .ux-heat-corner { min-height: 24px; }
+#ap2-root .ux-heat-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 24px;
+  border-radius: 4px;
+  /* Intensity is conveyed by color; the DOM text stays for title/AT only. */
+  font-size: 0;
+  color: var(--ap2-text-3);
+  background: var(--ap2-surface-2);
+}
+#ap2-root .ux-heat-cell-0 { background: var(--ap2-surface-2); color: var(--ap2-text-3); }
+#ap2-root .ux-heat-cell-1 {
+  background: color-mix(in srgb, var(--ap2-accent) 12%, var(--ap2-surface-2));
+  color: var(--ap2-text);
+}
+#ap2-root .ux-heat-cell-2 {
+  background: color-mix(in srgb, var(--ap2-accent) 28%, var(--ap2-surface-2));
+  color: var(--ap2-text);
+}
+#ap2-root .ux-heat-cell-3 {
+  background: color-mix(in srgb, var(--ap2-accent) 52%, var(--ap2-surface-2));
+  color: var(--ap2-bg);
+}
+#ap2-root .ux-heat-cell-4 {
+  background: color-mix(in srgb, var(--ap2-accent) 78%, var(--ap2-surface-2));
+  color: var(--ap2-bg);
+  font-weight: 600;
+}
+#ap2-root .ux-heat-hour,
+#ap2-root .ux-heat-day {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 24px;
+  color: var(--ap2-text-3);
+  font-size: 12px;
+}
+#ap2-root .ux-heat-day { justify-content: start; }
+#ap2-root .ux-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ap2-text-3);
+  font-size: 12px;
+}
+#ap2-root .ux-legend .ux-heat-cell { width: 20px; height: 12px; border-radius: 3px; }
+/* Legacy heat classes get the same visual treatment. */
+#ap2-root .ap2-heat-cell {
+  display: inline-grid;
+  place-items: center;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--ap2-surface-2);
+  font-size: 12px;
+}
+#ap2-root .ap2-heat-0 { background: var(--ap2-surface-2); color: var(--ap2-text-3); }
+#ap2-root .ap2-heat-1 { background: color-mix(in srgb, var(--ap2-accent) 12%, var(--ap2-surface-2)); color: var(--ap2-text); }
+#ap2-root .ap2-heat-2 { background: color-mix(in srgb, var(--ap2-accent) 28%, var(--ap2-surface-2)); color: var(--ap2-text); }
+#ap2-root .ap2-heat-3 { background: color-mix(in srgb, var(--ap2-accent) 52%, var(--ap2-surface-2)); color: var(--ap2-bg); }
+#ap2-root .ap2-heat-4 { background: color-mix(in srgb, var(--ap2-accent) 78%, var(--ap2-surface-2)); color: var(--ap2-bg); }
+#ap2-root .ap2-heat-hour,
+#ap2-root .ap2-heat-day { color: var(--ap2-text-3); font-size: 12px; }
+#ap2-root .ap2-heat-wrap {
+  display: grid;
+  grid-template-columns: 44px repeat(7, minmax(28px, 1fr));
+  gap: 2px;
+  min-width: 320px;
+}
+#ap2-root .ap2-heat-corner { min-height: 24px; }
+#ap2-root .ap2-caption { color: var(--ap2-text-3); font-size: 12px; line-height: 1.5; }
+
+/* --- Transcript rows ------------------------------------------- */
+#ap2-root .ux-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+}
+#ap2-root .ux-transcript-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ap2-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+#ap2-root .ux-transcript-preview,
+#ap2-root .ap2-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  color: var(--ap2-text-2);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#ap2-root .ux-transcript-card { gap: 0; }
+#ap2-root .ux-transcript-card .ux-card-body { gap: 8px; padding: 12px 16px; }
+#ap2-root .ux-transcript-card .ux-transcript-actions { margin: 0 -16px -12px; padding: 8px 16px; }
+#ap2-root .ux-transcript-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--ap2-line);
+}
+#ap2-root .ux-grid-transcripts { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+@media (min-width: 1200px) {
+  #ap2-root [data-ap2-tr-list],
+  #ap2-root .ux-grid-transcripts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+}
+
+/* --- Focus / disabled: explicit on every interactive element ---- */
+#ap2-root :is(button, input, select, textarea, a, summary, [tabindex]:not([tabindex="-1"]), [role="button"]):focus-visible {
+  outline: 2px solid var(--ap2-accent);
+  outline-offset: 2px;
+}
+#ap2-root :is(button, input, select, textarea):disabled,
+#ap2-root [aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --- UX responsive --------------------------------------------- */
+@media (max-width: 900px) {
+  #ap2-root { max-width: 100%; overflow-x: clip; }
+  #ap2-root .ux-page { gap: 16px; }
+  #ap2-root .ux-page-head { align-items: flex-start; }
+  #ap2-root .ux-actions { justify-content: flex-start; }
+  #ap2-root :is(.ux-grid, .ux-grid-cards, .ux-generator, .ux-board, .ux-settings-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ap2-root .ux-board-col { gap: 8px; }
+  #ap2-root .ux-sticky-actions { position: static; justify-content: flex-start; }
+  #ap2-root :is([id^="ap2-panel-"], .ap2-panel, .ux-page, .ux-card, .ux-table-wrap) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #ap2-root .ux-heat { min-width: 320px; }
+  #ap2-root .ap2-heat-wrap { min-width: 320px; overflow-x: auto; }
+}
+@media (max-width: 480px) {
+  #ap2-root { padding: 12px; }
+  #ap2-root :is(button, .ux-btn, .ap2-btn, .av-btn, input, select, textarea, summary, [role="button"]) {
+    min-height: 44px;
+  }
+  #ap2-root :is(button.ux-chip, button.ap2-chip, .av-icon-btn, .av-btn-icon, .ap2-btn-icon) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #ap2-root .ux-card-head,
+  #ap2-root .ux-card-body,
+  #ap2-root .ux-page-head { padding: 12px; }
+  #ap2-root .ux-title { font-size: 20px; }
+}
+
+/* ============================================================
+   16. ADD VARIETY TAB (ap-variety-* / av-*)
+   ============================================================ */
+/* Every selector below is scoped under #ap2-root and reuses the existing
+   tokens above — no new palette, no dark-only surfaces, no external assets.
+   The av-* classes are presentation-only; the frozen ap-variety-* selectors
+   are kept alongside them so both old and new markup stay styled. */
+
+/* Page frame. The tab body is the overflow boundary, so a wide table can
+   scroll inside its own wrapper without pushing the whole page sideways. */
+#ap2-root #ap2-body-variety {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+#ap2-root .av-page,
+#ap2-root .ap-variety-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* --- Header: icon + title + subtitle, count chip inline at the right --- */
+#ap2-root .av-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  min-width: 0;
+}
+#ap2-root .av-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+#ap2-root .av-header-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border: 1px solid var(--ap2-accent-line);
+  border-radius: 12px;
+}
+#ap2-root .av-title {
+  margin: 0;
+  color: var(--ap2-text);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+#ap2-root .av-subtitle {
+  margin: 4px 0 0;
+  color: var(--ap2-text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .ap-variety-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ap2-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+#ap2-root .ap-variety-section-title::before { content: none; }
+
+/* --- Two-column workspace; collapses to one column below 1180px --- */
+#ap2-root .av-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, .92fr) minmax(0, 1.5fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+@media (max-width: 1180px) {
+  #ap2-root .av-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- Cards: calm elevation, hairline borders, generous padding --- */
+#ap2-root .av-card,
+#ap2-root .av-card-compose,
+#ap2-root .ap-variety-form-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: var(--ap2-r-lg);
+  box-shadow: var(--ap2-shadow);
+  overflow: hidden;
+}
+#ap2-root .av-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 13px 16px;
+  background: var(--ap2-surface-2);
+  border-bottom: 1px solid var(--ap2-line);
+}
+#ap2-root .av-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ap2-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+#ap2-root .av-card-subtitle {
+  color: var(--ap2-text-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .av-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  padding: 16px 18px;
+}
+#ap2-root .av-card-channels .av-card-body { padding: 14px 16px; }
+
+/* --- Section groups separated by hairlines --- */
+#ap2-root .av-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--ap2-line);
+}
+#ap2-root .av-section-label {
+  color: var(--ap2-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* --- Fields: medium 11px labels, 38px controls, accent focus rings --- */
+#ap2-root .av-field,
+#ap2-root .ap-variety-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+#ap2-root .av-field-grid,
+#ap2-root .ap-variety-form,
+#ap2-root .ap-variety-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+  min-width: 0;
+}
+#ap2-root .av-field-wide,
+#ap2-root .ap-variety-field-wide { grid-column: 1 / -1; }
+#ap2-root .av-field-label,
+#ap2-root .ap-variety-field-label {
+  display: block;
+  color: var(--ap2-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* BUG-215: field labels are direct children of .ap2-field, so the generic
+   #ap2-root .ap2-field > span rule (1,1,1) above outranks the (1,1,0)
+   .av-field-label rule. Re-assert the 12px sentence-case label with
+   matching specificity using existing tokens only. */
+#ap2-root .ap2-field > .av-field-label,
+#ap2-root .ap2-field > .ap-variety-field-label {
+  color: var(--ap2-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .av-hint,
+#ap2-root .ap-variety-field-hint {
+  margin: 0;
+  color: var(--ap2-text-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#ap2-root .av-input,
+#ap2-root .av-select,
+#ap2-root .ap-variety-textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line-strong);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+#ap2-root .av-input::placeholder { color: var(--ap2-text-3); }
+#ap2-root textarea.av-input { min-height: 96px; padding: 9px 11px; resize: vertical; }
+#ap2-root .av-input:focus-visible,
+#ap2-root .av-select:focus-visible {
+  outline: 2px solid var(--ap2-accent);
+  outline-offset: 2px;
+  border-color: var(--ap2-accent);
+}
+#ap2-root .av-option-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  min-width: 0;
+}
+#ap2-root .av-actions,
+#ap2-root .av-form-foot,
+#ap2-root .ap-variety-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  border-top: 0;
+}
+#ap2-root .av-form-foot { justify-content: space-between; margin-bottom: 0; }
+#ap2-root .av-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* --- Buttons: filled / tonal / text / danger hierarchy --- */
+#ap2-root .av-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  color: var(--ap2-text);
+  background: var(--ap2-surface-3);
+  border: 1px solid var(--ap2-line-strong);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease, filter .15s ease;
+}
+#ap2-root .av-btn:hover:not(:disabled) {
+  color: var(--ap2-text);
+  background: var(--ap2-surface-4);
+}
+#ap2-root .av-btn:active:not(:disabled) { transform: translateY(1px); }
+#ap2-root .av-btn:focus-visible,
+#ap2-root .av-icon-btn:focus-visible,
+#ap2-root .av-btn-icon:focus-visible,
+#ap2-root .av-advanced-summary:focus-visible {
+  outline: 2px solid var(--ap2-accent);
+  outline-offset: 2px;
+}
+#ap2-root .av-btn:disabled,
+#ap2-root .av-btn[disabled] {
+  opacity: .42;
+  cursor: not-allowed;
+  color: var(--ap2-text-3);
+  background: var(--ap2-surface-2);
+}
+#ap2-root .av-btn-primary {
+  color: var(--ap2-bg);
+  background: var(--ap2-accent);
+  border-color: var(--ap2-accent);
+}
+#ap2-root .av-btn-primary:hover:not(:disabled) {
+  color: var(--ap2-bg);
+  background: var(--ap2-accent);
+  filter: brightness(1.08);
+}
+#ap2-root .av-btn-tonal {
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border-color: var(--ap2-accent-line);
+}
+#ap2-root .av-btn-tonal:hover:not(:disabled) { background: var(--ap2-accent-glow); }
+#ap2-root .av-btn-text {
+  color: var(--ap2-text-2);
+  background: transparent;
+  border-color: transparent;
+}
+#ap2-root .av-btn-text:hover:not(:disabled) {
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft-2);
+}
+/* Destructive action stays visually distinct from the bulk selection buttons. */
+#ap2-root .av-btn-danger {
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 8%, transparent);
+  border-color: color-mix(in srgb, var(--ap2-danger) 38%, transparent);
+}
+#ap2-root .av-btn-danger:hover:not(:disabled) {
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 16%, transparent);
+  border-color: color-mix(in srgb, var(--ap2-danger) 58%, transparent);
+}
+
+/* --- Bulk toolbar --- */
+#ap2-root .av-toolbar,
+#ap2-root .ap-variety-bulkbar,
+#ap2-root .ap-variety-bulk-toolbar,
+#ap2-root .ap-variety-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: 12px;
+}
+#ap2-root .av-toolbar .av-btn { min-height: 36px; padding: 6px 12px; font-size: 12px; }
+#ap2-root .ap-variety-bulk-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* --- Channel table (7 exact headers, checkbox inside first cell) --- */
+#ap2-root .av-table-wrap,
+#ap2-root .ap-variety-table-wrap,
+#ap2-root .ap-variety-table-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--ap2-surface);
+  border: 1px solid var(--ap2-line);
+  border-radius: 12px;
+}
+#ap2-root .ap-variety-table {
+  width: 100%;
+  /* UI-027: keep the seven columns inside the card at desktop width; the
+     <=900px override below still lets narrow screens scroll the table. */
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+#ap2-root .ap-variety-table th,
+#ap2-root .ap-variety-table td {
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ap2-line);
+}
+#ap2-root .ap-variety-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 44px;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#ap2-root .ap-variety-table tbody td { height: 48px; color: var(--ap2-text-2); }
+#ap2-root .ap-variety-table tbody tr:hover td { background: var(--ap2-accent-soft-2); }
+#ap2-root .ap-variety-table tbody tr:last-child td { border-bottom: 0; }
+#ap2-root .ap-variety-table tr.ap-variety-row-selected > td,
+#ap2-root .ap-variety-table tr.ap-variety-row-selected:hover > td {
+  background: var(--ap2-accent-soft);
+}
+/* "Videos" header and its numeric cell share the same right edge. */
+#ap2-root .ap-variety-table th:nth-child(4),
+#ap2-root .ap-variety-table td.ap-variety-num { text-align: right; }
+#ap2-root .ap-variety-table :is(.av-input, .av-select) {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 14px;
+  border-radius: var(--ap2-r);
+}
+#ap2-root .ap-variety-check-col { width: 34px; text-align: left; }
+#ap2-root .ap-variety-check-col input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--ap2-accent);
+  cursor: pointer;
+}
+#ap2-root .av-row-main { display: flex; align-items: center; gap: 9px; min-width: 0; }
+#ap2-root .av-row-title,
+#ap2-root .ap-variety-name {
+  display: block;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ap2-text);
+  font-weight: 600;
+}
+#ap2-root .av-row-sub {
+  display: block;
+  max-width: 250px;
+  margin: 2px 0 0 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ap2-text-3);
+  font-size: 12px;
+}
+#ap2-root .av-row-actions { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+#ap2-root .ap-variety-num {
+  font-family: var(--font-mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Chips, count badge and Material switches --- */
+#ap2-root .ap-variety-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  color: var(--ap2-text-2);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#ap2-root .ap-variety-chip.ap-variety-chip-active,
+#ap2-root .ap-variety-chip-active {
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border-color: var(--ap2-accent-line);
+}
+/* Count chip sits inline at the right of the header, not in a full band. */
+#ap2-root .av-count-chip,
+#ap2-root .ap-variety-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border: 1px solid var(--ap2-accent-line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Row toggles keep their literal On / Off text next to a 30x18 track. */
+#ap2-root .ap-variety-toggle,
+#ap2-root button.av-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 4px 10px 4px 6px;
+  color: var(--ap2-text-3);
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#ap2-root .ap-variety-toggle::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ap2-surface-4);
+  border: 1px solid var(--ap2-line-strong);
+  transition: background .18s ease, border-color .18s ease;
+}
+#ap2-root .ap-variety-toggle::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--ap2-text-3);
+  transition: transform .18s ease, background .18s ease;
+}
+#ap2-root .ap-variety-toggle.ap-variety-toggle-on,
+#ap2-root .ap-variety-toggle-on {
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border-color: var(--ap2-accent-line);
+}
+#ap2-root .ap-variety-toggle-on::before {
+  background: var(--ap2-accent);
+  border-color: var(--ap2-accent);
+}
+#ap2-root .ap-variety-toggle-on::after {
+  transform: translateX(12px);
+  background: var(--ap2-bg);
+}
+#ap2-root .ap-variety-toggle.ap-variety-toggle-off,
+#ap2-root .ap-variety-toggle-off { color: var(--ap2-text-3); }
+
+/* Form switches: native checkbox stays semantic; the visible track/thumb
+   are inner spans driven by :checked, so setDisabled() still works. */
+#ap2-root label.av-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: var(--ap2-text-2);
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+#ap2-root .av-switch-input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 30px;
+  height: 18px;
+  margin: -9px 0 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#ap2-root .av-switch-track {
+  position: relative;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ap2-surface-4);
+  border: 1px solid var(--ap2-line-strong);
+  transition: background .18s ease, border-color .18s ease;
+}
+#ap2-root .av-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ap2-text-3);
+  transition: transform .18s ease, background .18s ease;
+}
+#ap2-root .av-switch-input:checked + .av-switch-track {
+  background: var(--ap2-accent);
+  border-color: var(--ap2-accent);
+}
+#ap2-root .av-switch-input:checked + .av-switch-track .av-switch-thumb {
+  transform: translateX(12px);
+  background: var(--ap2-bg);
+}
+#ap2-root .av-switch-input:focus-visible + .av-switch-track {
+  outline: 2px solid var(--ap2-accent);
+  outline-offset: 2px;
+}
+#ap2-root .av-switch-input:disabled { cursor: not-allowed; }
+#ap2-root .av-switch-input:disabled + .av-switch-track { opacity: .45; }
+#ap2-root .av-switch-label {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* --- Compact icon-only actions --- */
+#ap2-root .av-icon-btn,
+#ap2-root .av-btn-icon,
+#ap2-root .ap-variety-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: var(--ap2-r);
+}
+#ap2-root .av-icon-btn svg,
+#ap2-root .av-btn-icon svg { flex: 0 0 auto; }
+
+/* --- Advanced disclosure: tonal chip summary, clean textarea panel --- */
+#ap2-root .av-advanced { min-width: 0; }
+#ap2-root .av-advanced-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  color: var(--ap2-accent);
+  background: var(--ap2-accent-soft);
+  border: 1px solid var(--ap2-accent-line);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+#ap2-root .av-advanced-summary::-webkit-details-marker { display: none; }
+#ap2-root .av-advanced-summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ap2-accent-soft-2);
+  font-size: 12px;
+  line-height: 1;
+}
+#ap2-root .av-advanced[open] .av-advanced-summary::before { content: "\2212"; }
+#ap2-root .av-advanced-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 14px;
+  background: var(--ap2-surface-2);
+  border: 1px solid var(--ap2-line);
+  border-radius: 12px;
+}
+#ap2-root .av-advanced-body textarea.av-input { min-height: 72px; }
+
+/* Native file widget must never surface as "Choose File / No file chosen". */
+#ap2-root .ap-variety-file-input.ap2-hidden,
+#ap2-root .av-file-input.ap2-hidden { display: none; }
+
+/* --- Empty state: centered, icon-led, obvious CTA --- */
+#ap2-root .av-empty,
+#ap2-root .ap-variety-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 150px;
+  padding: 24px 18px;
+  text-align: center;
+  color: var(--ap2-text-3);
+  background: var(--ap2-surface-2);
+  border: 1px dashed var(--ap2-line-strong);
+  border-radius: 12px;
+}
+#ap2-root .av-empty::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ap2-r);
+  background:
+    linear-gradient(var(--ap2-text-3), var(--ap2-text-3)) 11px 19px / 18px 2px no-repeat,
+    linear-gradient(var(--ap2-text-3), var(--ap2-text-3)) 11px 13px / 12px 2px no-repeat,
+    var(--ap2-surface-3);
+  border: 1px solid var(--ap2-line);
+}
+#ap2-root .av-empty-title,
+#ap2-root .ap-variety-empty-title {
+  color: var(--ap2-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+#ap2-root .av-empty-hint,
+#ap2-root .ap-variety-empty-hint {
+  max-width: 320px;
+  color: var(--ap2-text-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#ap2-root .av-empty-cta { margin-top: 4px; }
+
+/* --- Error snackbar: compact inline banner with icon space --- */
+#ap2-root .av-snackbar,
+#ap2-root .ap-variety-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 12px;
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 6%, var(--ap2-surface));
+  border: 1px solid color-mix(in srgb, var(--ap2-danger) 32%, transparent);
+  border-left: 3px solid var(--ap2-danger);
+  border-radius: var(--ap2-r);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root .av-snackbar::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: var(--ap2-danger);
+  background: color-mix(in srgb, var(--ap2-danger) 16%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* --- Disabled / in-flight states --- */
+#ap2-root .ap-variety-disabled { opacity: .45; pointer-events: none; }
+#ap2-root .ap-variety-inflight { opacity: .7; pointer-events: none; }
+#ap2-root .ap-variety-inflight :is(.ap-variety-bulkbar, .ap-variety-form-actions, .av-toolbar) {
+  border-color: var(--ap2-accent-line);
+}
+
+/* ============================================================
+   17. RESPONSIVE (down to 900px and below)
+   ============================================================ */
+@media (max-width: 1200px) {
+  #ap2-root .ap2-split { grid-template-columns: minmax(0, 1fr); }
+  #ap2-root .ap2-split.ap2-split-even,
+  #ap2-root .ap2-split.ap2-split-wide { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  #ap2-root { gap: 10px; padding: 10px; }
+  #ap2-root button[data-ap2-tab],
+  #ap2-root .ap2-tab { flex: 1 1 auto; min-width: max-content; }
+  #ap2-root .ap2-topbar { padding: 8px 10px; }
+  #ap2-root .ap2-stats { gap: 4px 10px; }
+  #ap2-root .ap2-shell,
+  #ap2-root .ap2-panel-body { gap: 8px; padding: 9px; }
+  #ap2-root .ap2-grid,
+  #ap2-root .ap2-grid.ap2-grid-2,
+  #ap2-root .ap2-grid.ap2-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  #ap2-root .ap2-thumb-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  #ap2-root .ap2-card-body { padding: 9px; }
+  #ap2-root .ap2-stepper { flex-wrap: nowrap; }
+  #ap2-root .ap2-step { flex: 0 0 auto; }
+  #ap2-root .ap2-table-wrap { overflow-x: auto; }
+  #ap2-root .ap2-table,
+  #ap2-root .data-table { min-width: 480px; }
+  #ap2-root .ap2-split,
+  #ap2-root [id^="ap2-panel-"],
+  #ap2-root .ap2-panel { min-width: 0; max-width: 100%; }
+  #ap2-root .ap2-row { gap: 6px; }
+  /* Variety tab: one column, wrapping header/toolbar, scrollable table,
+     and no page-level horizontal overflow at any width. */
+  #ap2-root .av-grid,
+  #ap2-root .av-field-grid,
+  #ap2-root .ap-variety-form,
+  #ap2-root .ap-variety-form-grid { grid-template-columns: minmax(0, 1fr); }
+  #ap2-root .av-header { align-items: flex-start; }
+  #ap2-root .av-heading { align-items: flex-start; }
+  #ap2-root .av-count-chip { align-self: flex-start; }
+  #ap2-root .av-field-wide,
+  #ap2-root .ap-variety-field-wide { grid-column: auto; }
+  #ap2-root .av-card-body { padding: 14px; }
+  #ap2-root .av-toolbar,
+  #ap2-root .ap-variety-bulkbar,
+  #ap2-root .ap-variety-bulk-toolbar,
+  #ap2-root .av-actions,
+  #ap2-root .av-form-foot,
+  #ap2-root .ap-variety-form-actions { flex-wrap: wrap; gap: 6px; }
+  #ap2-root .av-table-wrap,
+  #ap2-root .ap-variety-table-wrap,
+  #ap2-root .ap-variety-table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  #ap2-root .ap-variety-table { min-width: 720px; }
+  /* Heat grids scroll inside their card, never inside the document. */
+  #ap2-root [data-ap2-heat-body] { max-width: 100%; overflow-x: auto; }
+  #ap2-root .ux-heat { min-width: 0; max-width: 100%; overflow-x: auto; }
+  #ap2-root #ap2-body-variety,
+  #ap2-root .ap-variety-panel,
+  #ap2-root .av-page { min-width: 0; max-width: 100%; overflow-x: hidden; }
+}
+/* --- Final reviewer polish ------------------------------------- */
+/* UI-041: these three modules render their own visible page title. */
+#ap2-root :is(#ap2-panel-niche, #ap2-panel-template, #ap2-panel-channels) > .ap2-card > .ap2-card-head {
+  display: none;
+}
+/* UI-042: keep long research labels legible instead of gluing them together. */
+#ap2-root .ap2-badges { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+#ap2-root .ap2-badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ap2-root .ap2-kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#ap2-root .ap2-kv > div { min-width: 0; }
+#ap2-root .ap2-kv b {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ap2-text-2);
+}
+#ap2-root .ap2-ranklist { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+#ap2-root .ap2-ranklist li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#ap2-root .ap2-rank-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ap2-root .ap2-ranklist .ap2-badge { flex: 0 0 auto; }
+/* UI-043/UI-044: tables either fit their card or scroll inside it. */
+#ap2-root :is(.ap2-table-wrap, .ux-table-wrap, .av-table-wrap, .ap-variety-table-wrap, .ap-variety-table-container) {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ap2-accent) var(--ap2-surface-2);
+}
+#ap2-root .ux-table,
+#ap2-root .ap-variety-table { table-layout: fixed; width: 100%; min-width: 0; }
+#ap2-root .ux-table :is(th, td),
+#ap2-root .ap-variety-table :is(th, td) { min-width: 0; overflow-wrap: anywhere; }
+#ap2-root .ap-variety-table th:nth-child(1) { width: 16%; }
+#ap2-root .ap-variety-table th:nth-child(2) { width: 14%; }
+#ap2-root .ap-variety-table th:nth-child(3) { width: 12%; }
+#ap2-root .ap-variety-table th:nth-child(4) { width: 8%; }
+#ap2-root .ap-variety-table th:nth-child(5) { width: 16%; }
+#ap2-root .ap-variety-table th:nth-child(6) { width: 14%; }
+#ap2-root .ap-variety-table th:nth-child(7) { width: 20%; }
+#ap2-root .ap-variety-table :is(select, input) { width: 100%; min-width: 0; }
+#ap2-root .ap-variety-table :is(th, td) { padding: 8px; white-space: normal; }
+#ap2-root .ap-variety-table .av-row-actions { flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+#ap2-root .ap-variety-table td:last-child { text-align: right; }
+/* History tables have only three columns; keep their cells readable and let
+   the wrapper scroll on narrow screens instead of crushing date/status text. */
+#ap2-root :is(#ap2-panel-history, #ap2-panel-daily) .ux-table {
+  table-layout: auto;
+  width: 100%;
+  min-width: 480px;
+}
+/* UI-045: a themed checkbox with a visible checked state. */
+#ap2-root input[type="checkbox"]:not(.av-switch-input) {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--ap2-line-strong, var(--ap2-line));
+  border-radius: 4px;
+  background: var(--ap2-surface-2);
+  cursor: pointer;
+}
+#ap2-root input[type="checkbox"]:not(.av-switch-input)::before {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 2px solid var(--ap2-bg);
+  border-bottom: 2px solid var(--ap2-bg);
+  transform: rotate(-45deg) scale(0);
+  transition: transform 120ms ease;
+}
+#ap2-root input[type="checkbox"]:not(.av-switch-input):checked {
+  background: var(--ap2-accent);
+  border-color: var(--ap2-accent);
+}
+#ap2-root input[type="checkbox"]:not(.av-switch-input):checked::before { transform: rotate(-45deg) scale(1); }
+/* Explicit 44px touch targets on the narrowest screens. */
+@media (max-width: 480px) {
+  #ap2-root button[data-ap2-tab],
+  #ap2-root .ap2-tab,
+  #ap2-root .ap2-btn,
+  #ap2-root .av-btn,
+  #ap2-root input,
+  #ap2-root select,
+  #ap2-root textarea { min-height: 44px; }
+  /* UI-036/UI-045: the label supplies the 44px touch area; the checkbox
+     itself stays a normal, legible control. */
+  #ap2-root label.ap-check.ux-field { min-height: 44px; }
+  #ap2-root input[type="checkbox"][id^="ap2-set-"] {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+  }
+  /* Seven channel columns cannot fit 359px; keep them inside a visible,
+     contained horizontal scroll region instead of clipping row actions. */
+  #ap2-root .ap-variety-table { min-width: 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ap2-root *,
+  #ap2-root *::before,
+  #ap2-root *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ROUND 11 BUG-212 (mobile): all 14 tabs must be discoverable on narrow
+   screens. Kept at the end of the file so it wins over the base tab-bar rules. */
+@media (max-width: 900px) {
+  #ap2-root .ap2-tabbar,
+  #ap2-root .ap2-tab-bar,
+  #ap2-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+  #ap2-root button[data-ap2-tab],
+  #ap2-root .ap2-tab {
+    flex: 1 1 auto;
+    min-width: max-content;
+  }
+}
+
+/* ============================================================
+   18. FOCUSED WORKSPACE (saved-channel detail -> one legacy panel)
+   ============================================================ */
+/* Panel visibility itself is enforced in autopilot-home.css. This section is
+   presentation only: keep the single mounted panel as one calm column, give
+   the workspace switcher readable labels and one accent for the active tab,
+   and never let the focused view create document-level horizontal overflow
+   at 1440 / 768 / 375. */
+#ap2-root.show-legacy > .ap2-panel.active,
+#ap2-root.show-legacy > .ap2-panel.is-active {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+/* The one visible tab strip is the workspace switcher. No second strip is
+   rendered by a hidden panel, so labels stay unambiguous. */
+#ap2-root.show-legacy > .ap2-tab-bar button[data-ap2-tab],
+#ap2-root.show-legacy > .ap2-tab-bar .ap2-tab {
+  font-size: 13px;
+}
+#ap2-root.show-legacy > .ap2-tab-bar button[data-ap2-tab].active,
+#ap2-root.show-legacy > .ap2-tab-bar .ap2-tab.active,
+#ap2-root.show-legacy > .ap2-tab-bar button[data-ap2-tab].is-active,
+#ap2-root.show-legacy > .ap2-tab-bar .ap2-tab.is-active {
+  color: var(--ap2-accent);
+  font-weight: 700;
+}
+/* Clear active-workspace context: the selected panel's own header carries a
+   single accent rule and hairline, using only the existing accent token. */
+#ap2-root.show-legacy > .ap2-panel.active > .ap2-card > .ap2-card-head,
+#ap2-root.show-legacy > .ap2-panel.is-active > .ap2-card > .ap2-card-head {
+  position: relative;
+  border-bottom-color: var(--ap2-accent-line);
+}
+#ap2-root.show-legacy > .ap2-panel.active > .ap2-card > .ap2-card-head::before,
+#ap2-root.show-legacy > .ap2-panel.is-active > .ap2-card > .ap2-card-head::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--ap2-accent);
+}
+@media (max-width: 900px) {
+  /* Labels wrap inside the switcher; the document itself never scrolls sideways. */
+  #ap2-root.show-legacy > .ap2-tab-bar { overflow-x: visible; }
+  #ap2-root.show-legacy > .ap2-panel.active,
+  #ap2-root.show-legacy > .ap2-panel.is-active { overflow-x: clip; }
+}
+
+/* ============================================================
+   A-Z BUG AUDIT FIXES — CSS-only override (append-only).
+   Round 11-18 rules above are untouched.
+   ============================================================ */
+
+/* UI-166 — a research Source URL was clipped at 375px because the link
+   inherited nowrap/ellipsis from its card context. Scope strictly to the
+   source row's link and let long channel URLs wrap anywhere inside the
+   card so the full address stays readable. */
+#ap2-root .ap2-source-row .ap2-link {
+    display: inline !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+}
+/* The row itself must not establish a fixed-width / nowrap context. */
+#ap2-root .ap2-source-row {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+/* ============================================================
+   ROUND 40 — Autopilot analyze "Run defaults" controls (append-only).
+   Scoped to #ap2-root; derives only from existing ah-/ap2- native tokens.
+   ============================================================ */
+#ap2-root .ah-run-controls {
+  --r40-accent: var(--ah-accent, var(--ap2-accent, var(--primary, #BEFF00)));
+  --r40-line: var(--ah-line, var(--ap2-line, var(--border, rgba(255, 255, 255, 0.08))));
+  --r40-line-strong: var(--ap2-line-strong, var(--border-light, rgba(255, 255, 255, 0.14)));
+  --r40-surface: var(--ah-surface-2, var(--ap2-surface-2, var(--bg-850, #131418)));
+  --r40-text: var(--ah-text, var(--ap2-text, var(--text-primary, #EDEFF2)));
+  --r40-text-3: var(--ah-text-3, var(--ap2-text-3, var(--text-secondary, #A3A8B1)));
+  min-width: 0;
+  max-width: 100%;
+}
+#ap2-root .ah-run-controls .ah-run-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--r40-line);
+  border-radius: 8px;
+  background: var(--r40-surface);
+  color: var(--r40-text);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+#ap2-root .ah-run-controls .ah-run-option:hover { border-color: var(--r40-line-strong); }
+#ap2-root .ah-run-controls .ah-run-option.checked {
+  border-color: color-mix(in srgb, var(--r40-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--r40-accent) 7%, var(--r40-surface));
+}
+#ap2-root .ah-run-controls .ah-run-option:focus-within {
+  outline: 2px solid var(--r40-accent);
+  outline-offset: 2px;
+}
+#ap2-root .ah-run-controls .ah-run-input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--r40-accent);
+  cursor: pointer;
+}
+#ap2-root .ah-run-controls .ah-run-input:focus-visible {
+  outline: 2px solid var(--r40-accent);
+  outline-offset: 2px;
+}
+#ap2-root .ah-run-controls .ah-run-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#ap2-root .ah-run-controls .ah-hint { color: var(--r40-text-3); }
+@media (max-width: 560px) {
+  #ap2-root .ah-run-controls .ah-run-option {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  /* Keep the checkbox square: a global mobile input rule otherwise stretches it
+     to the 44px row height, producing a 16x44 control. */
+  #ap2-root .ah-run-controls .ah-run-input {
+    min-width: 16px;
+    min-height: 16px;
+  }
+}

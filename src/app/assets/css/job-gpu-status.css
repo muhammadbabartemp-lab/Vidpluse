@@ -1,0 +1,98 @@
+/**
+ * VidPulse Desktop - GPU status display (ROUND 29)
+ * Scoped styling only: the top-bar pill (#gpu-status-pill) and the passive
+ * badge on each Active Jobs card (.vp-job-gpu). Uses the existing theme
+ * variables so it stays readable on both the current dark surface and a
+ * light theme; no global element rules and no layout changes.
+ */
+
+#gpu-status-pill,
+.vp-job-gpu {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem; /* 12px */
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    border-radius: 999px;
+    border: 1px solid var(--border-light, rgba(100, 116, 139, 0.35));
+    background: var(--glass, rgba(100, 116, 139, 0.08));
+    color: var(--text-secondary, #64748B);
+    text-decoration: none;
+    user-select: none;
+}
+
+/* Top bar: min-width:0 + the ellipsis on .vp-gpu-label let it shrink instead
+   of pushing the header wide on a 375px screen. */
+#gpu-status-pill {
+    padding: 5px 9px;
+    overflow: hidden;
+}
+
+/* Job cards: sits on the existing .video-meta row. */
+.vp-job-gpu {
+    padding: 2px 7px;
+    flex: 0 0 auto;
+}
+
+#gpu-status-pill .vp-gpu-label {
+    display: inline-block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Lime is reserved for the healthy "GPU on" state. */
+#gpu-status-pill[data-gpu="on"],
+.vp-job-gpu[data-gpu="on"] {
+    color: var(--primary, #BEFF00);
+    background: var(--primary-subtle, rgba(190, 255, 0, 0.08));
+    border-color: rgba(190, 255, 0, 0.32);
+}
+
+/* Off and unavailable are deliberately muted; unavailable only adds a dashed
+   outline so the user can tell it apart without a second color. */
+#gpu-status-pill[data-gpu="off"],
+.vp-job-gpu[data-gpu="off"],
+#gpu-status-pill[data-gpu="unavailable"],
+.vp-job-gpu[data-gpu="unavailable"] {
+    color: var(--text-muted, #64748B);
+    background: var(--glass, rgba(100, 116, 139, 0.08));
+    border-color: var(--border-light, rgba(100, 116, 139, 0.35));
+}
+
+#gpu-status-pill[data-gpu="unavailable"],
+.vp-job-gpu[data-gpu="unavailable"] {
+    border-style: dashed;
+}
+
+/* 375px-wide phones: only tighten spacing; the label keeps its 12px size and
+   truncates with an ellipsis if the header has no room. */
+@media (max-width: 375px) {
+    #gpu-status-pill {
+        flex: 0 0 auto;
+        min-width: 44px;
+        justify-content: center;
+        padding: 4px 7px;
+    }
+
+    /* Keep the pill meaningful without truncating a long status label. */
+    #gpu-status-pill .vp-gpu-label {
+        font-size: 0;
+    }
+    #gpu-status-pill .vp-gpu-label::after {
+        content: 'GPU';
+        font-size: 12px;
+    }
+
+    .vp-job-gpu {
+        padding: 2px 5px;
+    }
+}

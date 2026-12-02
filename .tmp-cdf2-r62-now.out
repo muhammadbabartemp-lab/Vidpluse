@@ -1,0 +1,87 @@
+PASS exists src/app/assets/js/ap-home.js
+PASS exists src/app/assets/js/channel-draft-intelligence.js
+PASS exists src/engine/autopilotStore.js
+PASS exists src/app/assets/css/channel-draft.css
+PASS exists src/app/index.html
+PASS exists scripts/test-channel-draft-intelligence.js
+PASS exists scripts/test-channel-draft-store.js
+PASS exists scripts/qa-channel-draft-ui.js
+PASS css-link-after-autopilot-home
+PASS module-script-before-ap-home
+PASS secChannel-calls-cdWorkspace
+PASS cd-workspace-wrapper
+PASS cd-helpers-present
+PASS action-case cd-field-save
+PASS action-case cd-name-count
+PASS action-case cd-how-many
+PASS action-case cd-style-save
+PASS action-case cd-style-reset
+PASS action-case cd-suggest
+PASS action-case cd-name-pick
+PASS action-case cd-auto-pick
+PASS action-case cd-write
+PASS action-case cd-write-all
+PASS action-case cd-copy
+PASS action-case cd-clear
+PASS action-case cd-prompt-input
+PASS action-case cd-prompt-save
+PASS action-case cd-prompt-reset
+PASS action-case cd-create
+PASS action-case cd-child-select
+PASS action-case cd-child-all
+PASS action-case cd-child-none
+PASS action-case cd-child-confirm
+PASS action-case cd-child-open
+PASS action-case cd-child-delete
+PASS action-case cd-child-delete-selected
+PASS cd-local-input-binding
+PASS cd-field-save-accepts-cdField
+PASS cd-prompt-save-scoped-to-panel
+PASS cd-save-failure-shown-in-stage
+PASS cd-generate-failure-shown-in-stage
+PASS cd-num-clamps-ipc-payloads
+PASS cd-style-persists-through-brand
+PASS cd-child-confirm-uses-selected
+PASS engine-allows-child-selected
+PASS store-persists-brand-template-style
+PASS cd-create-cleanup-checked
+PASS cd-binds-all-stage-copies
+PASS cd-prompts-threaded-into-write-all
+PASS cd-ignores-prompt-placeholder-rows
+PASS other-stage-marker r59ResearchBody(
+PASS other-stage-marker trTranscriptsSection(
+PASS other-stage-marker ideaStudioMarkup(
+PASS other-stage-marker ttWorkspace(
+PASS pure-module-no require(
+PASS pure-module-no fetch(
+PASS pure-module-no localStorage
+PASS pure-module-no XMLHttpRequest
+PASS pure-module-no http://
+PASS pure-module-no https://
+PASS css-braces-balanced
+PASS css-all-cd-rules-scoped
+PASS vm-stage-markup
+PASS vm-stage-active
+PASS vm-other-stage-hidden
+PASS vm-auto-card
+PASS vm-name-and-prompt-cards
+PASS vm-name-pick-persists
+PASS vm-style-save-persists
+PASS vm-prompt-save-persists
+PASS vm-field-save-from-cdField
+PASS vm-prompt-save-uses-clicked-panel
+PASS vm-suggest-uses-count
+PASS vm-write-logo
+PASS vm-create-drafts
+PASS vm-child-select-local
+PASS vm-child-confirm-uses-selected
+PASS vm-child-delete-first-click-confirms
+PASS vm-child-delete-second-click-dispatches
+PASS vm-failure-no-success
+PASS vm-failure-inline-in-stage
+PASS vm-generate-failure-inline
+PASS vm-create-cleanup-failure-no-success
+PASS gate test-channel-draft-intelligence.js
+PASS gate test-channel-draft-store.js
+---
+R62 static: 85/85

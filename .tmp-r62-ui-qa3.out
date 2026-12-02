@@ -1,0 +1,52 @@
+
+[MasterKeys] Local-only network guard active (legacy host blocked, other hosts pass through)
+PASS desktop stage exists
+PASS desktop stage visible
+PASS desktop workspace cards
+PASS desktop no stage overflow
+PASS click suggest names
+PASS action suggest-names
+PASS suggest carries prompt options
+PASS suggest does not start research
+PASS click pick name
+PASS action name-pick
+PASS prompt input set
+PASS click save prompt
+PASS action prompt-save
+PASS click write logo
+PASS action write-logo
+FAIL saved prompt drives generation — [{"name":"channels-update","payload":{"id":"c1","patch":{"brand":{"name":"QA Signal","description":"About Alpha Signal","logo":"Minimal 1:1 logo","banner":"Wide 16:9 banner","handleHint":"@QASignal","names":[{"name":"QA Signal","why":"Short and searchable"},{"name":"QA Works","why":"Clear and brandable"}],"best":"QA Signal","selectedName":"QA Signal","draft":{"name":"QA Signal","description":"About Alpha Signal","logo_prompt":"Minimal 1:1 logo","banner_prompt":"Wide 16:9 banner"},"styleId":"c1","updatedAt":"2026-12-01T17:24:56.367Z"}}}},{"name":"brand-generate","payload":{"id":"c1","step":"logo","count":10,"styleId":"c1","prompt":"","custom":false}}]
+PASS style selector exists
+PASS action style-save
+PASS click create drafts
+PASS action create-drafts
+PASS click select child
+PASS child select stays local
+PASS click first delete click
+PASS child delete needs confirmation
+PASS click confirm delete
+PASS action child-delete
+PASS rollback fixture set
+PASS click forced failure clear
+PASS forced-failure-error-surfaced
+PASS forced-failure-no-success
+PASS forced-failure-restores-draft
+PASS shot stage-8-desktop
+SHOT d:\Downloads\Vidpluse\screenshots\after\r62-channel-draft\stage-8-desktop.png
+PASS tablet stage exists
+PASS tablet stage visible
+PASS tablet workspace cards
+PASS tablet no stage overflow
+PASS shot stage-8-tablet
+SHOT d:\Downloads\Vidpluse\screenshots\after\r62-channel-draft\stage-8-tablet.png
+PASS mobile stage exists
+PASS mobile stage visible
+PASS mobile workspace cards
+PASS mobile no stage overflow
+PASS shot stage-8-mobile
+SHOT d:\Downloads\Vidpluse\screenshots\after\r62-channel-draft\stage-8-mobile.png
+---
+R62 UI: 41/42
+R62 UI ERROR Error: 1 R62 UI check(s) failed
+    at main (d:\Downloads\Vidpluse\scripts\qa-channel-draft-ui.js:407:19)
+    at async d:\Downloads\Vidpluse\scripts\qa-channel-draft-ui.js:411:9

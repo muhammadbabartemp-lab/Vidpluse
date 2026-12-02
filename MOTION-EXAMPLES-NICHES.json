@@ -1,0 +1,576 @@
+{
+  "example": "ROUND 39 — four 30-second niche scripts through the real planner",
+  "generatedAt": "2026-11-29T22:25:22.101Z",
+  "totalScenes": 21,
+  "elapsedSeconds": 12.2,
+  "niches": [
+    {
+      "id": "tech-ai",
+      "niche": "Technology / AI",
+      "topic": "NVIDIA: How GPUs Became the Engine of AI",
+      "script": "Before ChatGPT, there was a chip company quietly building the brains behind modern AI. NVIDIA made graphics cards for video games, but developers discovered these chips could train neural networks far faster than ordinary processors. Today, almost every major AI model runs on NVIDIA hardware. That shift turned a gaming company into one of the most valuable businesses on Earth. The next time you ask an AI a question, remember: somewhere, a GPU is doing the heavy lifting.",
+      "wordCount": 78,
+      "planner": "Antigravity: gemini-3-flash",
+      "anchor": "NVIDIA",
+      "scenes": [
+        {
+          "scene_number": 1,
+          "narration": "Before ChatGPT, there was a chip company quietly building the brains behind modern AI.",
+          "search_terms": [
+            "NVIDIA AI chip",
+            "NVIDIA semiconductor lab"
+          ],
+          "image_prompt": "Cinematic macro shot of an advanced NVIDIA microchip glowing with blue circuit traces in a high-tech cleanroom laboratory, shallow depth of field, anamorphic lens, dramatic volumetric lighting, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-teal-1",
+            "camera_motion": "mv-pushright-1",
+            "titles": "tt-mono-14",
+            "on_screen_text": "tx-frost-6",
+            "transitions": "tr-softdissolve-0",
+            "animated_graphics": "gf-rain-0"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Teal & Orange · Light · Camera motion: Push In + Right · Slow · Titles: Typewriter · Highlighter · On-screen text: Frosted Glass · Scatter In · Transitions: Soft Dissolve · Snap · Animated graphics: Rainfall · Primary",
+          "motion": "zoom_in",
+          "motion_source": "template",
+          "motion_cue": "leave headroom above the subject for a gentle push-in",
+          "film_look": "teal"
+        },
+        {
+          "scene_number": 2,
+          "narration": "NVIDIA made graphics cards for video games, but developers discovered these chips could train neural networks far faster than ordinary processors.",
+          "search_terms": [
+            "NVIDIA graphics card",
+            "NVIDIA GPU hardware"
+          ],
+          "image_prompt": "Close-up shot of an NVIDIA gaming graphics card inside a high-end custom gaming PC rig, vibrant RGB lighting reflecting off cooling fans, 35mm lens, atmospheric depth, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-compare-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-follow-4",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-whip-3",
+            "animated_graphics": "gf-rain-0"
+          },
+          "shot_direction": "Shot layouts: Compare Cards · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Follow Shot · Fast · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Whip Pan · Smooth · Animated graphics: Rainfall · Primary",
+          "motion": "pan_right",
+          "motion_source": "template",
+          "motion_cue": "place the subject left of center with room to the right",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 3,
+          "narration": "Today, almost every major AI model runs on NVIDIA hardware.",
+          "search_terms": [
+            "NVIDIA server racks",
+            "NVIDIA data center"
+          ],
+          "image_prompt": "Wide angle cinematic shot of massive rows of server racks inside a modern NVIDIA enterprise data center, blinking status lights, cool blue ambient illumination, 24mm wide lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-noirbars-3",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-bw-2",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-fade-0",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Noir Blinds · Navy · Map animations: Map · Battle Arrows · Gold · Film looks: Black & White · Medium · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Crossfade · Snap · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "camera_push",
+          "motion_source": "ai",
+          "motion_cue": "keep the subject steady with clear space ahead for the dolly",
+          "film_look": "bw"
+        },
+        {
+          "scene_number": 4,
+          "narration": "That shift turned a gaming company into one of the most valuable businesses on Earth.",
+          "search_terms": [
+            "NVIDIA corporate headquarters",
+            "NVIDIA stock growth"
+          ],
+          "image_prompt": "Architectural exterior shot of the futuristic NVIDIA headquarters building at dusk, glowing glass facade reflecting financial growth charts overlaid digitally, 50mm lens, golden hour lighting, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-lowtiltup-2",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Low-Angle Tilt-Up · Steady · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "pan_up",
+          "motion_source": "template",
+          "motion_cue": "anchor the lower frame and leave sky above",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 5,
+          "narration": "The next time you ask an AI a question, remember: somewhere, a GPU is doing the heavy lifting.",
+          "search_terms": [
+            "NVIDIA GPU processing",
+            "NVIDIA neural network"
+          ],
+          "image_prompt": "Abstract futuristic visualization of an NVIDIA GPU processing massive streams of neural network data and glowing fiber optics, dynamic lighting, 85mm portrait lens, cinematic atmosphere, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-mappin-4",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-pullultra-2",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Pin Drop · Red · Film looks: Archive Film · Light · Camera motion: Ultra-Slow Pull-Out · Steady · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "zoom_out",
+          "motion_source": "template",
+          "motion_cue": "frame wide so the pull-back reveals context",
+          "film_look": "archive"
+        }
+      ]
+    },
+    {
+      "id": "history-space",
+      "niche": "History / Space",
+      "topic": "The Moon Landing: What NASA Actually Did in 1969",
+      "script": "On July twentieth, nineteen sixty-nine, Apollo eleven touched down on the Moon. But the famous footsteps were only the visible part. Months earlier, engineers had tested every switch, every backup system, and every possible failure in simulators. The lunar module had less computing power than a modern calculator, yet it carried two men safely home. That mission was not just a rocket launch. It was thousands of people solving impossible problems, one careful check at a time.",
+      "wordCount": 77,
+      "planner": "Antigravity: gemini-3-flash",
+      "anchor": "The Moon Landing",
+      "scenes": [
+        {
+          "scene_number": 1,
+          "narration": "On July twentieth, nineteen sixty-nine, Apollo eleven touched down on the Moon.",
+          "search_terms": [
+            "The Moon Landing lunar module",
+            "Apollo eleven moon surface"
+          ],
+          "image_prompt": "Cinematic wide angle shot of The Moon Landing lunar module resting on the dusty gray surface of the Moon under stark sunlight, deep black space with distant stars, anamorphic lens, volumetric lighting, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks.",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-pushright-1",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Push In + Right · Slow · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "zoom_in",
+          "motion_source": "template",
+          "motion_cue": "leave headroom above the subject for a gentle push-in",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 2,
+          "narration": "But the famous footsteps were only the visible part.",
+          "search_terms": [
+            "The Moon Landing astronaut bootprint",
+            "Apollo astronaut moon footprint"
+          ],
+          "image_prompt": "Close-up macro shot of The Moon Landing astronaut bootprint pressed deeply into the fine lunar regolith dust, dramatic side lighting casting long sharp shadows, cinematic detail, 50mm lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks.",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-list-0",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-follow-4",
+            "titles": "tt-chapter-1",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Numbered List · Teal · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Follow Shot · Fast · Titles: Chapter Card · Slide · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "pan_right",
+          "motion_source": "template",
+          "motion_cue": "place the subject left of center with room to the right",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 3,
+          "narration": "Months earlier, engineers had tested every switch, every backup system, and every possible failure in simulators.",
+          "search_terms": [
+            "The Moon Landing engineers testing",
+            "NASA space simulator control"
+          ],
+          "image_prompt": "Mid shot of The Moon Landing engineers in a crowded 1960s control room reviewing complex hardware simulators and control panels with glowing lights, retro-futuristic atmosphere, cinematic depth of field, 35mm lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks.",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "camera_push",
+          "motion_source": "ai",
+          "motion_cue": "keep the subject steady with clear space ahead for the dolly",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 4,
+          "narration": "The lunar module had less computing power than a modern calculator, yet it carried two men safely home.",
+          "search_terms": [
+            "The Moon Landing vintage computer",
+            "Apollo guidance computer hardware"
+          ],
+          "image_prompt": "Detailed close-up shot of The Moon Landing vintage computer guidance hardware with glowing indicator lights and intricate wiring, retro technology aesthetic, dramatic studio lighting, 85mm lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks.",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-compare-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-teal-1",
+            "camera_motion": "mv-drift-0",
+            "titles": "tt-mono-14",
+            "on_screen_text": "tx-frost-6",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Compare Cards · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Teal & Orange · Light · Camera motion: Drift · Gentle · Titles: Typewriter · Highlighter · On-screen text: Frosted Glass · Scatter In · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "drift",
+          "motion_source": "template",
+          "motion_cue": "give the subject breathing room on all sides",
+          "film_look": "teal"
+        },
+        {
+          "scene_number": 5,
+          "narration": "That mission was not just a rocket launch.",
+          "search_terms": [
+            "The Moon Landing Saturn rocket",
+            "Apollo rocket launch pad"
+          ],
+          "image_prompt": "Epic low-angle wide shot of The Moon Landing massive Saturn rocket lifting off from the launch pad with roaring orange flames and massive billowing white clouds of steam, high-speed cinema camera look, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks.",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-pullultra-2",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-hud-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Ultra-Slow Pull-Out · Steady · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: HUD Frame · Bold",
+          "motion": "zoom_out",
+          "motion_source": "template",
+          "motion_cue": "frame wide so the pull-back reveals context",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 6,
+          "narration": "It was thousands of people solving impossible problems, one careful check at a time.",
+          "search_terms": [
+            "The Moon Landing control team",
+            "NASA flight controllers working"
+          ],
+          "image_prompt": "Wide cinematic shot of The Moon Landing control team filling a vast flight operations room with rows of consoles, green radar screens, and focused engineers wearing headsets, dramatic atmospheric lighting, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks.",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-arid-0",
+            "camera_motion": "mv-reveal-0",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Sunny Arid Landscape · Subtle · Camera motion: Wide Reveal Pan · Gentle · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "pan_left",
+          "motion_source": "template",
+          "motion_cue": "place the subject right of center with room to the left",
+          "film_look": "arid"
+        }
+      ]
+    },
+    {
+      "id": "food-travel",
+      "niche": "Food / Travel",
+      "topic": "How Sushi Went from Tokyo to the World",
+      "script": "Sushi began as a humble way to preserve fish in ancient Japan. Rice fermented around the catch, keeping it edible through long winters. Centuries later, Tokyo chefs refined it into the tight, elegant nigiri we recognize today. Then in the nineteen eighties, sushi bars spread from Los Angeles to London, and suddenly raw fish was a global luxury. What started as survival became one of the world’s most loved foods — proof that necessity often invents the finest traditions.",
+      "wordCount": 79,
+      "planner": "Antigravity: gemini-3-flash",
+      "anchor": "Sushi",
+      "scenes": [
+        {
+          "scene_number": 1,
+          "narration": "Sushi began as a humble way to preserve fish in ancient Japan.",
+          "search_terms": [
+            "Sushi ancient Japan",
+            "Sushi fish preservation"
+          ],
+          "image_prompt": "Cinematic wide shot of an ancient Japanese coastal village at dawn, weathered wooden docks, salted fish hung to dry in morning mist, authentic historical atmosphere, 35mm lens, natural diffused lighting, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-reveal-0",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Wide Reveal Pan · Gentle · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "pan_left",
+          "motion_source": "template",
+          "motion_cue": "place the subject right of center with room to the left",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 2,
+          "narration": "Rice fermented around the catch, keeping it edible through long winters.",
+          "search_terms": [
+            "Sushi fermented rice",
+            "Sushi winter storage"
+          ],
+          "image_prompt": "Close-up macro shot of aged fermented rice packed tightly around fresh fish inside a rustic clay pot, soft warm candle lighting casting gentle shadows, wooden interior of a traditional Japanese home, 85mm macro lens, shallow depth of field, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-cold-1",
+            "camera_motion": "mv-pushright-1",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-flash-2",
+            "animated_graphics": "gf-confetti-3"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Winter Cold · Light · Camera motion: Push In + Right · Slow · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: White Flash · Classic · Animated graphics: Confetti Burst · Muted",
+          "motion": "zoom_in",
+          "motion_source": "template",
+          "motion_cue": "leave headroom above the subject for a gentle push-in",
+          "film_look": "cold"
+        },
+        {
+          "scene_number": 3,
+          "narration": "Centuries later, Tokyo chefs refined it into the tight, elegant nigiri we recognize today.",
+          "search_terms": [
+            "Sushi Tokyo chefs",
+            "Sushi elegant nigiri"
+          ],
+          "image_prompt": "An expert Tokyo sushi master with a focused expression delicately shaping pristine nigiri sushi on a Hinoki wood counter, sharp knife reflecting soft ambient restaurant lights, cinematic close-up, shallow depth of field, 50mm anamorphic lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "titles": "tt-serif-1",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Titles: Cinema Serif · Slide · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "camera_push",
+          "motion_source": "ai",
+          "motion_cue": "keep the subject steady with clear space ahead for the dolly",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 4,
+          "narration": "Then in the nineteen eighties, sushi bars spread from Los Angeles to London, and suddenly raw fish was a global luxury.",
+          "search_terms": [
+            "Sushi bars eighties",
+            "Sushi global luxury"
+          ],
+          "image_prompt": "Vibrant and stylish 1980s sushi bar interior in Los Angeles, neon accent lighting reflecting off sleek chrome and polished wood, upscale patrons dining, atmospheric haze, stylish cinematic framing, 35mm vintage lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-mapheat-3",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-follow-4",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Heatmap Overlay · Navy · Film looks: Archive Film · Light · Camera motion: Follow Shot · Fast · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "pan_right",
+          "motion_source": "template",
+          "motion_cue": "place the subject left of center with room to the right",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 5,
+          "narration": "What started as survival became one of the world’s most loved foods — proof that necessity often invents the finest traditions.",
+          "search_terms": [
+            "Sushi loved foods",
+            "Sushi finest traditions"
+          ],
+          "image_prompt": "An exquisitely plated modern sushi assortment served on a dark slate tray, artfully garnished with vibrant colors, dramatic top-down studio lighting with moody shadows, elegant dining setting, premium food cinematography, 50mm lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-mapzoom-0",
+            "film_looks": "lk-softfocus-0",
+            "camera_motion": "mv-pullultra-2",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Globe to Place Zoom · Teal · Film looks: Soft Focus · Subtle · Camera motion: Ultra-Slow Pull-Out · Steady · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "zoom_out",
+          "motion_source": "template",
+          "motion_cue": "frame wide so the pull-back reveals context",
+          "film_look": "softfocus"
+        }
+      ]
+    },
+    {
+      "id": "finance-crypto",
+      "niche": "Finance / Crypto",
+      "topic": "Bitcoin: Why Halving Events Move the Market",
+      "script": "Every four years, Bitcoin does something no traditional currency ever does: it cuts its own supply in half. This is called the halving. Miners receive fewer coins for the same work, so new Bitcoin enters the market more slowly. Traders watch this moment closely because scarcity has historically pushed prices upward, though never in a straight line. Whether you see it as genius design or pure speculation, the halving remains the clearest example of code shaping an economy.",
+      "wordCount": 78,
+      "planner": "Antigravity: gemini-3-flash",
+      "anchor": "Bitcoin",
+      "scenes": [
+        {
+          "scene_number": 1,
+          "narration": "Every four years, Bitcoin does something no traditional currency ever does: it cuts its own supply in half.",
+          "search_terms": [
+            "Bitcoin supply reduction",
+            "Bitcoin halving code",
+            "Bitcoin digital currency"
+          ],
+          "image_prompt": "Cinematic wide shot of glowing cryptocurrency blockchain network nodes condensing and reducing in supply size, dramatic moody blue and gold volumetric lighting, 35mm anamorphic lens, highly detailed textures, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-timeline-2",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-pushright-1",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Timeline · White · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Push In + Right · Slow · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "zoom_in",
+          "motion_source": "template",
+          "motion_cue": "leave headroom above the subject for a gentle push-in",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 2,
+          "narration": "This is called the halving.",
+          "search_terms": [
+            "Bitcoin halving event",
+            "Bitcoin block reward"
+          ],
+          "image_prompt": "Close-up macro lens shot of abstract physical-digital Bitcoin coin splitting in half with glowing laser precision, dark technological background with glowing code, shallow depth of field, 85mm lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "camera_push",
+          "motion_source": "ai",
+          "motion_cue": "keep the subject steady with clear space ahead for the dolly",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 3,
+          "narration": "Miners receive fewer coins for the same work, so new Bitcoin enters the market more slowly.",
+          "search_terms": [
+            "Bitcoin mining rigs",
+            "Bitcoin miners farm",
+            "Bitcoin hardware servers"
+          ],
+          "image_prompt": "Industrial server room filled with high-tech Bitcoin mining hardware rigs glowing with amber LED indicator lights, dramatic atmospheric haze, anamorphic lens flare, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-follow-4",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-fade-0",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Follow Shot · Fast · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Crossfade · Snap · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "pan_right",
+          "motion_source": "template",
+          "motion_cue": "place the subject left of center with room to the right",
+          "film_look": "archive"
+        },
+        {
+          "scene_number": 4,
+          "narration": "Traders watch this moment closely because scarcity has historically pushed prices upward, though never in a straight line.",
+          "search_terms": [
+            "Bitcoin price charts",
+            "Bitcoin trading screens",
+            "Bitcoin market volatility"
+          ],
+          "image_prompt": "Financial trading desk with multiple monitors displaying complex glowing Bitcoin bullish candlestick charts and market indicators, dark executive room, moody neon backlighting, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-noirbars-3",
+            "map_animations": "mp-mappin-4",
+            "film_looks": "lk-bw-2",
+            "camera_motion": "mv-drift-0",
+            "titles": "tt-bar-10",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-fade-0",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Noir Blinds · Navy · Map animations: Map · Pin Drop · Red · Film looks: Black & White · Medium · Camera motion: Drift · Gentle · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Crossfade · Snap · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "drift",
+          "motion_source": "template",
+          "motion_cue": "give the subject breathing room on all sides",
+          "film_look": "bw"
+        },
+        {
+          "scene_number": 5,
+          "narration": "Whether you see it as genius design or pure speculation, the halving remains the clearest example of code shaping an economy.",
+          "search_terms": [
+            "Bitcoin code economy",
+            "Bitcoin digital architecture"
+          ],
+          "image_prompt": "Cinematic visual representation of golden Bitcoin symbol formed by complex interconnected digital code streams and economic graph networks, futuristic financial hub, dramatic volumetric lighting, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+          "visual_source": "ai_images",
+          "template_ids": {
+            "shot_layouts": "ly-arrowpoint-4",
+            "map_animations": "mp-maparrows-1",
+            "film_looks": "lk-archive-1",
+            "camera_motion": "mv-pullultra-2",
+            "titles": "tt-mono-14",
+            "on_screen_text": "tx-big-11",
+            "transitions": "tr-bars-4",
+            "animated_graphics": "gf-bloom-4"
+          },
+          "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Ultra-Slow Pull-Out · Steady · Titles: Typewriter · Highlighter · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+          "motion": "zoom_out",
+          "motion_source": "template",
+          "motion_cue": "frame wide so the pull-back reveals context",
+          "film_look": "archive"
+        }
+      ]
+    }
+  ]
+}

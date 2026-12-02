@@ -1,0 +1,28 @@
+PASS  index.html: exactly two tabs - Analyze channel, Saved channels
+PASS  index.html: the workspace rail is gone
+PASS  index.html: both new panels exist, legacy panels stay hidden
+PASS  autopilot-v2.js: KEYS are exactly analyze + saved
+PASS  autopilot-v2.js: lands on analyze and keeps the live tracker there
+PASS  autopilot-v2.js: no legacy tab switching left
+PASS  autopilot-v2.js: native form fields keep their default click behaviour
+PASS  autopilot-v2.js: the Saved tab badge follows the channel count
+PASS  ap-home.js: Analyze tab is the reference card (label, input, CTA)
+PASS  ap-home.js: live preview card is wired to the channel lookup
+PASS  ap-home.js: the stepper only appears with a run
+PASS  ap-home.js: saved cards are rows with View + AI analysis
+PASS  ap-home.js: View renders all thirteen phases inline
+PASS  ap-home.js: no dead workspace launcher left anywhere
+PASS  ap-home.js: Analyze lands on the saved detail and surfaces real errors
+PASS  ap-home.js: logos keep a fallback behind the remote image
+PASS  control-room.js: dot / spinner / check / fail markup
+PASS  control-room.css: Niche-style stepper + pulse + reduced motion
+PASS  control-room.css: reference shell - no rail, no outer card
+PASS  autopilot-home.css: reference card, rows and phases are styled
+PASS  main.js: research and transcripts are two visible bridge stages
+PASS  main.js: the UI video and caption limits are honoured (clamped)
+PASS  youtubeDataApi.js: fetchResearchContext takes a limit
+PASS  autopilotEngine.js: the bridge owns transcripts
+PASS  videoDubber.js: newest yt-dlp wins, probed once
+PASS  autopilot.js: dispatch shows the engine message when error is absent
+
+ROUND 56 static: 26/26 checks passed.

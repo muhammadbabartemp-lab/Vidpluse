@@ -1,0 +1,15 @@
+[ShotTemplateEngine] motion_source counts: template=0 ai=0 manual=4
+PASS build-storyboard-ran — scenes=4
+PASS retention-applied-to-every-scene — first=undefined
+PASS source-catalogue-not-applied-when-disabled
+PASS overlay-off-has-no-retention
+PASS sfx-cues-selected — none (off)
+[LocalPipeline] No active Google Flow account; thumbnail extracted from the rendered video instead.
+PASS final-mp4-exists — D:\Downloads\Vidpluse\screenshots\after\retention-e2e\r65-retention-e2e-off.mp4
+PASS mp4-has-video — video,audio
+PASS mp4-has-audio
+PASS mp4-duration-30s — 30.02s
+PASS mp4-non-empty — 502377 bytes
+PASS no-render-warning — only expected local-thumbnail note
+---
+E2E_RENDER PASS 11 / FAIL 0

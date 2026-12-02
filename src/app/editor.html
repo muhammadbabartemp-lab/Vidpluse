@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidPulse Studio Editor - Multi-Track Timeline</title>
+    <link rel="icon" type="image/png" href="assets/img/icon-512.png">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <style>
+        :root {
+            --editor-bg: #060608;
+            --panel-bg: #0C0E14;
+            --card-bg: #12151E;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #BEFF00;
+            --primary-glow: rgba(190, 255, 0, 0.35);
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--editor-bg);
+            color: #E2E8F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+        }
+        /* Top Navigation */
+        .editor-header {
+            height: 54px;
+            background: var(--panel-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.25rem;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+        /* Main Workspace */
+        .editor-body {
+            flex: 1;
+            display: grid;
+            /* Preview on the left, a wide tools panel on the right */
+            grid-template-columns: minmax(0, 1fr) clamp(430px, 36vw, 580px);
+            overflow: hidden;
+            background: #08090D;
+        }
+        /* Player Viewport */
+        .viewport-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 1rem 1.25rem;
+            position: relative;
+            background: radial-gradient(circle at 30% 40%, rgba(190, 255, 0, 0.03) 0%, transparent 60%);
+        }
+        .canvas-container {
+            position: relative;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8), 0 0 1px rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-height: calc(100% - 60px);
+            max-width: 100%;
+        }
+        /* height/width: auto overrides style.css's tiny .ratio-* icon sizes that share these class names */
+        .canvas-container { flex: none; }
+        .canvas-container.ratio-16-9 { width: min(100%, 880px, calc((100vh - 360px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
+        .canvas-container.ratio-9-16 { height: min(calc(100vh - 360px), 620px); width: auto; aspect-ratio: 9 / 16; }
+        .canvas-container.ratio-1-1 { height: min(calc(100vh - 360px), 520px); width: auto; aspect-ratio: 1 / 1; }
+
+        .preview-media {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            will-change: transform;
+        }
+        /* Caption fonts are injected from the engine (same files the renderer uses) */
+        .cap-line { display: inline-block; transform-origin: 50% 60%; word-spacing: 0.3em; }
+        /* Urdu / Arabic / Hebrew captions: words flow (and the highlight moves) right to left */
+        .cap-line[dir="rtl"] { direction: rtl; unicode-bidi: isolate; line-height: 1.5; }
+        /* Phrase entry animations: same timings as the renderer's ASS tags */
+        .anim-pop { animation: capPop 0.095s ease-out; }
+        .anim-bounce { animation: capBounce 0.12s ease-out; }
+        .anim-slide-up { animation: capSlide 0.08s ease-out; }
+        .anim-fade { animation: capFade 0.06s linear; }
+        @keyframes capPop { 0% { transform: scale(0.88); opacity: 0; } 26% { opacity: 1; } 63% { transform: scale(1.06); } 100% { transform: scale(1); } }
+        @keyframes capBounce { 0% { transform: scale(0.85); opacity: 0; } 20% { opacity: 1; } 42% { transform: scale(1.12); } 75% { transform: scale(0.96); } 100% { transform: scale(1); } }
+        @keyframes capSlide { 0% { transform: translateY(0.35em); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        @keyframes capFade { from { opacity: 0; } to { opacity: 1; } }
+        /* Ken Burns preview: matches the renderer's zoom/pan for the scene */
+        .preview-media { transform-origin: 50% 50%; }
+        .preview-media[class*="motion-"] { animation-fill-mode: forwards; animation-timing-function: ease-in-out; }
+        .motion-zoom_in { animation-name: kbZoomIn; }
+        .motion-zoom_out { animation-name: kbZoomOut; }
+        .motion-pan_right { animation-name: kbPanRight; }
+        .motion-pan_left { animation-name: kbPanLeft; }
+        .motion-pan_up { animation-name: kbPanUp; }
+        .motion-pan_down { animation-name: kbPanDown; }
+        .motion-dynamic_pan { animation-name: kbDiag; }
+        .motion-camera_push { animation-name: kbPush; animation-timing-function: linear !important; }
+        .motion-punch_in { animation-name: kbPunch; animation-timing-function: linear !important; }
+        .motion-crash_zoom { animation-name: kbCrash; animation-timing-function: linear !important; }
+        .motion-whip_pan { animation-name: kbWhip; animation-timing-function: linear !important; }
+        /* Looping moves: fixed rhythm like the renderer */
+        .motion-drift { animation: kbDrift 6s ease-in-out infinite !important; }
+        .motion-shake { animation: kbShake 0.9s linear infinite !important; }
+        .motion-pulse { animation: kbPulse 1.2s ease-in-out infinite !important; }
+        .motion-rotation_spin { animation: kbSway 4s ease-in-out infinite !important; }
+        .motion-glitch { animation: kbGlitch 1.5s linear infinite !important; }
+        @keyframes kbZoomIn { from { transform: scale(1); } to { transform: scale(1.22); } }
+        @keyframes kbZoomOut { from { transform: scale(1.22); } to { transform: scale(1); } }
+        @keyframes kbPanRight { from { transform: scale(1.15) translateX(6.5%); } to { transform: scale(1.15) translateX(-6.5%); } }
+        @keyframes kbPanLeft { from { transform: scale(1.15) translateX(-6.5%); } to { transform: scale(1.15) translateX(6.5%); } }
+        @keyframes kbPanUp { from { transform: scale(1.15) translateY(-6.5%); } to { transform: scale(1.15) translateY(6.5%); } }
+        @keyframes kbPanDown { from { transform: scale(1.15) translateY(6.5%); } to { transform: scale(1.15) translateY(-6.5%); } }
+        @keyframes kbDiag { from { transform: scale(1.12) translate(5%, -5%); } to { transform: scale(1.22) translate(-5%, 5%); } }
+        @keyframes kbPush { from { transform: scale(1); } to { transform: scale(1.12); } }
+        @keyframes kbPunch { 0% { transform: scale(1); } 12% { transform: scale(1.25); } 100% { transform: scale(1.3); } }
+        @keyframes kbCrash { 0% { transform: scale(1); } 12% { transform: scale(1.45); } 100% { transform: scale(1.35); } }
+        @keyframes kbWhip { 0% { transform: scale(1.2) translateX(-7.5%); } 12%, 100% { transform: scale(1.2) translateX(7.5%); } }
+        @keyframes kbDrift { 0%, 100% { transform: scale(1.14) translate(0, 0); } 25% { transform: scale(1.14) translate(-3%, -2%); } 75% { transform: scale(1.14) translate(3%, 2%); } }
+        @keyframes kbShake { 0%, 100% { transform: scale(1.12) translate(0, 0); } 25% { transform: scale(1.12) translate(-0.8%, 0.6%); } 50% { transform: scale(1.12) translate(0.7%, -0.7%); } 75% { transform: scale(1.12) translate(-0.5%, -0.5%); } }
+        @keyframes kbPulse { 0%, 100% { transform: scale(1.03); } 50% { transform: scale(1.13); } }
+        @keyframes kbSway { 0%, 100% { transform: scale(1.18) rotate(-1.7deg); } 50% { transform: scale(1.18) rotate(1.7deg); } }
+        @keyframes kbGlitch { 0%, 88%, 94%, 100% { transform: scale(1.1); } 91% { transform: scale(1.1) translateX(3%); } }
+        /* Presenter avatar preview: same places as the render */
+        .player-avatar { position: absolute; object-fit: cover; object-position: center 30%; background: #000; z-index: 2; pointer-events: none; }
+        .ratio-16-9 .player-avatar.av-card_right, .ratio-1-1 .player-avatar.av-card_right,
+        .ratio-16-9 .player-avatar.av-card_left, .ratio-1-1 .player-avatar.av-card_left { top: 5%; height: 90%; aspect-ratio: 0.68; border-radius: 1.2vmin; }
+        .ratio-16-9 .player-avatar.av-card_right { right: 2.81%; }
+        .ratio-16-9 .player-avatar.av-card_left { left: 2.81%; }
+        .ratio-1-1 .player-avatar.av-card_right { right: 5%; }
+        .ratio-1-1 .player-avatar.av-card_left { left: 5%; }
+        .ratio-16-9 .player-avatar.av-strip_right, .ratio-1-1 .player-avatar.av-strip_right { top: 0; bottom: 0; right: 0; width: 34%; height: 100%; }
+        .ratio-16-9 .player-avatar.av-strip_left, .ratio-1-1 .player-avatar.av-strip_left { top: 0; bottom: 0; left: 0; width: 34%; height: 100%; }
+        .ratio-9-16 .player-avatar.av-card_right, .ratio-9-16 .player-avatar.av-card_left { bottom: 6%; width: 36%; aspect-ratio: 0.68; border-radius: 1vmin; }
+        .ratio-9-16 .player-avatar.av-card_right { right: 3.5%; }
+        .ratio-9-16 .player-avatar.av-card_left { left: 3.5%; }
+        .ratio-9-16 .player-avatar.av-strip_right { left: 0; right: 0; bottom: 0; width: 100%; height: 42%; }
+        .ratio-9-16 .player-avatar.av-strip_left { left: 0; right: 0; top: 0; width: 100%; height: 42%; }
+        .player-avatar.av-custom { right: auto; bottom: auto; aspect-ratio: auto; }
+        .avatar-hit { position: absolute; z-index: 4; cursor: move; border: 1.5px dashed transparent; border-radius: 6px; touch-action: none; }
+        .avatar-hit:hover, .avatar-hit.is-dragging { border-color: rgba(190,255,0,0.85); background: rgba(190,255,0,0.05); }
+        .avatar-grip { position: absolute; right: -6px; bottom: -6px; width: 14px; height: 14px; border-radius: 4px; background: var(--primary, #BEFF00); box-shadow: 0 0 0 2px #000; cursor: nwse-resize; opacity: 0; transition: opacity .15s; }
+        .avatar-hit:hover .avatar-grip, .avatar-hit.is-dragging .avatar-grip { opacity: 1; }
+        .tl-zoom { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid rgba(255,255,255,0.07); border-radius: 9px; background: #0F1013; }
+        .tl-zoom button { display: grid; place-items: center; width: 24px; height: 22px; border: 0; border-radius: 7px; background: transparent; color: #A3A8B1; cursor: pointer; }
+        .tl-zoom button:hover { background: #1F2126; color: #fff; }
+        .tl-zoom span { min-width: 40px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: #A3A8B1; }
+        /* Caption pickers: previews instead of drop-downs */
+        .cap-style-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 330px; overflow-y: auto; padding: 2px; margin-bottom: 10px; }
+        .cap-card { position: relative; display: flex; flex-direction: column; padding: 0; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; background: #0F1013; cursor: pointer; overflow: hidden; text-align: left; font: inherit; color: inherit; }
+        .cap-card:hover { border-color: rgba(255,255,255,0.18); }
+        .cap-card.is-on { border-color: var(--primary); box-shadow: 0 0 0 1px rgba(190,255,0,0.35); }
+        .cap-card .cap-prev { height: 58px; display: flex; align-items: center; justify-content: center; padding: 0 6px; background: radial-gradient(120% 120% at 30% 10%, #2B2F38, #0C0D10 75%); font-size: 15px; line-height: 1.05; white-space: nowrap; overflow: hidden; }
+        .cap-card .cap-name { padding: 5px 8px; font-size: 0.68rem; font-weight: 700; color: #A3A8B1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cap-card.is-on .cap-name { color: #fff; }
+        .cap-card .cap-own { position: absolute; top: 4px; right: 4px; font-size: 0.55rem; font-weight: 800; padding: 1px 5px; border-radius: 5px; background: rgba(0,0,0,0.6); color: var(--primary); }
+        .cap-font-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; max-height: 190px; overflow-y: auto; padding: 2px; margin-bottom: 10px; }
+        .cap-font-grid button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 4px; border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; background: #0F1013; color: #EDEFF2; cursor: pointer; }
+        .cap-font-grid button b { font-size: 18px; line-height: 1.1; }
+        .cap-font-grid button em { font-style: normal; font-size: 0.6rem; color: #8B9099; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+        .cap-font-grid button:hover { border-color: rgba(255,255,255,0.18); }
+        .cap-font-grid button.is-on { border-color: var(--primary); box-shadow: 0 0 0 1px rgba(190,255,0,0.35); }
+        .cap-anim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+        .cap-anim-grid button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; background: #0F1013; color: #EDEFF2; cursor: pointer; overflow: hidden; }
+        .cap-anim-grid button em { font-style: normal; font-size: 0.62rem; color: #8B9099; }
+        .cap-anim-grid button:hover { border-color: rgba(255,255,255,0.18); }
+        .cap-anim-grid button.is-on { border-color: var(--primary); box-shadow: 0 0 0 1px rgba(190,255,0,0.35); }
+        .cap-anim-grid button.is-on em { color: #fff; }
+        .ap { display: inline-block; font-weight: 800; font-size: 17px; color: #fff; }
+        .ap-default, .ap-pop { animation: apPop 1.8s ease-out infinite; }
+        .ap-bounce { animation: apBounce 1.8s ease-out infinite; }
+        .ap-slide { animation: apSlide 1.8s ease-out infinite; }
+        .ap-fade { animation: apFade 1.8s ease-out infinite; }
+        @keyframes apPop { 0% { transform: scale(0.8); opacity: 0; } 8% { opacity: 1; transform: scale(1.08); } 16%, 85% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+        @keyframes apBounce { 0% { transform: scale(0.75); opacity: 0; } 8% { opacity: 1; transform: scale(1.15); } 16% { transform: scale(0.95); } 24%, 85% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+        @keyframes apSlide { 0% { transform: translateY(10px); opacity: 0; } 18%, 85% { transform: translateY(0); opacity: 1; } 100% { opacity: 0; } }
+        @keyframes apFade { 0% { opacity: 0; } 25%, 85% { opacity: 1; } 100% { opacity: 0; } }
+        .voice-retry-bar { display: flex; align-items: center; gap: 10px; margin: 8px 16px 0; padding: 8px 12px; border: 1px solid rgba(251,191,36,0.45); border-radius: 10px; background: rgba(251,191,36,0.08); color: #FDE68A; font-size: 0.8rem; }
+        .voice-retry-bar span { flex: 1; min-width: 0; }
+        .template-render-note { display: flex; align-items: center; gap: 10px; margin: 8px 16px 0; padding: 8px 12px; border: 1px solid rgba(190,255,0,0.35); border-radius: 10px; background: rgba(190,255,0,0.06); color: #D4FF4D; font-size: 0.8rem; }
+        .template-render-note span { flex: 1; min-width: 0; }
+        .silent-tag { font-size: 0.6rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; background: rgba(251,191,36,0.2); color: #FBBF24; }
+.media-ai { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; padding: 1rem 1.2rem; }
+        @media (max-width: 760px) { .media-ai { grid-template-columns: 1fr; } }
+        .ai-preset-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .ai-preset-chips button { padding: 7px 12px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.08); background: #131418; color: #C9CDD3; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+        .ai-preset-chips button:hover { border-color: rgba(255,255,255,0.2); }
+        .ai-preset-chips button.is-on { border-color: var(--primary); background: rgba(190,255,0,0.1); color: #D4FF4D; }
+        .media-ai-result { display: flex; flex-direction: column; gap: 10px; align-items: stretch; justify-content: center; border: 1px dashed rgba(255,255,255,0.1); border-radius: 16px; padding: 12px; min-height: 260px; }
+        .media-ai-result img { width: 100%; border-radius: 12px; object-fit: contain; max-height: 52vh; background: #000; }
+        .ai-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #6E737C; font-size: 0.8rem; }
+.scope-block .seg { display: grid; grid-template-columns: 1fr 1fr; }
+        .scope-block .seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .scene-cap-tag { font-size: 0.55rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; background: rgba(190,255,0,0.16); color: #D4FF4D; }
+        .avatar-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+        .avatar-choices button { display: flex; flex-direction: column; padding: 0; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; background: #0F1013; color: #C9CDD3; cursor: pointer; overflow: hidden; text-align: left; font: inherit; }
+        .avatar-choices button:hover { border-color: rgba(255,255,255,0.18); }
+        .avatar-choices button.is-on { border-color: var(--primary); box-shadow: 0 0 0 1px rgba(190,255,0,0.35); }
+        .avatar-choices video, .avatar-choices .ac-thumb { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: grid; place-items: center; background: #0B0C0F; color: #6E737C; }
+        .avatar-choices em { font-style: normal; font-size: 0.66rem; font-weight: 700; padding: 5px 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .al-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; background: #2A2C32; overflow: hidden; margin-bottom: 4px; }
+        .al-frame i { position: absolute; background: #BEFF00; opacity: 0.85; }
+        .avatar-layout-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+        .avatar-layout-btns button { padding: 6px; border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,0.02); color: var(--text-secondary); font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+        .avatar-layout-btns button.is-active { border-color: var(--primary); color: #fff; background: rgba(190,255,0,0.08); }
+        .caption-overlay {
+            position: absolute;
+            z-index: 3;
+            text-align: center;
+            white-space: nowrap;
+            pointer-events: none;
+            line-height: 1.15;
+            paint-order: stroke fill;
+        }
+        .cap-word { display: inline-block; transition: transform 0.08s ease; }
+        .scene-thumb {
+            position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.35;
+        }
+        .asset-preview {
+            width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #000 center / cover no-repeat;
+            border: 1px solid var(--border-color); margin-bottom: 0.6rem; position: relative;
+        }
+        .asset-preview .asset-kind {
+            position: absolute; left: 6px; top: 6px; font-size: 0.65rem; font-weight: 800; padding: 2px 6px;
+            border-radius: 4px; background: rgba(0,0,0,0.7); color: #fff; text-transform: uppercase;
+        }
+        .scene-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .scene-tools .btn { justify-content: center; padding: 6px 0; font-size: 0.72rem; }
+        /* Media search window */
+        #media-modal { position: fixed; inset: 0; z-index: 99990; background: rgba(6,6,8,0.88); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: clamp(0.5rem, 2vw, 1.5rem); }
+        .media-box { width: 100%; max-width: 1240px; height: min(88vh, 900px); display: flex; flex-direction: column; background: #0B0E14; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; }
+        .media-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .media-tab { background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary); border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .media-tab.active { background: var(--primary); color: #000; border-color: var(--primary); }
+        /* min-height: 0 lets the grid scroll inside the flex column; max-content rows stop the tiles
+           (overflow: hidden, so their minimum height counts as 0) from being squeezed into the visible area */
+        .media-grid { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 1.2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); grid-auto-rows: max-content; gap: 10px; align-content: start; }
+        @media (max-width: 760px) { .media-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); padding: 0.75rem; gap: 8px; } }
+        /* Height comes from a real spacer, not aspect-ratio: an aspect-ratio tile with no content made
+           Chromium size the grid rows too short, so tiles overlapped the row below */
+        .media-item { position: relative; border-radius: 8px; overflow: hidden; cursor: pointer; background: #151922; border: 2px solid transparent; }
+        .media-item::before { content: ''; display: block; padding-top: 62.5%; }
+        .media-item.portrait::before { padding-top: 160%; }
+        .media-item.square::before { padding-top: 100%; }
+        .media-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s ease; }
+        .media-item img.loaded { opacity: 1; }
+        .media-item:hover { border-color: var(--primary); }
+        .media-item .media-badge { position: absolute; right: 6px; bottom: 6px; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,0.75); color: #fff; z-index: 1; }
+        .media-item.skeleton { cursor: default; background: linear-gradient(90deg, #151922 0%, #1d2230 50%, #151922 100%); background-size: 200% 100%; animation: mediaShimmer 1.2s ease-in-out infinite; }
+        @keyframes mediaShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+        .media-item.loading::after { content: 'Downloading...'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.7); color: var(--primary); font-size: 0.8rem; font-weight: 800; z-index: 2; }
+
+        /* Player Controls */
+        .player-bar {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(18, 21, 30, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 6px 16px;
+        }
+
+        /* Right Inspector Panel */
+        .inspector-panel {
+            background: var(--panel-bg);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 1.25rem;
+            gap: 1.25rem;
+        }
+        .panel-block {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+        .panel-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Multi-Track Timeline */
+        .timeline-container {
+            height: 190px;
+            background: var(--panel-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+        .timeline-toolbar {
+            height: 36px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+            background: rgba(0,0,0,0.2);
+        }
+        .timeline-tracks {
+            flex: 1;
+            overflow-x: auto;
+            overflow-y: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px 1rem;
+            position: relative;
+        }
+        .timeline-track {
+            height: 64px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .scene-block {
+            height: 100%;
+            background: #1E293B;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin-right: 4px;
+        }
+        .scene-block.active {
+            border-color: var(--primary);
+            background: rgba(190, 255, 0, 0.15);
+            box-shadow: 0 0 12px rgba(190, 255, 0, 0.3);
+        }
+        .scene-block-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #FFF;
+        }
+        /* Inspector tabs & controls */
+        .inspector-panel { padding: 0 1rem 1.25rem; gap: 0.9rem; }
+        .insp-tabs { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 0.9rem 0 0.6rem; background: var(--panel-bg); }
+        .insp-tab { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 2px; white-space: nowrap; overflow: hidden; border-radius: 8px; border: 1px solid transparent; background: rgba(255,255,255,0.03); color: var(--text-secondary); font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .insp-tab:hover { color: #fff; }
+        .insp-tab.is-active { background: rgba(190,255,0,0.1); border-color: rgba(190,255,0,0.4); color: var(--primary); }
+        .insp-pane { display: none; flex-direction: column; gap: 0.9rem; }
+        .insp-pane.is-active { display: flex; }
+        .panel-aside { margin-left: auto; text-transform: none; font-weight: 600; font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0; }
+        .field-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+        .ctl-label { display: flex; align-items: center; font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); margin: 10px 0 5px; }
+        .ctl-label:first-of-type { margin-top: 0; }
+        .ctl { width: 100%; font-size: 0.84rem; }
+        .ctl-range { width: 100%; accent-color: var(--primary); }
+        .seg { display: flex; padding: 3px; gap: 2px; border-radius: 9px; background: rgba(0,0,0,0.35); border: 1px solid var(--border-color); }
+        .seg button { flex: 1; padding: 6px 0; border: none; border-radius: 6px; background: transparent; color: var(--text-secondary); font-size: 0.74rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .seg button:hover { color: #fff; }
+        .seg button.is-active { background: rgba(255,255,255,0.12); color: #fff; }
+        .color-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .color-ctl { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+        .color-ctl input { width: 26px; height: 26px; padding: 0; border: none; background: none; cursor: pointer; }
+        .toggle-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+        .toggle-row input { accent-color: var(--primary); width: 16px; height: 16px; }
+        .editor-mfx { grid-template-columns: repeat(2, 1fr); margin-top: 10px; }
+        .editor-mfx .mfx-foot { padding: 6px 8px; font-size: 0.72rem; }
+        .mfx-card.is-project { border-style: dashed; border-color: rgba(190,255,0,0.45); }
+        /* Header */
+        .hdr-group { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+        .hdr-btn { width: 30px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: 6px; background: transparent; color: #fff; cursor: pointer; }
+        .hdr-btn:hover:not(:disabled) { background: rgba(255,255,255,0.1); }
+        .hdr-btn:disabled { opacity: 0.35; cursor: default; }
+        .save-state { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; color: var(--text-muted); }
+        /* Timeline playhead inside the active scene */
+        .scene-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--primary); box-shadow: 0 0 6px var(--primary-glow); }
+        .scene-block .motion-tag { margin-left: 4px; font-size: 0.58rem; font-weight: 800; color: #0A0A0C; background: var(--primary); border-radius: 4px; padding: 0 4px; vertical-align: 1px; white-space: nowrap; }
+        .asset-preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+        /* Shortcuts sheet */
+        #shortcuts-sheet { position: fixed; inset: 0; z-index: 99995; display: none; align-items: center; justify-content: center; background: rgba(6,6,8,0.8); backdrop-filter: blur(8px); }
+        #shortcuts-sheet .sheet { width: 360px; background: #0F1219; border: 1px solid var(--border-color); border-radius: 14px; padding: 1.2rem 1.4rem; }
+        #shortcuts-sheet .row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 0.82rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        #shortcuts-sheet kbd { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); }
+        /* Phones and narrow windows: one column that scrolls, timeline under the editor */
+        @media (max-width: 760px) {
+            body { height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+            .editor-header { height: auto; flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+            .editor-header > div { flex-wrap: wrap; gap: 8px !important; min-width: 0; }
+            #project-title-display { font-size: 0.9rem !important; max-width: 52vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            #scene-counter-badge { display: none; }
+            #btn-render-action span { font-size: 0.75rem; }
+            .editor-body { display: flex; flex-direction: column; overflow: visible; }
+            .viewport-section { padding: 0.75rem; }
+            .canvas-container { max-height: none; }
+            .canvas-container.ratio-16-9 { width: 100%; }
+            .canvas-container.ratio-9-16 { height: min(62vh, 520px); }
+            .canvas-container.ratio-1-1 { height: auto; width: min(100%, 420px); }
+            .inspector-panel { border-left: 0; border-top: 1px solid var(--border-color); overflow: visible; padding: 0 0.75rem 1rem; }
+            .timeline-container { height: auto; min-height: 150px; }
+            .timeline-toolbar { flex-wrap: wrap; gap: 6px; padding: 6px 0.75rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/theme-v2.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="editor-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <a href="index.html" class="btn btn-secondary btn-sm" style="padding:4px 10px; font-size:0.8rem; color:#FFF; text-decoration:none;">
+                <i data-lucide="arrow-left" class="icon-xs"></i> Back
+            </a>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <img src="assets/img/icon-512.png" alt="Logo" style="width:24px; height:24px; object-fit:contain; border-radius:4px;">
+                <span id="project-title-display" style="font-weight:800; font-family:'Space Grotesk'; font-size:1.05rem;">Studio Timeline Editor</span>
+            </div>
+            <span id="scene-counter-badge" class="badge badge-primary" style="font-size:0.75rem; padding:2px 8px;">0 Scenes</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px;">
+            <!-- Undo / Redo -->
+            <div class="hdr-group">
+                <button type="button" class="hdr-btn" id="btn-undo" onclick="Editor.undo()" title="Undo (Ctrl+Z)" disabled><i data-lucide="undo-2" class="icon-xs"></i></button>
+                <button type="button" class="hdr-btn" id="btn-redo" onclick="Editor.redo()" title="Redo (Ctrl+Y)" disabled><i data-lucide="redo-2" class="icon-xs"></i></button>
+                <button type="button" class="hdr-btn" onclick="Editor.toggleShortcuts()" title="Keyboard shortcuts"><i data-lucide="keyboard" class="icon-xs"></i></button>
+            </div>
+            <span id="save-state" class="save-state"><i data-lucide="check" class="icon-xs"></i> Saved</span>
+            <!-- Aspect Ratio Switcher -->
+            <div style="display:flex; background:rgba(255,255,255,0.06); padding:2px; border-radius:8px; border:1px solid rgba(255,255,255,0.1);">
+                <button type="button" class="btn-ratio active" onclick="Editor.setAspectRatio('16:9')" id="ratio-16-9" style="background:transparent; border:none; color:#FFF; font-size:0.75rem; font-weight:700; padding:4px 8px; border-radius:6px; cursor:pointer;">16:9</button>
+                <button type="button" class="btn-ratio" onclick="Editor.setAspectRatio('9:16')" id="ratio-9-16" style="background:transparent; border:none; color:var(--text-secondary); font-size:0.75rem; font-weight:700; padding:4px 8px; border-radius:6px; cursor:pointer;">9:16</button>
+                <button type="button" class="btn-ratio" onclick="Editor.setAspectRatio('1:1')" id="ratio-1-1" style="background:transparent; border:none; color:var(--text-secondary); font-size:0.75rem; font-weight:700; padding:4px 8px; border-radius:6px; cursor:pointer;">1:1</button>
+            </div>
+
+            <!-- Download Button (Initially Disabled/Hidden until Render completes) -->
+            <button id="btn-download-video" class="btn btn-secondary btn-sm" style="display:none; color:#D4FF4D; border-color:rgba(190,255,0,0.4);" onclick="Editor.downloadVideo()">
+                <i data-lucide="download" class="icon-xs"></i> Open Video
+            </button>
+
+            <!-- Render Button -->
+            <button id="btn-render-action" class="btn btn-primary btn-sm" onclick="Editor.startRender()" style="box-shadow:0 0 15px rgba(190,255,0,0.3);">
+                <i data-lucide="zap" class="icon-xs"></i> <span>Render Video (60FPS)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Shot templates / retention are compiled by the final render, not this preview -->
+    <div id="template-render-note" class="template-render-note" style="display:none;">
+        <i data-lucide="info" class="icon-xs"></i>
+        <span>Shot templates and retention/sound are applied by <b>Render Video</b>. This preview shows the plain images and captions until you render.</span>
+    </div>
+
+    <!-- Scenes whose voice could not be made -->
+    <div id="voice-retry-bar" class="voice-retry-bar" style="display:none;">
+        <i data-lucide="volume-x" class="icon-xs"></i>
+        <span id="voice-retry-text"></span>
+        <button type="button" class="btn btn-primary btn-sm" id="voice-retry-btn" onclick="Editor.retryVoice()"><i data-lucide="rotate-ccw" class="icon-xs"></i> Retry voice</button>
+    </div>
+
+    <!-- Workspace Body -->
+    <main class="editor-body">
+        
+        <!-- Viewport -->
+        <section class="viewport-section">
+            <div class="canvas-container ratio-16-9" id="viewport-box">
+                <img id="player-media-img" class="preview-media" src="" alt="Scene Preview" style="display:none;">
+                <video id="player-media-vid" class="preview-media" src="" loop muted style="display:none;"></video>
+                <!-- The next scene's clip and voice load here ahead of time, so scenes change without a pause -->
+                <video id="player-media-vid-next" class="preview-media" src="" loop muted preload="auto" style="display:none;"></video>
+                <video id="player-avatar" class="player-avatar" muted playsinline preload="auto" style="display:none;"></video>
+                <div id="avatar-hit" class="avatar-hit" style="display:none;" title="Drag to move. Drag the corner to resize."><span class="avatar-grip"></span></div>
+                <audio id="player-audio"></audio>
+                <audio id="player-audio-next" preload="auto"></audio>
+                <div class="caption-overlay" id="player-caption"></div>
+            </div>
+
+            <!-- Player Bar -->
+            <div class="player-bar">
+                <button class="btn btn-icon btn-sm" style="background:transparent; border:none; color:#FFF; cursor:pointer;" onclick="Editor.prevScene()">
+                    <i data-lucide="skip-back" class="icon-xs"></i>
+                </button>
+                <button id="btn-play-pause" class="btn btn-icon btn-sm" style="background:var(--primary); color:#000; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer;" onclick="Editor.togglePlay()">
+                    <i data-lucide="play" class="icon-xs" id="play-icon"></i>
+                </button>
+                <button class="btn btn-icon btn-sm" style="background:transparent; border:none; color:#FFF; cursor:pointer;" onclick="Editor.nextScene()">
+                    <i data-lucide="skip-forward" class="icon-xs"></i>
+                </button>
+                <span id="player-timecode" style="font-family:'JetBrains Mono'; font-size:0.8rem; color:var(--text-secondary);">00:00 / 00:00</span>
+            </div>
+        </section>
+
+        <!-- Inspector Panel -->
+        <aside class="inspector-panel">
+            <nav class="insp-tabs" role="tablist">
+                <button type="button" class="insp-tab is-active" data-tab="scene" onclick="Editor.showTab('scene')"><i data-lucide="film" class="icon-xs"></i> Scene</button>
+                <button type="button" class="insp-tab" data-tab="captions" onclick="Editor.showTab('captions')"><i data-lucide="type" class="icon-xs"></i> Captions</button>
+                <button type="button" class="insp-tab" data-tab="motion" onclick="Editor.showTab('motion')"><i data-lucide="move" class="icon-xs"></i> Motion</button>
+                <button type="button" class="insp-tab" data-tab="avatar" onclick="Editor.showTab('avatar')"><i data-lucide="user-square" class="icon-xs"></i> Avatar</button>
+                <button type="button" class="insp-tab" data-tab="audio" onclick="Editor.showTab('audio')"><i data-lucide="music" class="icon-xs"></i> Audio</button>
+            </nav>
+
+            <!-- SCENE -->
+            <section class="insp-pane is-active" data-pane="scene">
+                <div class="panel-block">
+                    <div class="panel-title"><i data-lucide="image" class="icon-xs"></i> Visual <span id="scene-info" class="panel-aside"></span></div>
+                    <div class="asset-preview" id="asset-preview"><span class="asset-kind" id="asset-kind">Image</span></div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn btn-primary btn-sm" style="flex:1; justify-content:center; font-size:0.78rem;" onclick="Editor.openMediaSearch()">
+                            <i data-lucide="search" class="icon-xs"></i> Replace Visual
+                        </button>
+                        <button class="btn btn-secondary btn-sm" style="justify-content:center; font-size:0.78rem;" onclick="Editor.replaceAsset()" title="Use a file from this PC">
+                            <i data-lucide="upload" class="icon-xs"></i> Upload
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-block">
+                    <div class="panel-title"><i data-lucide="captions" class="icon-xs"></i> Caption Text</div>
+                    <textarea id="edit-scene-text" rows="4" class="form-textarea" style="width:100%; resize:vertical; font-size:0.85rem;" oninput="Editor.onTextChange(this.value)"></textarea>
+                    <div class="field-hint">Fix spelling or wording of the on-screen captions. The voiceover stays as recorded.</div>
+                </div>
+                <div class="panel-block">
+                    <div class="panel-title"><i data-lucide="layers" class="icon-xs"></i> Arrange</div>
+                    <div class="scene-tools">
+                        <button class="btn btn-secondary btn-sm" onclick="Editor.moveScene(-1)" title="Move earlier"><i data-lucide="arrow-left" class="icon-xs"></i></button>
+                        <button class="btn btn-secondary btn-sm" onclick="Editor.moveScene(1)" title="Move later"><i data-lucide="arrow-right" class="icon-xs"></i></button>
+                        <button class="btn btn-secondary btn-sm" onclick="Editor.duplicateScene()" title="Duplicate (Ctrl+D)"><i data-lucide="copy" class="icon-xs"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="Editor.deleteScene()" title="Delete (Del)"><i data-lucide="trash-2" class="icon-xs"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAPTIONS -->
+            <section class="insp-pane" data-pane="captions">
+                <div class="panel-block scope-block">
+                    <div class="seg" id="caption-scope">
+                        <button type="button" data-val="video" class="is-active"><i data-lucide="film" class="icon-xs"></i> Whole video</button>
+                        <button type="button" data-val="scene"><i data-lucide="square" class="icon-xs"></i> This scene only</button>
+                    </div>
+                    <div class="field-hint" id="caption-scope-hint" style="margin-top:8px;">Changes apply to every scene's captions.</div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="caption-scene-reset" style="display:none; width:100%; justify-content:center; margin-top:8px;" onclick="Editor.clearSceneCaptionStyle()"><i data-lucide="undo-2" class="icon-xs"></i> Use the video's caption style for this scene</button>
+                </div>
+                <div class="panel-block">
+                    <div class="panel-title"><i data-lucide="palette" class="icon-xs"></i> Style</div>
+                    <label class="ctl-label">Caption style <span class="panel-aside" id="cap-style-name"></span></label>
+                    <div class="cap-style-grid" id="cap-style-grid"><div class="field-hint">Loading styles...</div></div>
+                    <label class="ctl-label">Font <span class="panel-aside" id="cap-font-name"></span></label>
+                    <div class="cap-font-grid" id="cap-font-grid"></div>
+                    <label class="ctl-label">Entry animation</label>
+                    <div class="cap-anim-grid" id="cap-anim-grid">
+                        <button type="button" data-val=""><span class="ap ap-default">Aa</span><em>Style</em></button>
+                        <button type="button" data-val="pop"><span class="ap ap-pop">Aa</span><em>Pop</em></button>
+                        <button type="button" data-val="bounce"><span class="ap ap-bounce">Aa</span><em>Bounce</em></button>
+                        <button type="button" data-val="slide-up"><span class="ap ap-slide">Aa</span><em>Slide up</em></button>
+                        <button type="button" data-val="fade"><span class="ap ap-fade">Aa</span><em>Fade</em></button>
+                        <button type="button" data-val="none"><span class="ap">Aa</span><em>None</em></button>
+                    </div>
+                    <!-- The pickers above drive these (kept for the existing logic) -->
+                    <select id="edit-caption-style" class="form-select ctl" hidden onchange="Editor.onStyleChange(this.value)"></select>
+                    <select id="edit-caption-font" class="form-select ctl" hidden onchange="Editor.setOverride('font', this.value)"></select>
+                    <select id="edit-caption-anim" class="form-select ctl" hidden onchange="Editor.setOverride('animation', this.value)">
+                        <option value="">Style default</option>
+                        <option value="pop">Pop</option>
+                        <option value="bounce">Bounce</option>
+                        <option value="slide-up">Slide up</option>
+                        <option value="fade">Fade</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+                <div class="panel-block">
+                    <div class="panel-title"><i data-lucide="sliders-horizontal" class="icon-xs"></i> Layout</div>
+                    <label class="ctl-label">Position</label>
+                    <div class="seg" id="edit-caption-position">
+                        <button type="button" data-val="">Style</button>
+                        <button type="button" data-val="top">Top</button>
+                        <button type="button" data-val="middle">Middle</button>
+                        <button type="button" data-val="bottom">Bottom</button>
+                    </div>
+                    <label class="ctl-label">Words on screen</label>
+                    <div class="seg" id="edit-caption-words">
+                        <button type="button" data-val="">Auto</button>
+                        <button type="button" data-val="1">1</button>
+                        <button type="button" data-val="2">2</button>
+                        <button type="button" data-val="3">3</button>
+                        <button type="button" data-val="4">4</button>
+                    </div>
+                    <label class="ctl-label">Size <span id="edit-caption-size-label" class="panel-aside">100%</span></label>
+                    <input type="range" id="edit-caption-size" min="60" max="160" step="5" value="100" class="ctl-range" oninput="Editor.onSizeInput(this.value)" onchange="Editor.setOverride('sizeScale', this.value / 100)">
+                </div>
+                <div class="panel-block">
+                    <div class="panel-title"><i data-lucide="paintbrush" class="icon-xs"></i> Colors</div>
+                    <div class="color-row">
+                        <label class="color-ctl"><input type="color" id="edit-caption-primary" onchange="Editor.setOverride('primary', this.value)"><span>Text</span></label>
+                        <label class="color-ctl"><input type="color" id="edit-caption-highlight" onchange="Editor.setOverride('highlight', this.value)"><span>Spoken word</span></label>
+                    </div>
+                    <label class="toggle-row"><input type="checkbox" id="edit-caption-upper" onchange="Editor.setOverride('uppercase', this.checked)"> ALL CAPS</label>
+                    <button type="button" class="btn btn-secondary btn-sm" style="width:100%; justify-content:center; margin-top:8px;" onclick="Editor.resetOverrides()"><i data-lucide="rotate-ccw" class="icon-xs"></i> Reset to style</button>
+                </div>
+            </section>
+
+            <!-- MOTION -->
+            <section class="insp-pane" data-pane="avatar">
+                <div class="panel-block" id="avatar-panel">
+                    <div class="panel-title"><i data-lucide="user-square" class="icon-xs"></i> Presenter Avatar</div>
+                    <div class="field-hint" id="avatar-panel-name" style="margin-bottom:10px;">No avatar in this video.</div>
+                    <div id="avatar-controls" style="display:none;">
+                        <label class="ctl-label">Where it sits</label>
+                        <div class="avatar-layout-btns" id="avatar-layout-btns">
+                            <button type="button" data-layout="card_right" onclick="Editor.setAvatarLayout('card_right')"><span class="al-frame"><i style="top:8%;bottom:8%;right:4%;width:32%;border-radius:3px;"></i></span>Card right</button>
+                            <button type="button" data-layout="card_left" onclick="Editor.setAvatarLayout('card_left')"><span class="al-frame"><i style="top:8%;bottom:8%;left:4%;width:32%;border-radius:3px;"></i></span>Card left</button>
+                            <button type="button" data-layout="strip_right" onclick="Editor.setAvatarLayout('strip_right')"><span class="al-frame"><i style="top:0;bottom:0;right:0;width:34%;"></i></span>Strip right</button>
+                            <button type="button" data-layout="strip_left" onclick="Editor.setAvatarLayout('strip_left')"><span class="al-frame"><i style="top:0;bottom:0;left:0;width:34%;"></i></span>Strip left</button>
+                        </div>
+                        <div class="field-hint" style="margin-top:8px;">Or drag the avatar in the preview to move it, and drag its corner to resize.</div>
+                        <label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-size:0.78rem; color:var(--text-secondary); cursor:pointer;">
+                            <input type="checkbox" id="avatar-round" onchange="Editor.setAvatarRound(this.checked)"> Rounded corners
+                        </label>
+                        <div style="display:flex; gap:6px; margin-top:10px;">
+                            <button type="button" class="btn btn-ghost btn-sm" id="avatar-reset-btn" style="flex:1; justify-content:center; display:none;" onclick="Editor.setAvatarLayout('card_right')"><i data-lucide="rotate-ccw" class="icon-xs"></i> Reset placement</button>
+                            <button type="button" class="btn btn-ghost btn-sm" style="flex:1; justify-content:center; border-color:rgba(239,68,68,0.4); color:#F87171;" onclick="Editor.removeAvatar()"><i data-lucide="user-x" class="icon-xs"></i> Remove avatar</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-block">
+                    <div class="panel-title"><i data-lucide="users" class="icon-xs"></i> <span id="avatar-choose-title">Add a presenter</span></div>
+                    <div class="avatar-choices" id="avatar-choices"><div class="field-hint">Loading avatars...</div></div>
+                    <div class="field-hint" style="margin-top:8px;">A chosen avatar loops through the whole video, muted. Your voiceover stays as it is.</div>
+                </div>
+            </section>
+
+            <section class="insp-pane" data-pane="audio">
+                <div class="panel-block">
+                    <div class="panel-title"><i data-lucide="music" class="icon-xs"></i> Background Music</div>
+                    <div id="music-panel-empty" class="field-hint">No background music in this video. Pick music on the Create page before generating.</div>
+                    <div id="music-panel" style="display:none;">
+                        <div id="music-title" style="font-weight:700; color:#fff; font-size:0.85rem; margin-bottom:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+                        <label class="field-hint" for="music-volume" style="display:flex; justify-content:space-between;">Volume <span id="music-volume-val"></span></label>
+                        <input type="range" id="music-volume" min="2" max="60" step="1" style="width:100%;" oninput="Editor.setMusicVolume(this.value, false)" onchange="Editor.setMusicVolume(this.value, true)">
+                        <div class="field-hint" style="margin:4px 0 8px;">The music gets quieter by itself while someone speaks.</div>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" id="music-preview-btn" onclick="Editor.toggleMusicPreview()"><i data-lucide="play" class="icon-xs"></i> Preview</button>
+                            <button type="button" class="btn btn-ghost btn-sm" style="border:1px solid rgba(239,68,68,0.4); color:#F87171;" onclick="Editor.removeMusic()"><i data-lucide="trash-2" class="icon-xs"></i> Remove</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="insp-pane" data-pane="motion">
+                <div class="panel-block">
+                    <div class="panel-title"><i data-lucide="move" class="icon-xs"></i> Camera Motion</div>
+                    <div class="seg" id="motion-scope">
+                        <button type="button" data-val="scene" class="is-active">This scene</button>
+                        <button type="button" data-val="all">All scenes</button>
+                    </div>
+                    <div class="field-hint" id="motion-scope-hint"></div>
+                    <div class="mfx-grid editor-mfx" id="edit-motion-grid"></div>
+                </div>
+            </section>
+        </aside>
+
+    </main>
+
+    <!-- Timeline Footer -->
+    <footer class="timeline-container">
+        <div class="timeline-toolbar">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase;">Multi-Track Studio Timeline</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+                <div class="tl-zoom" title="Zoom the timeline (Ctrl + mouse wheel)">
+                    <button type="button" onclick="Editor.zoomTimeline(-1)" aria-label="Zoom out"><i data-lucide="zoom-out" class="icon-xs"></i></button>
+                    <span id="tl-zoom-val">100%</span>
+                    <button type="button" onclick="Editor.zoomTimeline(1)" aria-label="Zoom in"><i data-lucide="zoom-in" class="icon-xs"></i></button>
+                    <button type="button" onclick="Editor.zoomTimeline(0)" title="Fit all scenes" aria-label="Fit"><i data-lucide="maximize-2" class="icon-xs"></i></button>
+                </div>
+                <button class="btn btn-secondary btn-xs" onclick="Editor.addScene()" style="padding:2px 8px; font-size:0.75rem;">
+                    <i data-lucide="plus" class="icon-xs"></i> Add Scene
+                </button>
+            </div>
+        </div>
+
+        <div class="timeline-tracks" id="timeline-scene-track">
+            <!-- Dynamic Scenes populated by JS -->
+        </div>
+    </footer>
+
+    <!-- Media Search Window -->
+    <div id="media-modal">
+        <div class="media-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:0.9rem 1.2rem; border-bottom:1px solid var(--border-color); flex-wrap:wrap;">
+                <div class="media-tabs">
+                    <button type="button" class="media-tab" data-source="web" onclick="Editor.setMediaSource('web')">🌐 Web Images</button>
+                    <button type="button" class="media-tab" data-source="stock_images" onclick="Editor.setMediaSource('stock_images')">🖼 Stock Images</button>
+                    <button type="button" class="media-tab" data-source="stock_videos" onclick="Editor.setMediaSource('stock_videos')">🎬 Stock Videos</button>
+                    <button type="button" class="media-tab" data-source="ai" onclick="Editor.setMediaSource('ai')">✨ AI Image</button>
+                </div>
+                <form id="media-search-form" style="display:flex; gap:8px; flex:1; min-width:260px;" onsubmit="event.preventDefault(); Editor.runMediaSearch(1);">
+                    <input id="media-query" class="form-input" style="flex:1;" placeholder="Search for images or videos..." autocomplete="off">
+                    <button type="submit" class="btn btn-primary btn-sm"><i data-lucide="search" class="icon-xs"></i> Search</button>
+                </form>
+                <button class="btn btn-secondary btn-sm" onclick="Editor.closeMediaSearch()"><i data-lucide="x" class="icon-xs"></i></button>
+            </div>
+            <div id="media-status" style="padding:0.5rem 1.2rem 0; font-size:0.78rem; color:var(--text-secondary);"></div>
+            <div class="media-grid" id="media-grid"></div>
+            <div class="media-ai" id="media-ai" style="display:none;">
+                <div class="media-ai-form">
+                    <label class="ctl-label">What the picture shows</label>
+                    <textarea id="ai-img-prompt" class="form-textarea" rows="4" placeholder="A detailed scene: who, what is happening, where, light and framing"></textarea>
+                    <label class="ctl-label" style="margin-top:12px;">Picture style</label>
+                    <div class="ai-preset-chips" id="ai-preset-chips"><span class="field-hint">Loading styles...</span></div>
+                    <div style="display:flex; gap:8px; align-items:center; margin-top:14px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary btn-sm" id="ai-img-generate" onclick="Editor.generateAiImage()"><i data-lucide="sparkles" class="icon-xs"></i> Generate picture</button>
+                        <span class="field-hint" id="ai-img-status">Made with your Google Flow account (connect it on the Create page, AI Images).</span>
+                    </div>
+                </div>
+                <div class="media-ai-result" id="ai-img-result">
+                    <div class="ai-empty"><i data-lucide="image" class="icon-md"></i><span>Your picture appears here</span></div>
+                </div>
+            </div>
+            <div style="padding:0.6rem 1.2rem; border-top:1px solid var(--border-color); display:flex; justify-content:center;">
+                <button id="media-more" class="btn btn-secondary btn-sm" style="display:none;" onclick="Editor.runMediaSearch(Editor.mediaPage + 1)">Load more</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard shortcuts -->
+    <div id="shortcuts-sheet" onclick="if (event.target.id === 'shortcuts-sheet') Editor.toggleShortcuts()">
+        <div class="sheet">
+            <div style="font-weight:800; font-size:1rem; margin-bottom:8px;">Keyboard shortcuts</div>
+            <div class="row"><span>Play / pause</span><kbd>Space</kbd></div>
+            <div class="row"><span>Previous / next scene</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+            <div class="row"><span>Undo</span><kbd>Ctrl + Z</kbd></div>
+            <div class="row"><span>Redo</span><kbd>Ctrl + Y</kbd></div>
+            <div class="row"><span>Duplicate scene</span><kbd>Ctrl + D</kbd></div>
+            <div class="row"><span>Delete scene</span><kbd>Delete</kbd></div>
+            <div class="row"><span>Replace visual</span><kbd>R</kbd></div>
+            <div class="row" style="border:none;"><span>Render video</span><kbd>Ctrl + Enter</kbd></div>
+        </div>
+    </div>
+
+    <!-- Rendering Overlay Modal -->
+    <div id="render-modal" style="position:fixed; inset:0; z-index:999999; background:rgba(6,6,8,0.92); backdrop-filter:blur(16px); display:none; align-items:center; justify-content:center; padding:1.5rem;">
+        <div style="width:100%; max-width:480px; background:linear-gradient(180deg,#17181C,#0F1013); border:1px solid rgba(255,255,255,0.08); border-radius:26px; padding:2rem; text-align:center; box-shadow:0 30px 80px -20px rgba(0,0,0,0.9);">
+            <div style="width:64px; height:64px; border-radius:50%; background:rgba(190,255,0,0.12); display:inline-flex; align-items:center; justify-content:center; margin-bottom:1rem; border:1px solid rgba(190,255,0,0.3);">
+                <i data-lucide="film" class="icon-md" style="color:var(--primary);"></i>
+            </div>
+            <h3 id="render-modal-title" style="font-family:'Space Grotesk'; font-size:1.35rem; margin:0 0 8px 0; color:#FFF;">Rendering Master Video</h3>
+            <p id="render-modal-msg" style="color:var(--text-secondary); font-size:0.85rem; margin:0 0 1.5rem 0;">Encoding multi-track scene clips on GPU/CPU...</p>
+            
+            <div style="width:100%; height:12px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden; margin-bottom:1rem;">
+                <div id="render-modal-bar" style="width:5%; height:100%; background:linear-gradient(90deg, #BEFF00, #D4FF4D); border-radius:999px; transition:width 0.2s ease;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono'; font-size:0.85rem; color:#FFF;">
+                <span>Progress:</span>
+                <span id="render-modal-percent" style="color:var(--primary); font-weight:800;">5%</span>
+            </div>
+
+            <div id="render-modal-bg-actions" style="margin-top:1.5rem; display:flex; justify-content:center;">
+                <button class="btn btn-secondary btn-sm" onclick="Editor.renderInBackground()">
+                    <i data-lucide="minimize-2" class="icon-xs"></i> Keep working (renders in the background)
+                </button>
+            </div>
+            <div id="render-modal-error-actions" style="display:none; margin-top:1.5rem; justify-content:center;">
+                <button class="btn btn-secondary btn-sm" onclick="Editor.closeRenderModal()">
+                    <i data-lucide="x" class="icon-xs"></i> Close
+                </button>
+            </div>
+
+            <div id="render-modal-success-actions" style="display:none; margin-top:1.5rem; gap:10px; justify-content:center;">
+                <button class="btn btn-secondary btn-sm" onclick="Editor.closeRenderModal()">
+                    <i data-lucide="x" class="icon-xs"></i> Close
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="Editor.openOutputFolder()">
+                    <i data-lucide="folder" class="icon-xs"></i> Open Folder
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="Editor.playFinalVideo()">
+                    <i data-lucide="play" class="icon-xs"></i> Play Video
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/desktop-adapter.js"></script>
+    <script src="assets/js/editor-desktop.js"></script>
+</body>
+</html>

@@ -1,0 +1,942 @@
+/* VidPulse ROUND 55 - Autopilot Control Room shell layer.
+ * Scoped to #ap2-root.ar-control-room with ar-* classes only. Loaded after
+ * autopilot-home.css and autopilot-v2.css so it can restore the visible tab
+ * strip without editing either of those shared stylesheets.
+ * Tokens follow UI_PLAN.md ROUND 55; no new palette and no emoji icons.
+ */
+#ap2-root.ar-control-room {
+  --ar-bg: #0b0d12;
+  --ar-surface: #161920;
+  --ar-surface-2: #1d2027;
+  --ar-surface-3: #242831;
+  --ar-border: #2b3038;
+  --ar-text: #f5f6f7;
+  --ar-muted: #a8acb3;
+  --ar-primary: #c8ff00;
+  --ar-primary-ink: #0b0d12;
+  --ar-success: #64d98a;
+  --ar-warning: #f5c451;
+  --ar-error: #ff6b6b;
+  color-scheme: dark;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+#ap2-root.ar-control-room *,
+#ap2-root.ar-control-room *::before,
+#ap2-root.ar-control-room *::after { box-sizing: border-box; }
+
+/* Two-pane workspace: narrow channel rail + focused detail surface. */
+#ap2-root.ar-control-room .ar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+#ap2-root.ar-control-room .ar-rail,
+#ap2-root.ar-control-room .ar-workspace,
+#ap2-root.ar-control-room .ar-panels { min-width: 0; max-width: 100%; }
+#ap2-root.ar-control-room .ar-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+#ap2-root.ar-control-room .ar-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+#ap2-root.ar-control-room .ar-rail-title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ar-text);
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#ap2-root.ar-control-room .ar-eyebrow {
+  display: block;
+  color: var(--ar-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#ap2-root.ar-control-room .ar-rail-add,
+#ap2-root.ar-control-room .ar-rail-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--ar-primary-ink);
+  background: var(--ar-primary);
+  border: 1px solid var(--ar-primary);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 180ms ease, background 180ms ease;
+}
+#ap2-root.ar-control-room .ar-rail-add:hover,
+#ap2-root.ar-control-room .ar-rail-home:hover { filter: brightness(1.08); }
+#ap2-root.ar-control-room .ar-rail-home {
+  width: 100%;
+  color: var(--ar-text);
+  background: var(--ar-surface-2);
+  border-color: var(--ar-border);
+  font-weight: 500;
+}
+#ap2-root.ar-control-room .ar-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-height: min(58vh, 520px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#ap2-root.ar-control-room .ar-rail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--ar-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+#ap2-root.ar-control-room .ar-rail-item:hover {
+  color: var(--ar-text);
+  background: var(--ar-surface-3);
+}
+#ap2-root.ar-control-room .ar-rail-item.is-active {
+  color: var(--ar-text);
+  background: var(--ar-surface-2);
+  border-color: var(--ar-primary);
+}
+#ap2-root.ar-control-room .ar-rail-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--ar-surface-3);
+  color: var(--ar-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+#ap2-root.ar-control-room .ar-rail-meta { display: block; min-width: 0; }
+#ap2-root.ar-control-room .ar-rail-meta strong,
+#ap2-root.ar-control-room .ar-rail-meta small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#ap2-root.ar-control-room .ar-rail-meta strong { color: inherit; font-size: 14px; }
+#ap2-root.ar-control-room .ar-rail-meta small { margin-top: 2px; color: var(--ar-muted); font-size: 12px; }
+#ap2-root.ar-control-room .ar-rail-empty {
+  padding: 16px 8px;
+  color: var(--ar-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Workspace heading + dense, always-visible numbered tab strip. */
+#ap2-root.ar-control-room .ar-workspace-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  margin-bottom: 12px;
+}
+#ap2-root.ar-control-room .ar-title {
+  margin: 0;
+  color: var(--ar-text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+#ap2-root.ar-control-room .ar-subtitle {
+  margin: 4px 0 0;
+  color: var(--ar-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root.ar-control-room .ar-tabbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: 12px;
+  /* Shared scrollbar affordance: the 13-tab strip can overflow at tablet
+     widths as well as phone widths, so never hide it at the base layer.
+     ROUND 56: a neutral thumb - a lime bar under the tabs read as a stray
+     progress indicator. */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+#ap2-root.ar-control-room .ar-tabbar::-webkit-scrollbar {
+  display: block;
+  height: 4px;
+}
+#ap2-root.ar-control-room .ar-tabbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+#ap2-root.ar-control-room .ar-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--ar-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+/* The number is presentational only: button text stays the exact contract label. */
+#ap2-root.ar-control-room .ar-tab::before {
+  content: attr(data-ar-num);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ar-border);
+  border-radius: 50%;
+  color: var(--ar-muted);
+  font-size: 12px;
+}
+#ap2-root.ar-control-room .ar-tab:hover {
+  color: var(--ar-text);
+  background: var(--ar-surface-3);
+}
+#ap2-root.ar-control-room .ar-tab[aria-selected="true"],
+#ap2-root.ar-control-room .ar-tab.is-active {
+  color: var(--ar-primary);
+  background: var(--ar-surface-2);
+  border-color: var(--ar-primary);
+}
+#ap2-root.ar-control-room .ar-tab[aria-selected="true"]::before,
+#ap2-root.ar-control-room .ar-tab.is-active::before {
+  color: var(--ar-primary-ink);
+  background: var(--ar-primary);
+  border-color: var(--ar-primary);
+}
+#ap2-root.ar-control-room .ar-tab:focus-visible,
+#ap2-root.ar-control-room .ar-rail-item:focus-visible,
+#ap2-root.ar-control-room .ar-rail-add:focus-visible,
+#ap2-root.ar-control-room .ar-rail-home:focus-visible {
+  outline: 2px solid var(--ar-primary);
+  outline-offset: 2px;
+}
+#ap2-root.ar-control-room .ar-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+#ap2-root.ar-control-room .ar-panels > .ap2-panel {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+/* Legacy back affordance is replaced by the always-visible tab strip. */
+#ap2-root.ar-control-room > .ap2-back-home { display: none !important; }
+
+/* Analyze / Start live tracker — Niche-Copier look (ROUND 56). Every step is a
+ * 30px dot that shows a digit (pending), a spinner plus pulse ring (active), a
+ * lime check (done) or a red circle-alert (failed); the bar carries the brand
+ * gradient and glow. Glyph visibility is CSS-driven from the row class, so
+ * update() only flips classes and text. ar-* only, no new palette. */
+#ap2-root.ar-control-room .ar-tracker {
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--ar-surface-2);
+  border: 1px solid var(--ar-border);
+  border-radius: 12px;
+}
+#ap2-root.ar-control-room .ar-tracker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+#ap2-root.ar-control-room .ar-tracker-title {
+  min-width: 0;
+  color: var(--ar-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+#ap2-root.ar-control-room .ar-tracker-count {
+  flex: 0 0 auto;
+  color: var(--ar-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#ap2-root.ar-control-room .ar-bar {
+  height: 6px;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--ar-surface-3);
+  border-radius: 999px;
+}
+#ap2-root.ar-control-room .ar-bar > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(190, 255, 0, 0.55), var(--primary, var(--ar-primary)));
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(190, 255, 0, 0.45);
+  transition: width 600ms ease;
+}
+/* Base layout is the vertical row list (dot | label over detail); the
+   horizontal stepper below takes over from 1024px. */
+#ap2-root.ar-control-room .ar-track {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#ap2-root.ar-control-room .ar-track li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 2px;
+  min-width: 0;
+  color: var(--ar-muted);
+  font-size: 14px;
+  transition: color 300ms;
+}
+#ap2-root.ar-control-room .ar-step-dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1;
+  width: 30px;
+  height: 30px;
+  color: var(--ar-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  transition: all 300ms;
+}
+#ap2-root.ar-control-room .ar-step-num {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+#ap2-root.ar-control-room .ar-step-spin,
+#ap2-root.ar-control-room .ar-step-check,
+#ap2-root.ar-control-room .ar-step-fail { display: none; }
+#ap2-root.ar-control-room .ar-step-spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(190, 255, 0, 0.25);
+  border-top-color: var(--primary, var(--ar-primary));
+  border-radius: 50%;
+  animation: arStepSpin 800ms linear infinite;
+}
+/* Lucide swaps <i> for <svg> and keeps the class, so size by class only. */
+#ap2-root.ar-control-room .ar-step-check,
+#ap2-root.ar-control-room .ar-step-fail {
+  width: 15px;
+  height: 15px;
+  stroke-width: 3;
+}
+#ap2-root.ar-control-room .ar-step-label {
+  grid-column: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#ap2-root.ar-control-room .ar-step-detail {
+  grid-column: 2;
+  min-width: 0;
+  color: var(--ar-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#ap2-root.ar-control-room .ar-track li.is-pending .ar-step-dot {
+  color: var(--ar-muted);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+#ap2-root.ar-control-room .ar-track li.is-pending .ar-step-label { color: var(--ar-muted); }
+#ap2-root.ar-control-room .ar-track li.is-active { color: var(--ar-text); }
+#ap2-root.ar-control-room .ar-track li.is-active .ar-step-dot {
+  color: var(--primary, var(--ar-primary));
+  border-color: var(--primary, var(--ar-primary));
+  animation: arStepPulse 1.4s ease-in-out infinite;
+}
+#ap2-root.ar-control-room .ar-track li.is-active .ar-step-num { display: none; }
+#ap2-root.ar-control-room .ar-track li.is-active .ar-step-spin { display: block; }
+#ap2-root.ar-control-room .ar-track li.is-done { color: #cfd3da; }
+#ap2-root.ar-control-room .ar-track li.is-done .ar-step-dot {
+  color: var(--ar-primary-ink);
+  background: var(--primary, var(--ar-primary));
+  border-color: var(--primary, var(--ar-primary));
+}
+#ap2-root.ar-control-room .ar-track li.is-done .ar-step-num { display: none; }
+#ap2-root.ar-control-room .ar-track li.is-done .ar-step-check { display: block; }
+/* A failed row may carry `is-done is-failed` together, so these follow the done
+   rules and win on source order: red ring, no fill, circle-alert glyph. */
+#ap2-root.ar-control-room .ar-track li.is-failed { color: var(--ar-error); }
+#ap2-root.ar-control-room .ar-track li.is-failed .ar-step-dot {
+  color: var(--ar-error);
+  background: color-mix(in srgb, var(--ar-error) 12%, transparent);
+  border-color: var(--ar-error);
+  animation: none;
+}
+#ap2-root.ar-control-room .ar-track li.is-failed .ar-step-num,
+#ap2-root.ar-control-room .ar-track li.is-failed .ar-step-spin,
+#ap2-root.ar-control-room .ar-track li.is-failed .ar-step-check { display: none; }
+#ap2-root.ar-control-room .ar-track li.is-failed .ar-step-fail { display: block; }
+/* Wide screens: equal columns that never squeeze a label into a mid-word
+   break. auto-fit gives 4-5 columns in the Control Room's content column and
+   the full 8 across only when there is room. */
+@media (min-width: 1024px) {
+  #ap2-root.ar-control-room .ar-track {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px 10px;
+  }
+  #ap2-root.ar-control-room .ar-track li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 0;
+    text-align: center;
+  }
+  #ap2-root.ar-control-room .ar-step-dot { flex: 0 0 auto; }
+  #ap2-root.ar-control-room .ar-step-label { font-size: 13px; line-height: 1.3; overflow-wrap: break-word; }
+  #ap2-root.ar-control-room .ar-step-detail { font-size: 12px; line-height: 1.35; overflow-wrap: break-word; }
+}
+#ap2-root.ar-control-room .ar-progress-msg {
+  min-width: 0;
+  margin: 12px 0 0;
+  color: var(--ar-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#ap2-root.ar-control-room .ar-tracker[data-state="failed"] .ar-progress-msg { color: var(--ar-error); }
+#ap2-root.ar-control-room .ar-tracker[data-state="done"] .ar-progress-msg { color: var(--ar-success); }
+
+/* Reference-derived workspace primitives shared by the tab modules. */
+#ap2-root.ar-control-room .ar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+#ap2-root.ar-control-room .ar-lede { margin: 6px 0 0; }
+#ap2-root.ar-control-room .ar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#ap2-root.ar-control-room .ar-card {
+  min-width: 0;
+  border: 1px solid var(--ar-border);
+  border-radius: 12px;
+  background: var(--ar-surface-2);
+}
+#ap2-root.ar-control-room .ar-card-head { padding: 14px 16px 0; }
+#ap2-root.ar-control-room .ar-card-title { margin: 0; font-size: 15px; color: var(--ar-text); }
+#ap2-root.ar-control-room .ar-card-hint { margin: 6px 0 0; color: var(--ar-muted); font-size: 12px; }
+#ap2-root.ar-control-room .ar-card-body { padding: 14px 16px 16px; }
+#ap2-root.ar-control-room .ar-step {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--ar-border);
+  border-radius: 12px;
+  background: var(--ar-surface-2);
+}
+#ap2-root.ar-control-room .ar-step.is-disabled { opacity: 0.55; }
+#ap2-root.ar-control-room .ar-step-head { display: flex; align-items: center; gap: 10px; }
+#ap2-root.ar-control-room .ar-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--ar-primary);
+  border-radius: 50%;
+  color: var(--ar-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+#ap2-root.ar-control-room .ar-step-title { margin: 0; font-size: 14px; color: var(--ar-text); }
+#ap2-root.ar-control-room .ar-step-body { min-width: 0; }
+#ap2-root.ar-control-room .ar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--ar-border);
+  border-radius: 999px;
+  color: var(--ar-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+#ap2-root.ar-control-room .ar-chip-active { border-color: var(--ar-success); color: var(--ar-success); }
+#ap2-root.ar-control-room .ar-chip-error { border-color: var(--ar-error); color: var(--ar-error); }
+#ap2-root.ar-control-room .ar-notice {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ar-border);
+  border-radius: 8px;
+  color: var(--ar-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#ap2-root.ar-control-room .ar-notice-error { border-color: var(--ar-error); color: var(--ar-error); }
+
+/* Control primitives used by every ROUND 55 tab module. */
+#ap2-root.ar-control-room .ar-page { display: grid; gap: 16px; min-width: 0; }
+#ap2-root.ar-control-room .ar-row,
+#ap2-root.ar-control-room .ar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#ap2-root.ar-control-room .ar-toolbar { margin: 10px 0; }
+#ap2-root.ar-control-room .ar-grid,
+#ap2-root.ar-control-room .ar-grid-2,
+#ap2-root.ar-control-room .ar-card-grid,
+#ap2-root.ar-control-room .ar-candidate-grid { display: grid; gap: 12px; min-width: 0; }
+#ap2-root.ar-control-room .ar-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#ap2-root.ar-control-room .ar-card-grid,
+#ap2-root.ar-control-room .ar-candidate-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+#ap2-root.ar-control-room .ar-field { display: grid; gap: 6px; min-width: 0; color: var(--ar-text); font-size: 13px; }
+#ap2-root.ar-control-room .ar-label,
+#ap2-root.ar-control-room .ar-field-label { color: var(--ar-muted); font-size: 12px; }
+#ap2-root.ar-control-room .ar-input,
+#ap2-root.ar-control-room .ar-textarea,
+#ap2-root.ar-control-room .ar-select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--ar-border);
+  border-radius: 8px;
+  background: var(--ar-bg);
+  color: var(--ar-text);
+  font: inherit;
+  font-size: 13px;
+}
+#ap2-root.ar-control-room .ar-input:focus,
+#ap2-root.ar-control-room .ar-textarea:focus,
+#ap2-root.ar-control-room .ar-select:focus { outline: 2px solid var(--ar-primary); outline-offset: 1px; }
+#ap2-root.ar-control-room .ar-textarea { width: 100%; resize: vertical; line-height: 1.5; }
+#ap2-root.ar-control-room .ar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--ar-border);
+  border-radius: 8px;
+  background: var(--ar-surface-2);
+  color: var(--ar-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+#ap2-root.ar-control-room .ar-btn:hover { border-color: var(--ar-primary); }
+#ap2-root.ar-control-room .ar-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#ap2-root.ar-control-room .ar-btn-primary { background: var(--ar-primary); border-color: var(--ar-primary); color: var(--ar-primary-ink); }
+#ap2-root.ar-control-room .ar-btn-secondary { border-color: color-mix(in srgb, var(--ar-primary) 40%, var(--ar-border)); }
+#ap2-root.ar-control-room .ar-btn-ghost { background: transparent; }
+#ap2-root.ar-control-room .ar-btn-danger { color: var(--ar-error); border-color: var(--ar-error); }
+#ap2-root.ar-control-room .ar-btn-xs { min-height: 28px; padding: 4px 8px; font-size: 12px; }
+#ap2-root.ar-control-room .ar-btn-sm { min-height: 30px; padding: 5px 10px; font-size: 12px; }
+#ap2-root.ar-control-room .ar-btn svg { width: 15px; height: 15px; flex: none; }
+#ap2-root.ar-control-room .ar-chip-warn { border-color: var(--ar-warning, var(--ar-primary)); color: var(--ar-warning, var(--ar-primary)); }
+#ap2-root.ar-control-room .ar-notice-warn { border-color: var(--ar-warning, var(--ar-primary)); color: var(--ar-warning, var(--ar-primary)); }
+#ap2-root.ar-control-room .ar-meta,
+#ap2-root.ar-control-room .ar-hint,
+#ap2-root.ar-control-room .ar-note { margin: 4px 0 0; color: var(--ar-muted); font-size: 12px; line-height: 1.5; }
+#ap2-root.ar-control-room .ar-empty { display: flex; align-items: center; gap: 10px; padding: 18px; border: 1px dashed var(--ar-border); border-radius: 10px; color: var(--ar-muted); font-size: 13px; }
+#ap2-root.ar-control-room .ar-empty-title { color: var(--ar-text); font-weight: 700; }
+#ap2-root.ar-control-room .ar-empty-note { color: var(--ar-muted); }
+#ap2-root.ar-control-room .ar-state { padding: 10px 12px; border: 1px solid var(--ar-border); border-radius: 8px; font-size: 13px; }
+#ap2-root.ar-control-room .ar-state-error { border-color: var(--ar-error); color: var(--ar-error); }
+#ap2-root.ar-control-room .ar-state-success { border-color: var(--ar-success); color: var(--ar-success); }
+#ap2-root.ar-control-room .ar-section { display: grid; gap: 10px; min-width: 0; }
+#ap2-root.ar-control-room .ar-section-title { margin: 0; font-size: 14px; color: var(--ar-text); }
+#ap2-root.ar-control-room .ar-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#ap2-root.ar-control-room .ar-table th,
+#ap2-root.ar-control-room .ar-table td { padding: 8px 10px; border-bottom: 1px solid var(--ar-border); text-align: left; vertical-align: top; }
+#ap2-root.ar-control-room .ar-table th { color: var(--ar-muted); font-size: 12px; font-weight: 700; }
+#ap2-root.ar-control-room .ar-inspector { display: grid; gap: 6px; }
+#ap2-root.ar-control-room .ar-inspector-row { display: grid; grid-template-columns: minmax(90px, 0.35fr) minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--ar-border); font-size: 13px; }
+#ap2-root.ar-control-room .ar-divider { height: 1px; background: var(--ar-border); }
+#ap2-root.ar-control-room .ar-job,
+#ap2-root.ar-control-room .ar-draft-card,
+#ap2-root.ar-control-room .ar-idea-card,
+#ap2-root.ar-control-room .ar-thumb-card,
+#ap2-root.ar-control-room .ar-shelf-item { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--ar-border); border-radius: 10px; background: var(--ar-surface-2); }
+#ap2-root.ar-control-room .ar-job-head,
+#ap2-root.ar-control-room .ar-idea-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#ap2-root.ar-control-room .ar-job-title { font-weight: 700; }
+#ap2-root.ar-control-room .ar-job-meta { color: var(--ar-muted); font-size: 12px; }
+#ap2-root.ar-control-room .ar-board-list,
+#ap2-root.ar-control-room .ar-idea-list { display: grid; gap: 8px; min-width: 0; }
+#ap2-root.ar-control-room .ar-board-empty { padding: 14px; border: 1px dashed var(--ar-border); border-radius: 8px; color: var(--ar-muted); font-size: 13px; }
+#ap2-root.ar-control-room .ar-cal-day { min-width: 0; padding: 10px; border: 1px solid var(--ar-border); border-radius: 8px; }
+#ap2-root.ar-control-room .ar-cal-day h4 { margin: 0 0 6px; font-size: 13px; }
+#ap2-root.ar-control-room .ar-cal-item { display: grid; gap: 2px; padding: 6px 0; border-top: 1px solid var(--ar-border); font-size: 12px; }
+#ap2-root.ar-control-room .ar-strategy,
+#ap2-root.ar-control-room .ar-candidate { display: grid; gap: 4px; min-width: 0; padding: 12px; border: 1px solid var(--ar-border); border-radius: 10px; background: var(--ar-surface-2); color: var(--ar-text); text-align: left; cursor: pointer; }
+#ap2-root.ar-control-room .ar-strategy.is-active { border-color: var(--ar-primary); background: color-mix(in srgb, var(--ar-primary) 8%, var(--ar-surface-2)); }
+#ap2-root.ar-control-room .ar-strategy-icon { color: var(--ar-primary); }
+#ap2-root.ar-control-room .ar-strategy-note,
+#ap2-root.ar-control-room .ar-test-detail { color: var(--ar-muted); font-size: 12px; }
+#ap2-root.ar-control-room .ar-tree { display: grid; gap: 6px; }
+#ap2-root.ar-control-room .ar-tree-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 9px; border-radius: 8px; color: var(--ar-muted); }
+#ap2-root.ar-control-room .ar-tree-row.is-active { background: var(--ar-surface-2); color: var(--ar-text); }
+#ap2-root.ar-control-room .ar-tree-avatar { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; border-radius: 6px; background: var(--ar-surface-2); color: var(--ar-primary); font-weight: 700; }
+#ap2-root.ar-control-room .ar-tree-label { min-width: 0; overflow-wrap: anywhere; }
+#ap2-root.ar-control-room .ar-tree-children { display: grid; gap: 4px; padding-left: 18px; }
+#ap2-root.ar-control-room .ar-view-head { display: grid; gap: 4px; }
+#ap2-root.ar-control-room .ar-view-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; }
+#ap2-root.ar-control-room .ar-view-lede { margin: 0; color: var(--ar-muted); font-size: 13px; }
+#ap2-root.ar-control-room .ar-panel { display: grid; gap: 12px; min-width: 0; padding: 14px; border: 1px solid var(--ar-border); border-radius: 12px; background: var(--ar-surface); }
+#ap2-root.ar-control-room .ar-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; }
+#ap2-root.ar-control-room .ar-panel-title { margin: 0; font-size: 14px; }
+#ap2-root.ar-control-room .ar-panel-sub { margin-top: 4px; color: var(--ar-muted); font-size: 12px; }
+#ap2-root.ar-control-room .ar-panel-body { min-width: 0; }
+#ap2-root.ar-control-room .ar-metric-rail { display: grid; gap: 8px; min-width: 0; }
+#ap2-root.ar-control-room .ar-metric-label { color: var(--ar-muted); font-size: 11px; }
+#ap2-root.ar-control-room .ar-metric-value { color: var(--ar-text); font-size: 18px; font-weight: 700; }
+#ap2-root.ar-control-room .ar-details { padding: 8px 0; color: var(--ar-muted); font-size: 13px; }
+#ap2-root.ar-control-room .ar-details summary { cursor: pointer; color: var(--ar-text); }
+#ap2-root.ar-control-room .ar-preview { min-width: 0; padding: 12px; border: 1px solid var(--ar-border); border-radius: 8px; background: var(--ar-bg); }
+#ap2-root.ar-control-room .ar-preview-title { font-weight: 700; }
+#ap2-root.ar-control-room .ar-preview-sub { color: var(--ar-muted); font-size: 12px; }
+#ap2-root.ar-control-room .ar-test-list { display: grid; gap: 6px; }
+#ap2-root.ar-control-room .ar-test-row { display: grid; grid-template-columns: 20px minmax(120px, 0.3fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--ar-border); border-radius: 8px; font-size: 12px; }
+#ap2-root.ar-control-room .ar-test-row[data-status="pass"] { color: var(--ar-success); }
+#ap2-root.ar-control-room .ar-test-row[data-status="fail"] { color: var(--ar-error); }
+@media (max-width: 760px) {
+  #ap2-root.ar-control-room .ar-grid-2,
+  #ap2-root.ar-control-room .ar-test-row { grid-template-columns: minmax(0, 1fr); }
+}
+@keyframes arStepSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes arStepPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(190, 255, 0, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(190, 255, 0, 0); }
+}
+
+/* Compact metric rail used by rebuilt detail tabs. */
+#ap2-root.ar-control-room .ar-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 0 0 12px;
+}
+#ap2-root.ar-control-room .ar-metric {
+  min-width: 0;
+  padding: 12px;
+  background: var(--ar-surface-2);
+  border: 1px solid var(--ar-border);
+  border-radius: 8px;
+}
+#ap2-root.ar-control-room .ar-metric small {
+  display: block;
+  color: var(--ar-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+#ap2-root.ar-control-room .ar-metric strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--ar-text);
+  font-size: 20px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#ap2-root.ar-control-room .ar-hint {
+  margin: 4px 0 12px;
+  color: var(--ar-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ap2-root.ar-control-room .ar-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Tablet: rail moves above the detail workspace, tabs stay scrollable. */
+@media (max-width: 1179px) {
+  #ap2-root.ar-control-room .ar-layout { grid-template-columns: minmax(0, 1fr); }
+  #ap2-root.ar-control-room .ar-rail-list {
+    flex-direction: row;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  #ap2-root.ar-control-room .ar-rail-item { flex: 0 0 auto; width: auto; max-width: 260px; }
+  #ap2-root.ar-control-room .ar-rail-home { width: auto; }
+}
+
+/* Phone: one column, sticky scrollable tabs, 44px targets, no body overflow. */
+@media (max-width: 559px) {
+  #ap2-root.ar-control-room { overflow-x: hidden; }
+  #ap2-root.ar-control-room .ar-layout { gap: 12px; }
+  #ap2-root.ar-control-room .ar-rail { padding: 8px; border-radius: 12px; }
+  #ap2-root.ar-control-room .ar-workspace-head { align-items: flex-start; flex-direction: column; }
+  #ap2-root.ar-control-room .ar-tabbar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ar-primary) transparent;
+  }
+  #ap2-root.ar-control-room .ar-tabbar::-webkit-scrollbar {
+    display: block;
+    height: 4px;
+  }
+  #ap2-root.ar-control-room .ar-tabbar::-webkit-scrollbar-thumb {
+    background: var(--ar-primary);
+    border-radius: 999px;
+  }
+  #ap2-root.ar-control-room .ar-tab { min-height: 44px; padding: 10px 12px; }
+  #ap2-root.ar-control-room .ar-panels > .ap2-panel > .ap2-card { max-width: 100%; overflow-x: clip; }
+  #ap2-root.ar-control-room .ar-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Reduced motion keeps every state change but removes pulse/spin/slide. */
+@media (prefers-reduced-motion: reduce) {
+  #ap2-root.ar-control-room .ar-bar > i,
+  #ap2-root.ar-control-room .ar-tab,
+  #ap2-root.ar-control-room .ar-rail-item,
+  #ap2-root.ar-control-room .ar-rail-add,
+  #ap2-root.ar-control-room .ar-rail-home,
+  #ap2-root.ar-control-room .ar-track li,
+  #ap2-root.ar-control-room .ar-step-dot { transition: none; }
+  #ap2-root.ar-control-room .ar-track li.is-active .ar-step-dot,
+  #ap2-root.ar-control-room .ar-step-spin { animation: none; }
+}
+
+/* ROUND 56c - Niche-Copier layout: two real tabs, no workspace rail, no legacy
+   tab strip. The 13 former workspace tabs live inside each saved channel's
+   View (see ap-home.js detailView). Panels stay in the DOM only as the
+   compatibility mount points the legacy modules need. */
+
+#ap2-root.ar-control-room .ar-layout {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+#ap2-root.ar-control-room .ar-rail,
+#ap2-root.ar-control-room .ar-rail-head,
+#ap2-root.ar-control-room .ar-rail-home,
+#ap2-root.ar-control-room .ar-rail-list { display: none !important; }
+#ap2-root.ar-control-room .ar-workspace { min-width: 0; max-width: 100%; }
+
+/* The page head becomes the Niche-Copier hero: icon tile, title, subtitle. */
+#ap2-root.ar-control-room .ar-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 4px 2px 2px;
+  border: 0;
+  background: none;
+}
+#ap2-root.ar-control-room .ar-title {
+  margin: 0;
+  color: #f2f4f2;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+#ap2-root.ar-control-room .ar-subtitle {
+  margin: 4px 0 0;
+  max-width: 62ch;
+  color: var(--ar-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+#ap2-root.ar-control-room .ar-eyebrow { display: none; }
+
+/* Two pill tabs, exactly like the reference tool. */
+#ap2-root.ar-control-room .ar-tabbar.ap2-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+#ap2-root.ar-control-room .ar-tabbar.ap2-tab-bar::-webkit-scrollbar { display: none; }
+#ap2-root.ar-control-room .ap2-tab.ar-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: #0d0f0d;
+  color: #b6bab4;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#ap2-root.ar-control-room .ap2-tab.ar-tab::before,
+#ap2-root.ar-control-room .ap2-tab.ar-tab::after { content: none; }
+#ap2-root.ar-control-room .ap2-tab.ar-tab svg { width: 16px; height: 16px; }
+#ap2-root.ar-control-room .ap2-tab.ar-tab:hover { border-color: rgba(190, 255, 0, 0.32); color: #e7ecdf; }
+#ap2-root.ar-control-room .ap2-tab.ar-tab.active,
+#ap2-root.ar-control-room .ap2-tab.ar-tab.is-active {
+  border-color: rgba(190, 255, 0, 0.55);
+  background: rgba(190, 255, 0, 0.08);
+  color: #beff00;
+  box-shadow: none;
+}
+#ap2-root.ar-control-room .ap2-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Compare-with-reference shell spacing: one centred column, generous height. */
+#ap2-root.ar-control-room .ar-panels { margin-top: 4px; }
+#ap2-root.ar-control-room .ap2-panel[data-ap2-panel="analyze"] .ap2-card,
+#ap2-root.ar-control-room .ap2-panel[data-ap2-panel="saved"] .ap2-card,
+#ap2-root.ar-control-room #ap2-panel-analyze > .ap2-card,
+#ap2-root.ar-control-room #ap2-panel-saved > .ap2-card {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+#ap2-root.ar-control-room #ap2-panel-analyze .ap2-card-body,
+#ap2-root.ar-control-room #ap2-panel-saved .ap2-card-body { padding: 0; }
+
+@media (max-width: 720px) {
+  #ap2-root.ar-control-room .ar-title { font-size: 21px; }
+  #ap2-root.ar-control-room .ap2-tab.ar-tab { height: 38px; padding: 0 14px; font-size: 13px; }
+}
+
+
+/* ROUND 56c — hero head with icon tile (reference: Niche Copier page head). */
+#ap2-root.ar-control-room .ar-workspace-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#ap2-root.ar-control-room .ar-head-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+  border: 1px solid rgba(190, 255, 0, 0.22);
+  border-radius: 12px;
+  background: rgba(190, 255, 0, 0.07);
+  color: #beff00;
+}
+#ap2-root.ar-control-room .ar-head-icon svg { width: 20px; height: 20px; }
+
+/* ROUND 56c — flush shell: the reference tool has no outer card around the page. */
+#ap2-root.ar-control-room.ap2-shell {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0;
+}
+#ap2-root.ar-control-room .ar-workspace-head { justify-content: flex-start; }
+#ap2-root.ar-control-room .ar-workspace-head > div { flex: 1 1 auto; min-width: 0; }
+#ap2-root.ar-control-room .ar-workspace-head .ar-title,
+#ap2-root.ar-control-room .ar-workspace-head .ar-subtitle { text-align: left; }

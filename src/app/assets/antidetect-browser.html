@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anti-detect browser</title>
+    <link rel="stylesheet" href="css/antidetect-browser.css">
+</head>
+<body>
+    <div id="adchrome-tabstrip" role="tablist" aria-label="Browser tabs">
+        <div id="adchrome-tabs" class="adchrome-tabs"></div>
+        <button type="button" id="adchrome-newtab" class="adchrome-newtab" title="New tab (Ctrl+T)" aria-label="New tab">+</button>
+    </div>
+
+    <div id="adchrome-toolbar">
+        <div class="adchrome-nav">
+            <button type="button" id="adchrome-back" title="Back" aria-label="Back">Back</button>
+            <button type="button" id="adchrome-forward" title="Forward" aria-label="Forward">Forward</button>
+            <button type="button" id="adchrome-reload" title="Reload (Ctrl+R)" aria-label="Reload">Reload</button>
+            <button type="button" id="adchrome-extensions" class="adchrome-extensions" title="Extensions" aria-label="Extensions">Extensions</button>
+        </div>
+        <form id="adchrome-address" class="adchrome-address" autocomplete="off">
+            <input type="text" id="adchrome-url" spellcheck="false" aria-label="Address bar" placeholder="Enter an http(s) address">
+            <button type="submit" id="adchrome-go" aria-label="Go">Go</button>
+        </form>
+        <div class="adchrome-info">
+            <span id="adchrome-profile" class="adchrome-chip" title="Profile"></span>
+            <span id="adchrome-proxy" class="adchrome-chip adchrome-proxy" title="Proxy"></span>
+            <span id="adchrome-location" class="adchrome-chip adchrome-location" title="Location"></span>
+        </div>
+    </div>
+
+    <!-- BrowserViews are native overlays. This spacer reserves their area. -->
+    <div id="adchrome-views" aria-hidden="true"></div>
+
+    <script src="js/antidetect-browser.js"></script>
+</body>
+</html>

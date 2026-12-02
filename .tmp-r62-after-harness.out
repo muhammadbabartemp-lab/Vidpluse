@@ -1,0 +1,159 @@
+
+== 1. module load, CommonJS, hostile input ==
+PASS module-loads-in-vm
+PASS global-window.AP2.settingsStage - 28 keys
+PASS commonjs-require - render exported
+PASS render-api
+PASS bind-api
+PASS normal-render-no-throw - string length 22430
+PASS normal-render-returns-string - length 22430
+PASS hostile-render-no-throw-undefined - ok
+PASS hostile-render-escaped-undefined - len 115
+PASS hostile-render-finite-undefined - no NaN/Infinity/undefined
+PASS hostile-render-no-throw-null - ok
+PASS hostile-render-escaped-null - len 115
+PASS hostile-render-finite-null - no NaN/Infinity/undefined
+PASS hostile-render-no-throw-empty-objects - ok
+PASS hostile-render-escaped-empty-objects - len 115
+PASS hostile-render-finite-empty-objects - no NaN/Infinity/undefined
+PASS hostile-render-no-throw-primitives - ok
+PASS hostile-render-escaped-primitives - len 115
+PASS hostile-render-finite-primitives - no NaN/Infinity/undefined
+PASS hostile-render-no-throw-hostile-values - ok
+PASS hostile-render-escaped-hostile-values - len 21885
+PASS hostile-render-finite-hostile-values - no NaN/Infinity/undefined
+
+== 2. render feature groups ==
+PASS feature-avatar - render contains avatar
+PASS feature-test-length - render contains test length
+PASS feature-voice - render contains voice
+PASS feature-videos-per-day - render contains videos per day
+PASS feature-video-length - render contains video length
+PASS feature-weekday-plan - render contains weekday plan
+PASS feature-image-style - render contains image style
+PASS feature-visual-source - render contains visual source
+PASS feature-build-mode - render contains build mode
+PASS feature-output-package - render contains output package
+PASS feature-dubbing - render contains dubbing
+PASS feature-settings-care - render contains settings care
+PASS feature-portability/export - render contains portability/export
+PASS feature-prompts-studio - render contains prompts studio
+PASS feature-test-all - render contains test-all
+PASS feature-freshness - render contains freshness
+PASS feature-diagnostics - render contains diagnostics
+PASS source-action-channels-update - action present in module source
+PASS source-action-settings-update - action present in module source
+PASS source-action-test-all - action present in module source
+PASS source-action-export-channel - action present in module source
+PASS source-action-channels-research - action present in module source
+
+== 3. local action markers ==
+PASS interactive-controls-found - 89 local controls
+PASS all-controls-have-data-ap2-local - all marked
+PASS no-global-data-ap2-action-on-local-controls - none
+PASS shell-router-skips-local-controls - a local control must not be dispatched twice by the shell router
+PASS source-uses-ahs-action
+PASS source-uses-ap2-local
+
+== 4. pure helpers (reference semantics) ==
+PASS export-minutes - testMinutes
+PASS export-band - testBandLabel
+PASS export-build - buildModeLabel
+PASS export-freshRows - freshnessRows
+PASS export-freshStale - freshnessStaleCount
+PASS export-promptTokens - promptTokens
+PASS export-promptLint - promptLint
+PASS export-summary - settingsSummary
+PASS export-changeLog - changeLogRows
+PASS export-dubPinned - dubbingPinned
+PASS export-dubEffective - dubbingEffective
+PASS test-minutes-clamp-labels - 0.5/1/5/60 + bounds ok
+PASS test-minutes-hostile-finite - 1
+PASS test-band-label - 0.5/1/5/60 labels ok
+PASS test-band-hostile-no-throw - 1 minute (100–150 words)
+PASS build-mode-label - Audio + one static thumbnail / Full visuals (script → scenes → video)
+PASS freshness-rows-safe - []
+PASS freshness-stale-logic - 2 / 0
+PASS freshness-stale-hostile - 0
+PASS prompt-token-checks - all tabs
+PASS prompt-tokens-hostile-no-throw - 2
+PASS prompt-lint-token-checks - tokens recognised; empty allowed
+PASS settings-summary-handling - [] / [{"channel":"Channel A","rows":[]}]
+PASS changelog-handling - [] / [{"at":"2026-12-01","what":"voice","change":"x"}]
+PASS dubbing-pinned-logic - true/false/false
+PASS dubbing-follow-main-effective-list - ["German"]/["French","Spanish"]/[]
+PASS prompts-read-channel-scope - channel prompt rendered
+PASS prompt-blur-writes-channel-prompts - prompt blur must patch channel.prompts, not write-only settings.prompts
+PASS reset-clears-channel-overrides - {"voice":"","schedule":{"videosPerDay":1,"mon":2},"visualMode":"web","avatarOn":false,"avatarPrompt":"","thumbnailPromptInstructions":"","prompts":{},"testMode":false}
+PASS care-import-keeps-legitimate-depth - legitimate settings snapshot must survive import
+
+== 5. state write safety ==
+PASS bind-no-throw - ok
+PASS dispatch-no-throw-all-actions - 49 actions
+PASS actions-dispatched-at-all - 21 calls
+PASS oversized-fields-seeded - 22 fields seeded
+PASS writes-bounded - all <= 200KB
+PASS oversized-fields-are-capped-at-write-boundary - voice=1 / avatarGuide=1
+PASS settings-update-payload-has-patch - all settings writes use payload.patch
+PASS writes-keyed-by-channel - channels-update:ch-A,channels-update:ch-A,channels-update:ch-A,channels-update:ch-A,channels-update:ch-A,export-channel:ch-A,channels-update:ch-A,channels-update:ch-A,test-all:ch-A,channels-research:ch-A
+PASS no-channel-leak-in-A - other channel entry preserved
+PASS second-channel-dispatch - ok
+PASS no-channel-leak-in-B - other channel entry preserved
+PASS writes-keyed-by-channel-B - channels-update:ch-B,channels-update:ch-B,channels-update:ch-B,channels-update:ch-B,channels-update:ch-B,export-channel:ch-B,channels-update:ch-B,channels-update:ch-B,test-all:ch-B,channels-research:ch-B
+PASS typed-blur-and-change-dispatch - channels-update,settings-update,settings-update
+PASS typed-actions-are-channel-scoped - channels-update,settings-update,settings-update
+PASS voice-channel-field-is-string - variety-update:string,channels-update:string
+PASS voice-mode-and-gender-reach-engine - {"voice":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","voiceMode":"automatic","voiceGender":"man"}
+PASS week-plan-draft-survives-rerender - 11
+PASS destructive-ui-actions-found - avatar-guide-reset,care-reset,care-reset-all,copy-settings,care-import,prompt-reset,bundle-import
+PASS confirm-gate-source - module contains confirm gate
+PASS confirm-gate-not-bypassed - 7 confirms, 7 destructive actions blocked
+PASS destructive-actions-all-confirm - avatar-guide-reset,care-reset,care-reset-all,copy-settings,care-import,prompt-reset,bundle-import confirmed
+PASS no-raw-unsanitized-html-in-render - hostile channel values escaped
+PASS avatar-guide-cap-matches-engine - client guide cap 2000 = engine avatarPrompt cap 2000
+
+== 6. scope gates ==
+PASS scope-ledger-covers-allowed-files - 5 declared files
+PASS scope-no-research-or-transcript-edits - protected files byte-identical
+PASS scope-settings-css-is-isolated - scoped .ahs-* only
+PASS scope-no-reference-workspace-writes - reference files unchanged
+
+== 7. syntax gate ==
+PASS edited-js-parses - 3 files
+
+== 8. Settings-care prompts import/export round-trip ==
+PASS care-export-binds-and-fires - 1 blob(s)
+PASS care-export-contains-all-ten-prompts - ["angle_bend","angle_micro","brand_banner","brand_description","brand_logo","brand_names","phase1","phase2","phase3","thumbnail"]
+PASS care-export-contains-thumbnail-prompt - THUMB {VIDEO_TITLE} {SPECIFIC_QUOTATIONS}
+PASS care-export-has-no-dead-settings-prompts - ["channels","care","freshness","mainDubbingLanguages"]
+PASS care-export-json-is-not-truncated - 39801 chars
+PASS care-export-to-import-roundtrips-channel-prompts - ["angle_bend","angle_micro","brand_banner","brand_description","brand_logo","brand_names","phase1","phase2","phase3"]
+PASS care-export-to-import-roundtrips-thumbnail-prompt - THUMB {VIDEO_TITLE} {SPECIFIC_QUOTATIONS}
+PASS care-import-merges-channel-extras - ["ch-A","ch-B"]
+PASS care-import-ignores-unknown-channel-ids - ["ch-A","ch-B"]
+PASS copy-settings-includes-all-prompts - ["angle_micro","angle_bend","phase1","phase2","phase3","brand_names","brand_description","brand_logo","brand_banner"]
+PASS visual-mode-never-writes-inherit - concrete modes only
+PASS main-ai-alias-resolves-to-ai-images
+PASS reset-visual-follows-main-mode - ai_images
+PASS care-import-binds-and-fires - ok
+PASS care-import-dispatches-both-actions - settings-update,channels-update
+PASS care-import-channels-update-exact-channel - ch-A
+PASS care-import-channels-update-patch-is-prompts-only - ["prompts"]
+PASS care-import-prompts-use-canonical-shape - ["angle_micro","phase1","phase2"]
+PASS care-import-prompts-are-bounded - phase2 length 19000
+PASS care-prompts-normalizer-caps-at-limit - phase1 length 20000
+PASS care-import-thumbnail-single-channel-patch - ch-A
+PASS care-import-thumbnail-patch-has-both-allowlisted-keys - ["prompts","thumbnailPromptInstructions"]
+PASS care-import-thumbnail-routed-to-channel-field - {"thumbnailPromptInstructions":"THUMB FIXTURE thumbnail {VIDEO_TITLE}","prompts":{"phase1":"THUMB FIXTURE phase1"}}
+PASS care-import-no-settings-prompts-write - {"channels":{"ch-A":{"testLengthMinutes":7,"videoBuildMode":"full_visuals","dubbingFollowMain":false,"dubbingLanguages":["German"],"avatarPrompt":"guide-<img src=x onerror=alert(1)><script>window.__r6
+PASS care-import-success-after-both-actions - Settings read back.
+PASS care-import-no-success-or-channel-write-on-settings-failure - success=[] channelWrites=0
+PASS care-import-no-success-on-prompts-failure - success=[] settingsWrites=1
+PASS engine-roundtrip-module-loads
+PASS engine-roundtrip-channel-added - ch-2444c5de32
+PASS engine-roundtrip-channels-update-ok - ok
+PASS engine-imported-prompts-persist-on-channel - ["angle_micro","angle_bend","phase1","phase2","phase3","brand_names","brand_description","brand_logo","brand_banner"]
+PASS engine-imported-thumbnail-persists-on-channel - THUMB {VIDEO_TITLE} {SPECIFIC_QUOTATIONS}
+PASS engine-no-dead-settings-prompts-write - {}
+
+TOTAL PASS 141 / FAIL 0

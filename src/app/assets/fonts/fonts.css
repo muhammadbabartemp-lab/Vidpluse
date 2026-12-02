@@ -1,0 +1,40 @@
+@font-face{font-family:'Montserrat';font-weight:400;font-style:normal;font-display:swap;src:url('Montserrat-400.ttf') format('truetype');}
+@font-face{font-family:'Montserrat';font-weight:600;font-style:normal;font-display:swap;src:url('Montserrat-600.ttf') format('truetype');}
+@font-face{font-family:'Montserrat';font-weight:700;font-style:normal;font-display:swap;src:url('Montserrat-700.ttf') format('truetype');}
+@font-face{font-family:'Montserrat';font-weight:800;font-style:normal;font-display:swap;src:url('Montserrat-800.ttf') format('truetype');}
+@font-face{font-family:'Montserrat';font-weight:900;font-style:normal;font-display:swap;src:url('Montserrat-900.ttf') format('truetype');}
+@font-face{font-family:'Inter';font-weight:400;font-style:normal;font-display:swap;src:url('Inter-400.ttf') format('truetype');}
+@font-face{font-family:'Inter';font-weight:600;font-style:normal;font-display:swap;src:url('Inter-600.ttf') format('truetype');}
+@font-face{font-family:'Inter';font-weight:700;font-style:normal;font-display:swap;src:url('Inter-700.ttf') format('truetype');}
+@font-face{font-family:'Inter';font-weight:800;font-style:normal;font-display:swap;src:url('Inter-800.ttf') format('truetype');}
+@font-face{font-family:'Inter';font-weight:900;font-style:normal;font-display:swap;src:url('Inter-900.ttf') format('truetype');}
+@font-face{font-family:'Oswald';font-weight:400;font-style:normal;font-display:swap;src:url('Oswald-400.ttf') format('truetype');}
+@font-face{font-family:'Oswald';font-weight:600;font-style:normal;font-display:swap;src:url('Oswald-600.ttf') format('truetype');}
+@font-face{font-family:'Oswald';font-weight:700;font-style:normal;font-display:swap;src:url('Oswald-700.ttf') format('truetype');}
+@font-face{font-family:'Playfair Display';font-weight:400;font-style:normal;font-display:swap;src:url('PlayfairDisplay-400.ttf') format('truetype');}
+@font-face{font-family:'Playfair Display';font-weight:700;font-style:normal;font-display:swap;src:url('PlayfairDisplay-700.ttf') format('truetype');}
+@font-face{font-family:'Playfair Display';font-weight:900;font-style:normal;font-display:swap;src:url('PlayfairDisplay-900.ttf') format('truetype');}
+@font-face{font-family:'Rajdhani';font-weight:400;font-style:normal;font-display:swap;src:url('Rajdhani-400.ttf') format('truetype');}
+@font-face{font-family:'Rajdhani';font-weight:600;font-style:normal;font-display:swap;src:url('Rajdhani-600.ttf') format('truetype');}
+@font-face{font-family:'Rajdhani';font-weight:700;font-style:normal;font-display:swap;src:url('Rajdhani-700.ttf') format('truetype');}
+@font-face{font-family:'Archivo Black';font-weight:400;font-style:normal;font-display:swap;src:url('ArchivoBlack-400.ttf') format('truetype');}
+@font-face{font-family:'Anton';font-weight:400;font-style:normal;font-display:swap;src:url('Anton-400.ttf') format('truetype');}
+@font-face{font-family:'Bebas Neue';font-weight:400;font-style:normal;font-display:swap;src:url('BebasNeue-400.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:swap;src:url('Poppins-700.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:800;font-style:normal;font-display:swap;src:url('Poppins-800.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:900;font-style:normal;font-display:swap;src:url('Poppins-900.ttf') format('truetype');}
+@font-face{font-family:'Bangers';font-weight:400;font-style:normal;font-display:swap;src:url('Bangers-400.ttf') format('truetype');}
+@font-face{font-family:'Luckiest Guy';font-weight:400;font-style:normal;font-display:swap;src:url('LuckiestGuy-400.ttf') format('truetype');}
+@font-face{font-family:'Lilita One';font-weight:400;font-style:normal;font-display:swap;src:url('LilitaOne-400.ttf') format('truetype');}
+@font-face{font-family:'Permanent Marker';font-weight:400;font-style:normal;font-display:swap;src:url('PermanentMarker-400.ttf') format('truetype');}
+@font-face{font-family:'Kanit';font-weight:700;font-style:normal;font-display:swap;src:url('Kanit-700.ttf') format('truetype');}
+@font-face{font-family:'Kanit';font-weight:800;font-style:normal;font-display:swap;src:url('Kanit-800.ttf') format('truetype');}
+@font-face{font-family:'Kanit';font-weight:900;font-style:normal;font-display:swap;src:url('Kanit-900.ttf') format('truetype');}
+@font-face{font-family:'Rubik';font-weight:700;font-style:normal;font-display:swap;src:url('Rubik-700.ttf') format('truetype');}
+@font-face{font-family:'Rubik';font-weight:800;font-style:normal;font-display:swap;src:url('Rubik-800.ttf') format('truetype');}
+@font-face{font-family:'Rubik';font-weight:900;font-style:normal;font-display:swap;src:url('Rubik-900.ttf') format('truetype');}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url('BarlowCondensed-700.ttf') format('truetype');}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-style:normal;font-display:swap;src:url('BarlowCondensed-800.ttf') format('truetype');}
+@font-face{font-family:'Barlow Condensed';font-weight:900;font-style:normal;font-display:swap;src:url('BarlowCondensed-900.ttf') format('truetype');}
+@font-face{font-family:'Righteous';font-weight:400;font-style:normal;font-display:swap;src:url('Righteous-400.ttf') format('truetype');}
+@font-face{font-family:'Russo One';font-weight:400;font-style:normal;font-display:swap;src:url('RussoOne-400.ttf') format('truetype');}

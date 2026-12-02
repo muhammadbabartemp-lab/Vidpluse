@@ -1,0 +1,30 @@
+--- R59 Metadata harness ---
+PASS m-source-files
+PASS m-stage-label
+PASS m-stage-data-channel
+PASS m-stage-render
+PASS m-stage-bind
+PASS m-research-guard
+PASS m-panel-render
+PASS m-panel-oneoff-action
+PASS m-panel-custom-result
+PASS m-panel-save-result
+PASS m-panel-generate-order
+PASS m-panel-toast-object
+PASS m-panel-tag-cap-source
+PASS m-panel-tag-cap-behavior
+PASS m-panel-validation-source
+PASS m-engine-merge
+PASS m-engine-normalize-source
+PASS m-engine-custom-export
+PASS m-engine-custom-prompt
+PASS m-main-oneoff
+PASS m-main-brief
+PASS m-css-scope
+PASS m-syntax
+PASS m-validate-required-in-desc
+PASS m-validate-unknown
+PASS m-validate-unknown-in-tags
+PASS m-normalize-additive
+
+RESULT 27 pass / 0 fail

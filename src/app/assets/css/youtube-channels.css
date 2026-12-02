@@ -1,0 +1,210 @@
+/* VidPulse — YouTube Channels view (scoped). */
+#view-ytchannels {
+    --ytc-accent: var(--primary, #BEFF00);
+    --ytc-bg: var(--bg-950, #07080A);
+    --ytc-surface: var(--bg-900, #0B0C0F);
+    --ytc-surface-2: var(--bg-850, #131418);
+    --ytc-line: var(--border, rgba(255, 255, 255, 0.09));
+    --ytc-text: var(--text-primary, #EDEFF2);
+    --ytc-text-2: var(--text-secondary, #A8ADB8);
+    --ytc-muted: var(--text-muted, #6F7581);
+    padding: 24px;
+    color: var(--ytc-text);
+}
+
+#view-ytchannels .ytc-root { max-width: 1320px; margin: 0 auto; font-size: 14px; line-height: 1.5; }
+#view-ytchannels .ytc-root *,
+#view-ytchannels .ytc-root *::before,
+#view-ytchannels .ytc-root *::after { box-sizing: border-box; }
+#view-ytchannels h2, #view-ytchannels h3, #view-ytchannels h4 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+#view-ytchannels h2 { font-size: 24px; }
+#view-ytchannels h3 { font-size: 18px; }
+#view-ytchannels h4 { font-size: 15px; }
+#view-ytchannels svg { width: 16px; height: 16px; stroke-width: 1.75; flex: none; }
+
+#view-ytchannels .ytc-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 20px; margin-bottom: 20px;
+}
+#view-ytchannels .ytc-head p { margin: 5px 0 0; color: var(--ytc-text-2); max-width: 720px; }
+
+#view-ytchannels .ytc-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 8px 14px; border: 1px solid var(--ytc-line);
+    border-radius: 8px; background: var(--ytc-surface-2); color: var(--ytc-text);
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+#view-ytchannels .ytc-btn:hover { background: var(--ytc-surface); border-color: color-mix(in srgb, var(--ytc-accent) 32%, transparent); }
+#view-ytchannels .ytc-btn:active { transform: translateY(1px); }
+#view-ytchannels .ytc-btn:focus-visible { outline: 2px solid var(--ytc-accent); outline-offset: 2px; }
+#view-ytchannels .ytc-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+#view-ytchannels .ytc-primary { background: var(--ytc-accent); border-color: var(--ytc-accent); color: #0A0C08; font-weight: 750; }
+#view-ytchannels .ytc-ghost { background: transparent; }
+
+#view-ytchannels .ytc-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px;
+    border-bottom: 1px solid var(--ytc-line); padding-bottom: 10px;
+}
+#view-ytchannels .ytc-tab {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 9px 14px; border: 1px solid transparent; border-radius: 8px;
+    background: transparent; color: var(--ytc-text-2); font: inherit; font-size: 13px; cursor: pointer;
+}
+#view-ytchannels .ytc-tab:hover { color: var(--ytc-text); background: var(--ytc-surface-2); }
+#view-ytchannels .ytc-tab.active { color: var(--ytc-accent); border-color: color-mix(in srgb, var(--ytc-accent) 35%, transparent); background: color-mix(in srgb, var(--ytc-accent) 8%, var(--ytc-surface-2)); }
+
+#view-ytchannels .ytc-panel { display: grid; gap: 16px; }
+#view-ytchannels .ytc-card {
+    padding: 18px; border: 1px solid var(--ytc-line); border-radius: 12px;
+    background: var(--ytc-surface); min-width: 0;
+}
+#view-ytchannels .ytc-section-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+}
+#view-ytchannels .ytc-section-head p { margin: 4px 0 0; color: var(--ytc-text-2); max-width: 680px; }
+
+#view-ytchannels .ytc-field { display: grid; gap: 7px; min-width: 0; }
+#view-ytchannels .ytc-field > span { color: var(--ytc-text-2); font-size: 12px; font-weight: 600; }
+#view-ytchannels .ytc-field input,
+#view-ytchannels .ytc-field select {
+    width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--ytc-line);
+    border-radius: 8px; background: var(--ytc-surface-2); color: var(--ytc-text);
+    font: inherit; font-size: 13px;
+}
+#view-ytchannels .ytc-field input:focus,
+#view-ytchannels .ytc-field select:focus,
+#view-ytchannels .ytc-field textarea:focus { outline: 2px solid var(--ytc-accent); outline-offset: 2px; }
+#view-ytchannels .ytc-field textarea {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--ytc-line); border-radius: 8px;
+    background: var(--ytc-surface-2); color: var(--ytc-text); font: inherit; font-size: 13px; resize: vertical;
+}
+#view-ytchannels .ytc-field-wide { grid-column: 1 / -1; }
+#view-ytchannels .ytc-inline-field { display: flex; gap: 6px; align-items: stretch; min-width: 0; }
+#view-ytchannels .ytc-inline-field input { flex: 1; min-width: 0; }
+#view-ytchannels .ytc-inline-field .ytc-btn { min-height: 44px; padding: 6px 9px; font-size: 12px; }
+#view-ytchannels .ytc-file-row { display: flex; gap: 8px; align-items: center; }
+#view-ytchannels .ytc-file-row input { flex: 1; min-width: 0; }
+#view-ytchannels .ytc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+#view-ytchannels .ytc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+#view-ytchannels .ytc-empty {
+    display: grid; justify-items: center; gap: 8px; text-align: center;
+    padding: 44px 20px; border: 1px dashed var(--ytc-line); border-radius: 12px;
+    background: var(--ytc-surface); color: var(--ytc-muted);
+}
+#view-ytchannels .ytc-empty h3 { color: var(--ytc-text); font-size: 16px; }
+#view-ytchannels .ytc-empty p { margin: 0 0 8px; max-width: 520px; color: var(--ytc-text-2); }
+
+#view-ytchannels .ytc-alert {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    padding: 11px 14px; border: 1px solid var(--ytc-line); border-radius: 8px;
+    background: var(--ytc-surface-2); font-size: 13px;
+}
+#view-ytchannels .ytc-error { color: #FCA5A5; border-color: color-mix(in srgb, #EF4444 40%, transparent); }
+#view-ytchannels .ytc-ok { color: var(--ytc-accent); }
+#view-ytchannels .ytc-note {
+    display: flex; align-items: flex-start; gap: 8px; padding: 11px 14px;
+    border: 1px solid var(--ytc-line); border-radius: 8px; background: var(--ytc-surface-2);
+    color: var(--ytc-text-2); font-size: 13px;
+}
+#view-ytchannels .ytc-badge {
+    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--ytc-accent) 45%, transparent);
+    background: color-mix(in srgb, var(--ytc-accent) 12%, transparent);
+    color: var(--ytc-accent); font-size: 12px; font-weight: 700;
+}
+
+/* Round 66 — source status card (count only, never a clip list). */
+#view-ytchannels .ytc-clips-source { display: grid; gap: 12px; }
+#view-ytchannels .ytc-clips-source-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px; align-items: end;
+}
+#view-ytchannels .ytc-clips-source-row .ytc-btn { white-space: nowrap; }
+#view-ytchannels .ytc-clips-path {
+    margin: 0; color: var(--ytc-muted); font-size: 12px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#view-ytchannels .ytc-auto-clip {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; padding: 12px 16px;
+}
+#view-ytchannels .ytc-auto-clip-main { min-width: 0; }
+#view-ytchannels .ytc-auto-clip-main strong { font-size: 14px; }
+#view-ytchannels .ytc-clip-status {
+    margin: 4px 0 0; color: var(--ytc-text-2); font-size: 12px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+#view-ytchannels .ytc-channel-head { display: flex; align-items: center; gap: 14px; }
+#view-ytchannels .ytc-channel-head img,
+#view-ytchannels .ytc-avatar {
+    width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+    display: grid; place-items: center; background: var(--ytc-surface-2);
+    color: var(--ytc-accent); font-size: 20px; font-weight: 750; flex: none;
+}
+#view-ytchannels .ytc-channel-head p { margin: 4px 0 0; color: var(--ytc-muted); }
+#view-ytchannels .ytc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+#view-ytchannels .ytc-stats article {
+    padding: 14px 16px; border: 1px solid var(--ytc-line); border-radius: 10px; background: var(--ytc-surface-2);
+}
+#view-ytchannels .ytc-stats span { display: block; color: var(--ytc-text-2); font-size: 12px; }
+#view-ytchannels .ytc-stats strong { display: block; margin-top: 8px; font-size: 24px; line-height: 1; }
+
+#view-ytchannels .ytc-channel-list { display: grid; gap: 10px; margin-top: 14px; }
+#view-ytchannels .ytc-channel-list article {
+    display: flex; align-items: center; gap: 12px; min-width: 0;
+    padding: 10px 12px; border: 1px solid var(--ytc-line); border-radius: 8px; background: var(--ytc-surface-2);
+}
+#view-ytchannels .ytc-channel-list .ytc-avatar { width: 36px; height: 36px; font-size: 14px; }
+#view-ytchannels .ytc-channel-list div:nth-child(2) { min-width: 0; flex: 1; }
+#view-ytchannels .ytc-channel-list small { display: block; color: var(--ytc-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#view-ytchannels .ytc-session { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+#view-ytchannels .ytc-session p { margin: 4px 0 0; }
+#view-ytchannels .ytc-create-rows { display: grid; gap: 12px; margin-top: 16px; }
+#view-ytchannels .ytc-create-row {
+    display: grid; grid-template-columns: 1.1fr 1fr 1fr auto; align-items: end; gap: 10px;
+    padding: 12px; border: 1px solid var(--ytc-line); border-radius: 8px; background: var(--ytc-surface-2);
+}
+#view-ytchannels .ytc-row-remove { min-height: 38px; padding: 6px 10px; }
+#view-ytchannels .ytc-results { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 12px; }
+#view-ytchannels .ytc-results li { padding: 7px 10px; border-radius: 6px; background: var(--ytc-surface-2); }
+#view-ytchannels .ytc-results .ok { color: var(--ytc-accent); }
+#view-ytchannels .ytc-results .err { color: #FCA5A5; }
+@media (max-width: 860px) {
+    #view-ytchannels .ytc-create-row { grid-template-columns: 1fr; }
+    #view-ytchannels .ytc-row-remove { justify-self: start; }
+    #view-ytchannels .ytc-clips-source-row { grid-template-columns: minmax(0, 1fr) auto; }
+    #view-ytchannels .ytc-clips-path { grid-column: 1 / -1; }
+}
+#view-ytchannels .ytc-muted { color: var(--ytc-muted); font-size: 12px; }
+#view-ytchannels .ytc-table-wrap { width: 100%; overflow-x: auto; margin-top: 12px; }
+#view-ytchannels table { width: 100%; border-collapse: collapse; font-size: 12px; }
+#view-ytchannels th, #view-ytchannels td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--ytc-line); white-space: nowrap; }
+#view-ytchannels th { color: var(--ytc-text-2); font-weight: 650; }
+#view-ytchannels tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 720px) {
+    #view-ytchannels { padding: 12px; }
+    #view-ytchannels .ytc-head { flex-direction: row; align-items: flex-start; gap: 10px; }
+    #view-ytchannels .ytc-head h2 { font-size: 20px; }
+    #view-ytchannels .ytc-head .ytc-btn { min-height: 44px; padding: 8px 10px; }
+    #view-ytchannels .ytc-btn { min-height: 44px; }
+    #view-ytchannels .ytc-form-grid { grid-template-columns: 1fr; }
+    #view-ytchannels .ytc-clips-source-row { grid-template-columns: 1fr; }
+    #view-ytchannels .ytc-clips-source-row .ytc-btn { width: 100%; }
+    #view-ytchannels .ytc-auto-clip { align-items: stretch; }
+    #view-ytchannels .ytc-auto-clip .ytc-btn { width: 100%; }
+    #view-ytchannels .ytc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #view-ytchannels .ytc-tabs { flex-wrap: nowrap; gap: 4px; }
+    #view-ytchannels .ytc-tab {
+        flex: 1 1 0; min-width: 0; justify-content: center; gap: 4px;
+        padding: 8px 5px; font-size: 11px;
+    }
+    #view-ytchannels .ytc-tab svg { width: 14px; height: 14px; }
+    #view-ytchannels .ytc-tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .app-header .header-title { font-size: 0.95rem !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+}

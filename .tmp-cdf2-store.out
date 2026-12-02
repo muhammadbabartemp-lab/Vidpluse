@@ -1,0 +1,42 @@
+PASS store-module-loads - d:\Downloads\Vidpluse\src\engine\autopilotStore.js
+PASS defaultChannel-runs
+PASS legacy-brand-fields-retained - {"name":"Legacy Brand Name","handleHint":"@legacy","generatedBy":"legacy-generator"}
+PASS additive-brand-fields-present - name,description,logo,banner,handleHint,rationale,generatedBy,names,best,selectedName,draft,styleId,templateStyle,updatedAt,auto
+PASS no-top-level-channel-leak
+PASS normalize-runs
+PASS normalize-brand-equals-defaultChannel
+PASS schema-version-unchanged - 1
+PASS names-deduped-case-insensitively - ["Alpha","Beta","Gamma"]
+PASS names-rows-shaped-and-bounded - {"name":"Alpha","why":"first choice wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"}
+PASS best-selectedName-styleId-bounded
+PASS templateStyle-bounded-and-separate-from-donor
+PASS draft-shaped-and-bounded
+PASS updatedAt-bounded - 60
+PASS auto-shaped-and-bounded - ["names","selected_name","best","draft"]
+PASS names-capped-at-30 - 30
+PASS auto-absent-when-not-in-source
+PASS auto-absent-when-null
+PASS auto-present-when-empty-object
+PASS cdi-alias-selected-name-to-selectedName - Alias Selected aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+PASS cdi-alias-generated-at-to-updatedAt - 2026-12-01T00:00:00.000Zgggggggggggggggggggggggggggggggggggg
+PASS cdi-alias-auto-camel-to-selected_name - Auto Camel ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+PASS malformed-brand-does-not-throw
+PASS malformed-names-safe - [{"name":"bad","why":"[object Object]"},{"name":"Keep Me","why":"7"}]
+PASS malformed-scalars-coerced
+PASS malformed-draft-safe
+PASS malformed-auto-absent
+PASS roundtrip-legacy-fields
+PASS roundtrip-names-survive
+PASS roundtrip-auto-survive
+PASS save-load-roundtrip-runs
+PASS roundtrip-brand-deep-equal
+PASS engine-module-loads
+PASS engine-shares-cdi-helper
+PASS engine-handle-cdi-cafe - {"name":"Café Lab","handle":"@CafeLab","expected":"@CafeLab"}
+PASS engine-handle-cdi-munich - {"name":"München","handle":"@Munchen","expected":"@Munchen"}
+PASS engine-handle-cdi-japan - {"name":"日本","handle":"","expected":""}
+PASS engine-non-latin-handle-no-bogus-at - ""
+PASS engine-empty-custom-writes-nothing - ""
+PASS engine-default-writer-intact - "Welcome to Café Lab. We explore Topic 1 through studied Topic 1 story format from 1 videos. Every story is built from the subjects, titles and audience signals found in our research. Subscribe for a 
+---
+PASS 40 / FAIL 0

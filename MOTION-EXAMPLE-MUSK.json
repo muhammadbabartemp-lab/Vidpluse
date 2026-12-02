@@ -1,0 +1,292 @@
+{
+  "example": "ROUND 39 — real planner output for user script (Elon Musk / Blastar)",
+  "generatedAt": "2026-11-29T22:18:32.175Z",
+  "planner": "Antigravity: gemini-3-flash",
+  "input": {
+    "script": "What if I told you Elon Musk once sold a video game he created as a kid?\nAt just 12 years old, Musk created a simple space-themed game called Blastar and sold the code for about 500 dollars.\nBut that was only the beginning.\nYears later, he helped create PayPal, then used his money from the sale to build companies that most people thought were impossible.\nSpaceX was trying to make rockets reusable.\nTesla was pushing electric cars into the mainstream.\nAnd Musk kept betting on ideas that seemed years ahead of their time.\nHere’s the crazy part: SpaceX rockets eventually began landing back on Earth after launch—something that once sounded like science fiction.\nSo Elon Musk’s story isn’t just about becoming one of the world’s richest people.\nIt started with a 12-year-old boy writing code and selling a tiny game.\nAnd that raises one question…\nWhat could the next kid writing code today eventually build?",
+    "payload": {
+      "topic": "Elon Musk: from Blastar to reusable rockets",
+      "aspect_ratio": "16:9",
+      "video_length": 75,
+      "image_pacing": "0",
+      "image_source": "web,stock_images,videos,ai_images",
+      "shot_templates_enabled": true,
+      "ai_motion_enabled": true,
+      "project_id": "EXAMPLE-MUSK-BLASTAR-01"
+    }
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "narration": "What if I told you Elon Musk once sold a video game he created as a kid?",
+      "search_terms": [
+        "Elon Musk child coder",
+        "Elon Musk young programmer"
+      ],
+      "image_prompt": "Cinematic portrait of a young Elon Musk coding on a vintage 1980s personal computer in a dimly lit bedroom, soft amber glow from the monitor illuminating his face, nostalgic atmosphere, captured on 35mm lens, moody lighting, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-sepia-4",
+        "camera_motion": "mv-pushright-1",
+        "titles": "tt-bar-10",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-burn-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Sepia Print · Heavy · Camera motion: Push In + Right · Slow · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Film Burn · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "zoom_in",
+      "motion_source": "template",
+      "motion_cue": "leave headroom above the subject for a gentle push-in",
+      "film_look": "sepia"
+    },
+    {
+      "scene_number": 2,
+      "narration": "At just 12 years old, Musk created a simple space-themed game called Blastar and sold the code for about 500 dollars.",
+      "search_terms": [
+        "Elon Musk Blastar game",
+        "Elon Musk retro space game"
+      ],
+      "image_prompt": "Retro 8-bit vector graphics of a simple space shooter game on an old CRT computer monitor, wireframe spaceships and laser beams, dark background with glowing green pixels, nostalgic tech aesthetic, cinematic close-up shot, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-timeline-2",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-sepia-4",
+        "camera_motion": "mv-follow-4",
+        "titles": "tt-mono-14",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-burn-4",
+        "animated_graphics": "gf-hud-4"
+      },
+      "shot_direction": "Shot layouts: Timeline · White · Map animations: Map · Battle Arrows · Gold · Film looks: Sepia Print · Heavy · Camera motion: Follow Shot · Fast · Titles: Typewriter · Highlighter · On-screen text: Big Statement · Slide Up · Transitions: Film Burn · Dreamy · Animated graphics: HUD Frame · Bold",
+      "motion": "pan_right",
+      "motion_source": "template",
+      "motion_cue": "place the subject left of center with room to the right",
+      "film_look": "sepia"
+    },
+    {
+      "scene_number": 3,
+      "narration": "But that was only the beginning.",
+      "search_terms": [
+        "Elon Musk early ambition",
+        "Elon Musk vision"
+      ],
+      "image_prompt": "Dramatic cinematic shot of young Elon Musk looking out a window at a starry night sky, thoughtful expression, cool blue moonlight, inspiring and atmospheric, shot on 50mm lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-archive-1",
+        "titles": "tt-bar-10",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "camera_push",
+      "motion_source": "ai",
+      "motion_cue": "keep the subject steady with clear space ahead for the dolly",
+      "film_look": "archive"
+    },
+    {
+      "scene_number": 4,
+      "narration": "Years later, he helped create PayPal, then used his money from the sale to build companies that most people thought were impossible.",
+      "search_terms": [
+        "Elon Musk PayPal era",
+        "Elon Musk fintech startup"
+      ],
+      "image_prompt": "A modern bustling Silicon Valley tech office from the early 2000s, software engineers collaborating around glowing computer monitors, vibrant corporate workspace, warm volumetric lighting, shallow depth of field, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-timeline-2",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-archive-1",
+        "camera_motion": "mv-reveal-0",
+        "titles": "tt-bar-10",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Timeline · White · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Wide Reveal Pan · Gentle · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "pan_left",
+      "motion_source": "template",
+      "motion_cue": "place the subject right of center with room to the left",
+      "film_look": "archive"
+    },
+    {
+      "scene_number": 5,
+      "narration": "SpaceX was trying to make rockets reusable.",
+      "search_terms": [
+        "Elon Musk SpaceX rockets",
+        "SpaceX rocket launch pad"
+      ],
+      "image_prompt": "Massive SpaceX Falcon 9 rocket standing tall on the launch pad at dusk, dramatic orange and purple sunset sky, billowing exhaust vents, powerful industrial scale, captured with a wide-angle 24mm lens, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-archive-1",
+        "camera_motion": "mv-pullultra-2",
+        "titles": "tt-bar-10",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-hud-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Ultra-Slow Pull-Out · Steady · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: HUD Frame · Bold",
+      "motion": "zoom_out",
+      "motion_source": "template",
+      "motion_cue": "frame wide so the pull-back reveals context",
+      "film_look": "archive"
+    },
+    {
+      "scene_number": 6,
+      "narration": "Tesla was pushing electric cars into the mainstream.",
+      "search_terms": [
+        "Elon Musk Tesla car",
+        "Tesla electric vehicle"
+      ],
+      "image_prompt": "Sleek modern electric car driving through a futuristic glowing city tunnel at night, light trails, reflections on polished metallic body, dynamic motion blur, high-tech automotive design, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-archive-1",
+        "camera_motion": "mv-diag-4",
+        "titles": "tt-bar-10",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Diagonal Drift · Fast · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "dynamic_pan",
+      "motion_source": "template",
+      "motion_cue": "keep the subject centered while the frame drifts diagonally",
+      "film_look": "archive"
+    },
+    {
+      "scene_number": 7,
+      "narration": "And Musk kept betting on ideas that seemed years ahead of their time.",
+      "search_terms": [
+        "Elon Musk futuristic ideas",
+        "Elon Musk innovation"
+      ],
+      "image_prompt": "Futuristic engineering laboratory filled with advanced robotic arms and holographic blueprints, high-tech research facility, cinematic blue and white lighting, hyper-detailed, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-timeline-2",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-archive-1",
+        "camera_motion": "mv-drift-0",
+        "titles": "tt-bar-10",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Timeline · White · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Camera motion: Drift · Gentle · Titles: Accent Bar · Top Banner · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "drift",
+      "motion_source": "template",
+      "motion_cue": "give the subject breathing room on all sides",
+      "film_look": "archive"
+    },
+    {
+      "scene_number": 8,
+      "narration": "Here’s the crazy part: SpaceX rockets eventually began landing back on Earth after launch—something that once sounded like science fiction.",
+      "search_terms": [
+        "SpaceX rocket landing",
+        "Elon Musk rocket booster"
+      ],
+      "image_prompt": "A SpaceX booster rocket descending vertically with roaring fiery thrusters, landing upright on a drone ship in the middle of the ocean at night, brilliant orange fire against dark sea, epic cinematic scale, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-clinical-4",
+        "titles": "tt-chapter-1",
+        "on_screen_text": "tx-frost-6",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-hud-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Clinical Clean · Heavy · Titles: Chapter Card · Slide · On-screen text: Frosted Glass · Scatter In · Transitions: Vertical Bars · Dreamy · Animated graphics: HUD Frame · Bold",
+      "motion": "camera_push",
+      "motion_source": "ai",
+      "motion_cue": "keep the subject steady with clear space ahead for the dolly",
+      "film_look": "clinical"
+    },
+    {
+      "scene_number": 9,
+      "narration": "So Elon Musk’s story isn’t just about becoming one of the world’s richest people.",
+      "search_terms": [
+        "Elon Musk billionaire success",
+        "Elon Musk enterprise"
+      ],
+      "image_prompt": "Epic corporate headquarters skyscraper overlooking a sprawling modern metropolis at golden hour, warm sunlight reflecting off glass architecture, powerful symbol of global success, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-mapzoom-0",
+        "film_looks": "lk-archive-1",
+        "camera_motion": "mv-lowtiltup-2",
+        "titles": "tt-chapter-1",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Globe to Place Zoom · Teal · Film looks: Archive Film · Light · Camera motion: Low-Angle Tilt-Up · Steady · Titles: Chapter Card · Slide · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "pan_up",
+      "motion_source": "template",
+      "motion_cue": "anchor the lower frame and leave sky above",
+      "film_look": "archive"
+    },
+    {
+      "scene_number": 10,
+      "narration": "It started with a 12-year-old boy writing code and selling a tiny game.",
+      "search_terms": [
+        "Elon Musk young developer",
+        "Elon Musk childhood coding"
+      ],
+      "image_prompt": "Close-up of young hands typing rapidly on an old computer keyboard, lines of glowing green code reflecting on eager youthful eyes, authentic 1980s texture, dramatic studio lighting, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-sepia-4",
+        "camera_motion": "mv-pushright-1",
+        "titles": "tt-mono-14",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-burn-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Sepia Print · Heavy · Camera motion: Push In + Right · Slow · Titles: Typewriter · Highlighter · On-screen text: Big Statement · Slide Up · Transitions: Film Burn · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "zoom_in",
+      "motion_source": "template",
+      "motion_cue": "leave headroom above the subject for a gentle push-in",
+      "film_look": "sepia"
+    },
+    {
+      "scene_number": 11,
+      "narration": "And that raises one question… What could the next kid writing code today eventually build?",
+      "search_terms": [
+        "Elon Musk future generation",
+        "kid coding future tech"
+      ],
+      "image_prompt": "A talented young child working on a futuristic holographic interface in a bright modern room, inspired expression looking toward the horizon, glowing ambient light, hopeful and visionary atmosphere, widescreen 16:9 composition, 8k, cinematic masterpiece, no text, no watermarks",
+      "visual_source": "ai_images",
+      "template_ids": {
+        "shot_layouts": "ly-arrowpoint-4",
+        "map_animations": "mp-maparrows-1",
+        "film_looks": "lk-archive-1",
+        "titles": "tt-mono-14",
+        "on_screen_text": "tx-big-11",
+        "transitions": "tr-bars-4",
+        "animated_graphics": "gf-bloom-4"
+      },
+      "shot_direction": "Shot layouts: Arrow Callout · Red · Map animations: Map · Battle Arrows · Gold · Film looks: Archive Film · Light · Titles: Typewriter · Highlighter · On-screen text: Big Statement · Slide Up · Transitions: Vertical Bars · Dreamy · Animated graphics: Dreamy Bloom · Bold",
+      "motion": "camera_push",
+      "motion_source": "ai",
+      "motion_cue": "keep the subject steady with clear space ahead for the dolly",
+      "film_look": "archive"
+    }
+  ]
+}

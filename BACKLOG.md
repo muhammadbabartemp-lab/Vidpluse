@@ -1,0 +1,27 @@
+# BACKLOG.md — out of scope / P3
+
+- P3 test gap (fresh verifier): `scripts/test-voice-batch-parallel.js` does not currently fail if capped-exponential backoff regresses to linear or if the 100ms cancellable slices regress to one non-cancellable sleep; BUG-032/035 were verified by code path and a separate inline harness instead. Add a dedicated failure+abort timing check later.
+- ROUND 5 items 503 capacity + cloud token messages were fixed and verified; no longer open.
+- ROUND 6: publishing an OTA patch is intentionally NOT in scope — the desktop build is local-only and all update checks are disabled.
+- ROUND 6 P3 (accepted): local `history.php` shim stores folder/rename/move/delete changes in localStorage but does not automatically insert newly rendered videos. Completed renders remain visible in local My Jobs; added this only if the user asks for a local My Videos list.
+- `RISK-001`: `ensureSession()` mutex is global rather than keyed by account id (no live caller passes an id).
+- `RISK-002`: `remove()` on Windows may briefly hit profile locks despite retries.
+- ROUND 7: aspect-ratio controls were explicitly withdrawn by the user ("sorry, not aspect ratio") — intentionally NOT built. If wanted later, it is a separate round with its own re-render contract.
+- ROUND 7 P3: browser-render-engine (`src/app/assets/js/renderer/render-worker.js`) has its own bitrate path but is not used by the desktop job pipeline; left untouched.
+- ROUND 7 P3: a per-video server record cannot be updated because the app is local-only by design; overrides live in jobs.json/project.json only.
+- ROUND 7: existing job settings cannot retroactively edit an already-finished MP4 without re-rendering; in-place stream copy is not accurate for fps/resolution changes, so the change action re-renders from the stored project.
+- BUG-051 (P3, fresh reviewer R2): `captionStyle.js` `finishStyle()` injects default softShadow after `scaleToResolution()`, leaving a full-size shadow on 720p/480p captions. Non-blocking; scale in `finishStyle` or pass explicit shadow values in a later polish pass.
+- ROUND 9 OUT OF SCOPE: source app's cookie-based Google Vids Picker stock media (`Brain/vids_media`, `vidsStock`/`vidsImages`/`vidsGifs`, `server.py:20179-20288`) — user explicitly wants cookie-free Pexels/Pixabay logic only.
+- ROUND 9 OUT OF SCOPE: Web Images / Google image-generation logic (`webSearchEngine.js`, `web`/`web_images` IPC branch, Flow/AI-images account code) must remain unchanged.
+- ROUND 9 OUT OF SCOPE: source app's dead panel functions (`apPanelsHtml`), nonexistent `/api/board/search` calls, and 6.6MB / 2-second full-state polling design.
+- ROUND 9 P3: Pexels/Pixabay have no result caching or 429 backoff in the source implementation; if provider rate limits become a problem, add a cache/backoff pass later.
+- ROUND 9 P3 (accepted): `stock-cache` writes one `attribution.json` per directory, so parallel downloads into the same folder can overwrite earlier attribution metadata; per-file metadata is a later polish pass.
+- ROUND 9 P3 (accepted): stock `auto` waterfall may return fewer than the requested count when every provider is short on results; this matches the source behaviour and does not block generation.
+- ROUND 9 P3 (accepted): a storage-write failure during YouTube OAuth can leave a disconnected destination row; safe failure only, below P2.
+- ROUND 9 P3 (accepted): legacy `raw:` stock keys written by the removed fallback are intentionally ignored; users must re-enter keys once after upgrading.
+- ROUND 10 P3 (VOPS-001): `ap-ops.js` job retry/delete/bulk cases are not in-flight guarded, so double-clicks can call `retryJob`/`removeJob` twice; harmless but polish later.
+- ROUND 10 P3 (accepted): AI Images/Thumbnail buttons in the new Autopilot panel hand off to our own Create Video + Google Flow UI; no image is generated inside the panel by design.
+- ROUND 10 P3 (accepted): the old `autopilot.js` script tag remains loaded; its DOM hooks are absent from the new pane, so it is inert and kept only for compatibility.
+- ROUND 11 P3: ZIP import for "Import channel" is intentionally unsupported (JSON text/paste only; reference accepted a ZIP/JSON file via FormData + X-Autopilot-Token). Could be a later round with its own upload/parse + error contract if users ask.
+- ROUND 11 P3: test-duration modal (30s/1m/2m radios and full-scene vs static-thumbnail build choices) is not ported; testMode is a per-channel bool here. Add a richer modal in a polish pass if requested.
+- ROUND 11 P3: richer restore search (reference had a "Restore deleted channels" search modal with Select all/Clear all) is not ported; Restore by slots is enough for now. Add search/filter later.

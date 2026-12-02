@@ -1,0 +1,176 @@
+/* ROUND 62 — saved-channel Settings stage 13.
+   Every selector is scoped to .ahs-* so the research / transcript / thumbnail
+   stages (and their stylesheets) stay untouched. Native CSS variables only. */
+
+.ahs-root {
+  --ahs-accent: var(--primary, #BEFF00);
+  --ahs-bg: var(--bg-950, #07080A);
+  --ahs-surface: var(--bg-900, #0B0C0F);
+  --ahs-surface-2: var(--bg-850, #131418);
+  --ahs-line: var(--border, rgba(255, 255, 255, 0.1));
+  --ahs-text: var(--text-primary, #EDEFF2);
+  --ahs-muted: var(--text-secondary, #A3A8B1);
+  --ahs-good: #10B981;
+  --ahs-bad: #EF4444;
+  color-scheme: dark;
+  display: block;
+  margin-top: 14px;
+}
+.ahs-head { margin-bottom: 12px; }
+.ahs-head h4 { margin: 0 0 4px; font-size: 15px; color: var(--ahs-text); }
+.ahs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.ahs-card {
+  background: var(--ahs-surface);
+  border: 1px solid var(--ahs-line);
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--ahs-text);
+  min-width: 0;
+}
+.ahs-card[data-ahs-card="Settings you can trust"],
+.ahs-card[data-ahs-card="Prompts Studio"],
+.ahs-card[data-ahs-card="Research freshness"],
+.ahs-card[data-ahs-card="Test all"],
+.ahs-card[data-ahs-card="Diagnostics home"],
+.ahs-card[data-ahs-card="Portability"] { grid-column: 1 / -1; }
+.ahs-card h4 { margin: 0 0 8px; font-size: 14px; color: var(--ahs-text); }
+.ahs-subhead {
+  margin: 12px 0 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ahs-line);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ahs-text);
+}
+.ahs-hint { display: block; margin: 6px 0; font-size: 11px; line-height: 1.5; color: var(--ahs-muted); }
+.ahs-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.ahs-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 140px; }
+.ahs-label { font-size: 11px; font-weight: 600; color: var(--ahs-muted); }
+.ahs-unit { font-size: 11px; color: var(--ahs-muted); }
+.ahs-readonly {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--ahs-surface-2);
+  border: 1px solid var(--ahs-line);
+  font-size: 12px;
+}
+.ahs-input,
+.ahs-select,
+.ahs-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--ahs-line);
+  background: var(--ahs-surface-2);
+  color: var(--ahs-text);
+  font: inherit;
+  font-size: 12px;
+}
+.ahs-input-sm { width: 84px; flex: 0 0 84px; }
+.ahs-textarea { min-height: 70px; resize: vertical; line-height: 1.5; }
+.ahs-mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; min-height: 220px; }
+.ahs-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ahs-line);
+  background: var(--ahs-surface-2);
+  color: var(--ahs-text);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ahs-btn:hover { border-color: var(--ahs-accent); }
+.ahs-btn-primary { background: var(--ahs-accent); border-color: var(--ahs-accent); color: #08090B; }
+.ahs-btn-step { width: 32px; text-align: center; font-size: 14px; }
+.ahs-btn-tab { font-weight: 500; }
+.ahs-check { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ahs-muted); cursor: pointer; }
+.ahs-check input { accent-color: var(--ahs-accent); }
+.ahs-stamp { font-size: 11px; color: var(--ahs-good); font-weight: 700; }
+.ahs-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  border: 1px solid var(--ahs-line);
+  border-radius: 999px;
+  font-size: 10px;
+  color: var(--ahs-muted);
+}
+.ahs-good { color: var(--ahs-good); border-color: var(--ahs-good); }
+.ahs-bad { color: var(--ahs-bad); border-color: var(--ahs-bad); }
+.ahs-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.ahs-week .ahs-input-sm { width: 100%; flex: 1 1 auto; text-align: center; }
+.ahs-lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; margin-top: 8px; }
+.ahs-care-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.ahs-care-row,
+.ahs-change {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 8px;
+  border: 1px solid var(--ahs-line);
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--ahs-muted);
+}
+.ahs-care-row strong { color: var(--ahs-text); }
+.ahs-warn { padding: 8px; border-radius: 6px; border: 1px solid var(--ahs-bad); color: var(--ahs-bad); font-size: 11px; }
+.ahs-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ahs-count { margin-left: auto; font-size: 11px; color: var(--ahs-muted); }
+.ahs-test-list { margin-top: 8px; }
+.ahs-test-row {
+  display: grid;
+  grid-template-columns: 70px 130px 1fr 70px;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--ahs-line);
+  font-size: 11px;
+  color: var(--ahs-muted);
+}
+.ahs-test-row[data-status="pass"] .ahs-chip { color: var(--ahs-good); border-color: var(--ahs-good); }
+.ahs-test-row[data-status="fail"] .ahs-chip { color: var(--ahs-bad); border-color: var(--ahs-bad); }
+.ahs-table-wrap { max-height: 260px; overflow: auto; margin-top: 8px; }
+.ahs-table { width: 100%; border-collapse: collapse; font-size: 11px; color: var(--ahs-muted); }
+.ahs-table th, .ahs-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--ahs-line); }
+.ahs-table th { color: var(--ahs-text); position: sticky; top: 0; background: var(--ahs-surface); }
+.ahs-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.ahs-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--ahs-line);
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--ahs-muted);
+}
+.ahs-kpi strong { color: var(--ahs-text); font-size: 12px; overflow-wrap: anywhere; }
+.ahs-pre {
+  max-height: 240px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 8px;
+  border: 1px solid var(--ahs-line);
+  border-radius: 6px;
+  background: var(--ahs-surface-2);
+  color: var(--ahs-text);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ahs-empty { padding: 14px; font-size: 12px; color: var(--ahs-muted); }
+
+@media (max-width: 640px) {
+  .ahs-week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ahs-test-row { grid-template-columns: 1fr 1fr; }
+}

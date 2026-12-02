@@ -1,0 +1,39 @@
+/* ROUND 65 retention / sound template picker — scoped, no global leaks. */
+.vp-retention-gallery {
+    --rg-border: #2b3341;
+    --rg-panel: #121722;
+    --rg-text: #e8edf5;
+    --rg-muted: #9aa8bd;
+    --rg-accent: #f5c451;
+    border: 1px solid var(--rg-border);
+    border-radius: 12px;
+    background: var(--rg-panel);
+    color: var(--rg-text);
+    padding: 14px 16px 18px;
+    margin: 12px 0;
+}
+
+.vp-retention-gallery .rg-title { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+.vp-retention-gallery .rg-hint { margin: 0 0 12px; font-size: 12px; color: var(--rg-muted); line-height: 1.5; }
+.vp-retention-gallery .rg-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.vp-retention-gallery .rg-tab {
+    border: 1px solid var(--rg-border); background: transparent; color: var(--rg-muted);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+}
+.vp-retention-gallery .rg-tab.active { border-color: var(--rg-accent); color: var(--rg-accent); }
+.vp-retention-gallery .rg-count { opacity: 0.65; margin-left: 4px; }
+.vp-retention-gallery .rg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.vp-retention-gallery .rg-card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+    border: 1px solid var(--rg-border); border-radius: 10px; background: #171d2a;
+    color: var(--rg-text); padding: 10px 12px; text-align: left; cursor: pointer;
+}
+.vp-retention-gallery .rg-card:hover { border-color: var(--rg-accent); }
+.vp-retention-gallery .rg-card-title { font-size: 13px; font-weight: 650; }
+.vp-retention-gallery .rg-card-job { font-size: 11.5px; color: var(--rg-text); line-height: 1.4; }
+.vp-retention-gallery .rg-card-slots { font-size: 10.5px; color: var(--rg-muted); line-height: 1.35; }
+.vp-retention-gallery .rg-badge { font-size: 10px; border-radius: 6px; padding: 2px 6px; }
+.vp-retention-gallery .rg-badge-native { background: #1d3b2a; color: #8ce0a8; }
+.vp-retention-gallery .rg-badge-prompt { background: #23324a; color: #9dc3f5; }
+.vp-retention-gallery .rg-badge-warn { background: #3d2f1c; color: #f3cd86; }
+.vp-retention-gallery .rg-enable-row { margin-top: 8px; }

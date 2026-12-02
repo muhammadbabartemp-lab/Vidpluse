@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Extensions</title>
+    <link rel="stylesheet" href="css/antidetect-extensions.css">
+</head>
+<body>
+    <header class="ad-ext-header">
+        <h1 id="ad-ext-title" class="ad-ext-title">Extensions</h1>
+        <div class="ad-ext-header-actions">
+            <button type="button" id="ad-ext-refresh" class="ad-ext-btn" title="Refresh" aria-label="Refresh">Refresh</button>
+            <button type="button" id="ad-ext-import-zip" class="ad-ext-btn" title="Import a .zip extension" aria-label="Import .zip">Import .zip…</button>
+            <button type="button" id="ad-ext-add" class="ad-ext-btn ad-ext-btn-primary" title="Add unpacked extension" aria-label="Add unpacked extension">Add unpacked extension…</button>
+        </div>
+    </header>
+
+    <p class="ad-ext-note">Extensions are stored in this profile and loaded when the browser opens. You can import a .zip package and export an installed extension as a .zip.</p>
+    <div id="ad-ext-status" class="ad-ext-status" role="status" aria-live="polite"></div>
+    <div id="ad-ext-empty" class="ad-ext-empty" hidden>No extensions installed in this profile yet.</div>
+    <div id="ad-ext-list" class="ad-ext-list"></div>
+    <div id="ad-ext-root" class="ad-ext-root" hidden></div>
+
+    <script src="js/antidetect-extensions.js"></script>
+</body>
+</html>

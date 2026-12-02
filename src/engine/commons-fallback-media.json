@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "note": "Verified 16:9 Wikimedia Commons CDN URLs used only when every anonymous Commons search route is rate-limited. No credentials, cookies or API keys. Downloaded bytes still come from Wikimedia.",
+  "photos": [
+    {
+      "title": "Winter in Tatry Mountains - Poland",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Winter_in_Tatry_Mountains_-_Poland.jpg/960px-Winter_in_Tatry_Mountains_-_Poland.jpg",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Winter_in_Tatry_Mountains_-_Poland.jpg/960px-Winter_in_Tatry_Mountains_-_Poland.jpg",
+      "width": 960,
+      "height": 540,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Winter_in_Tatry_Mountains_-_Poland.jpg",
+      "license": "Wikimedia Commons / see source page"
+    },
+    {
+      "title": "Don Puay river bank landscape at sunset",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Don_Puay_river_bank_landscape_at_sunset.jpg/960px-Don_Puay_river_bank_landscape_at_sunset.jpg",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Don_Puay_river_bank_landscape_at_sunset.jpg/960px-Don_Puay_river_bank_landscape_at_sunset.jpg",
+      "width": 960,
+      "height": 540,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Don_Puay_river_bank_landscape_at_sunset.jpg",
+      "license": "Wikimedia Commons / see source page"
+    },
+    {
+      "title": "Pirogue running on the Mekong at sunset with pink clouds in Don Det Laos",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pirogue_running_on_the_Mekong_at_sunset_with_pink_clouds_in_Don_Det_Laos.jpg/960px-Pirogue_running_on_the_Mekong_at_sunset_with_pink_clouds_in_Don_Det_Laos.jpg",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pirogue_running_on_the_Mekong_at_sunset_with_pink_clouds_in_Don_Det_Laos.jpg/960px-Pirogue_running_on_the_Mekong_at_sunset_with_pink_clouds_in_Don_Det_Laos.jpg",
+      "width": 960,
+      "height": 540,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Pirogue_running_on_the_Mekong_at_sunset_with_pink_clouds_in_Don_Det_Laos.jpg",
+      "license": "Wikimedia Commons / see source page"
+    },
+    {
+      "title": "Minato City, Tokyo, Japan",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Minato_City%2C_Tokyo%2C_Japan.jpg/960px-Minato_City%2C_Tokyo%2C_Japan.jpg",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Minato_City%2C_Tokyo%2C_Japan.jpg/960px-Minato_City%2C_Tokyo%2C_Japan.jpg",
+      "width": 960,
+      "height": 540,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg",
+      "license": "Wikimedia Commons / see source page"
+    },
+    {
+      "title": "Tokyo Tower, Minato City",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tokyo_Tower%2C_Minato_City.jpg/960px-Tokyo_Tower%2C_Minato_City.jpg",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tokyo_Tower%2C_Minato_City.jpg/960px-Tokyo_Tower%2C_Minato_City.jpg",
+      "width": 960,
+      "height": 540,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+      "license": "Wikimedia Commons / see source page"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Nature montage around Aberfeldy",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/49/Nature_montage_around_Aberfeldy.webm/Nature_montage_around_Aberfeldy.webm.480p.vp9.webm",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Nature_montage_around_Aberfeldy.webm/960px-Nature_montage_around_Aberfeldy.webm.jpg",
+      "width": 854,
+      "height": 480,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Nature_montage_around_Aberfeldy.webm",
+      "license": "Wikimedia Commons / see source page"
+    },
+    {
+      "title": "Drone video of Kose in Estonia",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/Drone_video_of_Kose_in_Estonia.webm/Drone_video_of_Kose_in_Estonia.webm.480p.vp9.webm",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Drone_video_of_Kose_in_Estonia.webm/960px-Drone_video_of_Kose_in_Estonia.webm.jpg",
+      "width": 854,
+      "height": 480,
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Drone_video_of_Kose_in_Estonia.webm",
+      "license": "Wikimedia Commons / see source page"
+    }
+  ]
+}

@@ -1,0 +1,1070 @@
+/* VidPulse Autopilot home + Analytics — calm graphite surface, one lime accent.
+   Isolation relies on the unique .ah-* / .an-* class-name prefix rather than a
+   universal #ap2-root / #view-analytics wrapper; rules that need to outrank
+   autopilot-v2.css resets are explicitly keyed to those IDs below.
+   Native tokens only; no new palette. */
+
+#ap2-root,
+#view-analytics {
+  --ah-accent: var(--primary, #BEFF00);
+  --ah-bg: var(--bg-950, #07080A);
+  --ah-surface: var(--bg-900, #0B0C0F);
+  --ah-surface-2: var(--bg-850, #131418);
+  --ah-surface-3: var(--bg-800, #1C1D22);
+  --ah-line: var(--border, rgba(255, 255, 255, 0.08));
+  --ah-text: var(--text-primary, #EDEFF2);
+  --ah-text-2: var(--text-secondary, #A3A8B1);
+  --ah-text-3: color-mix(in srgb, var(--text-muted, #9BA1AC) 70%, var(--text-primary, #EDEFF2));
+  --ah-danger: var(--danger, #EF4444);
+  --ah-good: #10B981;
+  --ah-warn: #F59E0B;
+  color-scheme: dark;
+}
+
+/* Legacy workspaces stay installed behind More tools. Normal Autopilot home
+   mode shows only the Home panel and hides the legacy tab strip entirely. */
+#ap2-root > .ap2-tab-bar { display: none; }
+#ap2-root > .ap2-panel:not([data-ap2-panel="home"]) { display: none !important; }
+
+/* Focused workspace mode (Saved channels -> View channel -> Open workspace).
+   `_setTab()` marks exactly one [data-ap2-panel] with `.active`/`.is-active`
+   and `hidden=false`; every other panel carries `hidden=true` and `.hidden`.
+   The old blanket `display:block !important` here outranked the `[hidden]` and
+   `:has()` hide rules in autopilot-v2.css, so all legacy panels stacked into
+   one scroll. Hide every legacy panel first, then re-show only the active one
+   at higher specificity. One tab strip stays visible, so there is no second
+   / duplicate strip from a hidden panel. */
+#ap2-root.show-legacy > .ap2-tab-bar { display: flex; flex-wrap: wrap; }
+#ap2-root.show-legacy > .ap2-panel[data-ap2-panel="home"] { display: none !important; }
+#ap2-root.show-legacy > .ap2-panel:not([data-ap2-panel="home"]) { display: none !important; }
+#ap2-root.show-legacy > .ap2-panel:not([data-ap2-panel="home"]).active,
+#ap2-root.show-legacy > .ap2-panel:not([data-ap2-panel="home"]).is-active { display: block !important; }
+
+/* Back affordance leads the focused view (DOM places it after the tab bar)
+   and is tinted with the single accent, so the way back to the channel reads
+   immediately. The Lucide icon inherits currentColor. */
+#ap2-root > .ap2-back-home {
+  display: none; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px;
+  border: 1px solid var(--ah-line); border-radius: 8px; background: var(--ah-surface-2);
+  color: var(--ah-text-2); font-size: 14px; cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+#ap2-root.show-legacy > .ap2-back-home {
+  display: inline-flex; order: -1; align-self: flex-start;
+  color: var(--ah-accent); font-weight: 600;
+  background: color-mix(in srgb, var(--ah-accent) 8%, var(--ah-surface-2));
+  border-color: color-mix(in srgb, var(--ah-accent) 32%, transparent);
+}
+#ap2-root.show-legacy > .ap2-back-home svg,
+#ap2-root.show-legacy > .ap2-back-home i { color: var(--ah-accent); }
+#ap2-root > .ap2-back-home:hover { color: var(--ah-text); border-color: color-mix(in srgb, var(--ah-accent) 32%, transparent); }
+#ap2-root.show-legacy > .ap2-back-home:hover {
+  color: var(--primary-light, #D4FF4D);
+  background: color-mix(in srgb, var(--ah-accent) 14%, var(--ah-surface-2));
+  border-color: var(--ah-accent);
+}
+#ap2-root > .ap2-back-home:focus-visible { outline: 2px solid var(--ah-accent); outline-offset: 2px; }
+/* The Home card must not clip a sticky .ah-detail-back child. */
+#ap2-root > .ap2-panel[data-ap2-panel="home"] > .ap2-card { box-shadow: none; border: 0; background: transparent; padding: 0; overflow: visible; }
+#ap2-root > .ap2-panel[data-ap2-panel="home"] > .ap2-card > .ap2-card-body { padding: 0; }
+
+/* Shared primitives */
+.ah-root, .an-root { font-family: var(--font-sans, inherit); font-size: 14px; line-height: 1.5; color: var(--ah-text); min-width: 0; }
+.ah-root * , .an-root *, .ah-root *::before, .an-root *::before { box-sizing: border-box; }
+.ah-root h2, .ah-root h3, .ah-root h4, .an-root h2, .an-root h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+.ah-page-head, .an-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.ah-title, .an-title { font-size: 24px; line-height: 1.25; }
+.ah-lede, .an-lede { margin: 4px 0 0; color: var(--ah-text-2); font-size: 14px; max-width: 640px; }
+.ah-actions, .an-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ah-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--ah-line);
+  background: var(--ah-surface-2); color: var(--ah-text); font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+  white-space: nowrap;
+}
+.ah-btn svg, .an-btn svg { width: 16px; height: 16px; stroke-width: 1.75; flex: none; }
+.ah-btn:hover { background: var(--ah-surface-3); border-color: color-mix(in srgb, var(--ah-accent) 32%, transparent); }
+.ah-btn:active { transform: translateY(1px); }
+.ah-btn:focus-visible, .an-btn:focus-visible, .ah-tab:focus-visible, .ah-template-tab:focus-visible,
+.ah-template-card:focus-visible { outline: 2px solid var(--ah-accent); outline-offset: 2px; }
+.ah-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+/* Primary actions: one lime-on-graphite treatment. The #ap2-root scope is
+   required because autopilot-v2.css resets every button to `color: inherit`
+   with higher specificity, which otherwise paints these labels near-white on
+   lime and leaves the icon (currentColor) mismatched. */
+#ap2-root .ah-btn-primary {
+  background: var(--ah-surface-2); border-color: color-mix(in srgb, var(--ah-accent) 40%, transparent);
+  color: var(--ah-accent); font-weight: 700;
+}
+#ap2-root .ah-btn-primary:hover {
+  background: color-mix(in srgb, var(--ah-accent) 10%, var(--ah-surface-2));
+  border-color: var(--ah-accent); color: var(--primary-light, #D4FF4D);
+}
+#ap2-root .ah-btn-primary:focus-visible {
+  color: var(--ah-accent); outline: 2px solid var(--ah-accent); outline-offset: 2px;
+}
+.ah-btn-secondary { background: color-mix(in srgb, var(--ah-accent) 9%, var(--ah-surface-2)); border-color: color-mix(in srgb, var(--ah-accent) 24%, transparent); color: var(--ah-text); }
+.ah-btn-ghost { background: transparent; }
+.ah-btn-danger { color: var(--ah-danger); border-color: color-mix(in srgb, var(--ah-danger) 38%, transparent); background: color-mix(in srgb, var(--ah-danger) 8%, transparent); }
+.ah-btn-lg { min-height: 48px; padding: 12px 20px; }
+.ah-btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+.ah-chip {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 99px;
+  border: 1px solid var(--ah-line); background: var(--ah-surface-2); color: var(--ah-text-2);
+  font-size: 12px; font-weight: 500; white-space: nowrap;
+}
+.ah-chip-status { text-transform: capitalize; }
+.ah-chip-score { border-color: color-mix(in srgb, var(--ah-accent) 32%, transparent); color: var(--ah-accent); }
+.ah-hint { margin: 8px 0 0; color: var(--ah-text-3); font-size: 12px; }
+.ah-section-title { font-size: 16px; }
+.ah-subhead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.ah-subhead .ah-hint { margin: 0; }
+
+/* Home tabs */
+.ah-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--ah-line); margin-bottom: 24px; }
+.ah-tab {
+  min-height: 44px; padding: 10px 18px; border: 0; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--ah-text-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.ah-tab:hover { color: var(--ah-text); }
+.ah-tab.active { color: var(--ah-accent); border-bottom-color: var(--ah-accent); }
+/* Channel detail owns its own back affordance, so the Analyze/Saved strip is
+   a duplicate navigation here. Hide it only while a detail view is mounted. */
+#ap2-root .ah-root:has(> .ah-detail) > .ah-tabs { display: none; }
+
+/* ROUND 58: per-stage tabs inside the saved-channel View. A distinct class
+   keeps this strip clear of the legacy Analyze/Saved .ah-tabs hide rule. */
+#ap2-root .ah-stage-tabs { display: block; overflow: visible; margin: 0 0 20px; }
+#ap2-root .ah-stage-tabs-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  padding-bottom: 4px; border-bottom: 1px solid var(--ah-line);
+}
+#ap2-root .ah-stage-tab {
+  min-width: 0; min-height: 32px; padding: 6px 5px;
+  white-space: normal; overflow-wrap: anywhere; text-align: center; font-size: 12px;
+}
+#ap2-root .ah-stage-tab.active { color: var(--ah-accent); border-bottom-color: var(--ah-accent); }
+@media (max-width: 700px) {
+  #ap2-root .ah-stage-tabs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  #ap2-root .ah-stage-tabs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* All 14 stage cards remain in the DOM; only the selected stage is visible.
+   The gallery and avatar cards use plain [hidden] because they have no
+   data-ah-sec attribute, so cover both shapes explicitly. */
+#ap2-root .ah-detail [data-ah-sec][hidden],
+#ap2-root .ah-detail > .ah-card[hidden] { display: none !important; }
+
+/* Analyze */
+.ah-hero {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start;
+  max-width: 940px; padding: 28px; border: 1px solid var(--ah-line); border-radius: 16px; background: var(--ah-surface);
+}
+.ah-hero-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--ah-accent) 12%, transparent); color: var(--ah-accent); }
+.ah-hero-icon svg { width: 22px; height: 22px; stroke-width: 1.75; }
+.ah-hero-title { font-size: 20px; }
+.ah-hero-note { margin: 8px 0 24px; max-width: 620px; color: var(--ah-text-2); }
+.ah-field { display: grid; gap: 8px; }
+.ah-label { font-size: 14px; font-weight: 600; }
+.ah-input-row { display: flex; gap: 12px; align-items: stretch; }
+.ah-input {
+  width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--ah-line); border-radius: 8px;
+  background: var(--ah-surface-2); color: var(--ah-text); font: inherit; font-size: 14px;
+}
+.ah-input::placeholder { color: var(--ah-text-3); }
+.ah-input:focus { outline: 2px solid var(--ah-accent); outline-offset: 1px; border-color: transparent; }
+
+/* Visual sources — multi-select built from the same .ah-* form controls. */
+.ah-visual-field { max-width: 100%; }
+.ah-visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ah-visual-option {
+  display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--ah-line); border-radius: 8px; background: var(--ah-surface-2);
+  color: var(--ah-text); font-size: 14px; cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+.ah-visual-option:hover { border-color: color-mix(in srgb, var(--ah-accent) 32%, transparent); }
+.ah-visual-option.checked {
+  border-color: color-mix(in srgb, var(--ah-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--ah-accent) 7%, var(--ah-surface-2));
+}
+.ah-visual-option:focus-within { outline: 2px solid var(--ah-accent); outline-offset: 2px; }
+.ah-visual-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ah-visual-box {
+  width: 18px; height: 18px; flex: none; display: grid; place-items: center; margin-top: 1px;
+  border: 1px solid var(--ah-line); border-radius: 4px; background: var(--ah-surface-3);
+}
+.ah-visual-box svg { width: 12px; height: 12px; stroke-width: 3; color: #0A0C08; opacity: 0; }
+.ah-visual-option.checked .ah-visual-box { background: var(--ah-accent); border-color: var(--ah-accent); }
+.ah-visual-option.checked .ah-visual-box svg { opacity: 1; }
+.ah-visual-text { display: grid; gap: 2px; min-width: 0; }
+.ah-visual-text strong { font-size: 14px; font-weight: 600; }
+.ah-visual-text small { color: var(--ah-text-3); font-size: 12px; }
+
+/* Enable switches (template library + presenter avatar). */
+.ah-switch {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px;
+  border: 1px solid var(--ah-line); border-radius: 8px; background: var(--ah-surface-2);
+  color: var(--ah-text-2); font: inherit; font-size: 14px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+.ah-switch:hover { border-color: color-mix(in srgb, var(--ah-accent) 32%, transparent); color: var(--ah-text); }
+.ah-switch:focus-visible { outline: 2px solid var(--ah-accent); outline-offset: 2px; }
+.ah-switch-track {
+  position: relative; width: 40px; height: 24px; flex: 0 0 40px;
+  border: 1px solid var(--ah-line); border-radius: 99px; background: var(--ah-surface-3);
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.ah-switch-track::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+  border-radius: 99px; background: var(--ah-text-2);
+  transition: transform 180ms ease, background 180ms ease;
+}
+.ah-switch[aria-checked="true"] {
+  color: var(--ah-accent); border-color: color-mix(in srgb, var(--ah-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--ah-accent) 8%, var(--ah-surface-2));
+}
+.ah-switch[aria-checked="true"] .ah-switch-track {
+  background: color-mix(in srgb, var(--ah-accent) 18%, var(--ah-surface-2)); border-color: var(--ah-accent);
+}
+.ah-switch[aria-checked="true"] .ah-switch-track::after { transform: translateX(16px); background: var(--ah-accent); }
+.ah-alert { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-size: 14px; }
+.ah-alert svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+.ah-alert-error { background: color-mix(in srgb, var(--ah-danger) 10%, transparent); color: #FFB4B4; border: 1px solid color-mix(in srgb, var(--ah-danger) 28%, transparent); }
+.ah-alert-success { background: color-mix(in srgb, var(--ah-good) 10%, transparent); color: #A7F3D0; border: 1px solid color-mix(in srgb, var(--ah-good) 26%, transparent); }
+.ah-progress { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--ah-accent); font-size: 13px; }
+.ah-progress svg { width: 16px; height: 16px; animation: ah-spin 1.2s linear infinite; }
+@keyframes ah-spin { to { transform: rotate(360deg); } }
+.ah-advanced { margin-top: 24px; border-top: 1px solid var(--ah-line); padding-top: 16px; }
+.ah-advanced summary { cursor: pointer; color: var(--ah-text-2); font-size: 14px; }
+.ah-advanced summary:hover { color: var(--ah-text); }
+.ah-advanced-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+/* ROUND 24 — one shared five-source list, styled like the Create Video cards. */
+.ah-visual-field { grid-column: 1 / -1; }
+.ah-visual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+.ah-visual-option {
+  display: flex; align-items: flex-start; gap: 10px; min-height: 44px;
+  padding: 10px 12px; border: 1px solid var(--ah-line); border-radius: 8px;
+  background: var(--ah-surface-2); cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+.ah-visual-option:hover { border-color: var(--ah-accent); }
+.ah-visual-option.checked { border-color: var(--ah-accent); background: var(--ah-surface-3); }
+.ah-visual-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ah-visual-box {
+  width: 18px; height: 18px; flex: 0 0 auto; display: grid; place-items: center;
+  border: 1px solid var(--ah-line); border-radius: 4px; color: transparent;
+}
+.ah-visual-option.checked .ah-visual-box { background: var(--ah-accent); border-color: var(--ah-accent); color: #101210; }
+.ah-visual-input:focus-visible + .ah-visual-box { outline: 2px solid var(--ah-accent); outline-offset: 2px; }
+.ah-visual-text strong { display: block; font-size: 14px; font-weight: 600; color: var(--ah-text); }
+.ah-visual-text small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--ah-text-3); }
+@media (prefers-reduced-motion: reduce) { .ah-visual-option { transition: none; } }
+/* ROUND 31 — output format chips on the channel detail workspace. */
+.ah-format-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.ah-format-btn { min-height: 40px; }
+.ah-format-btn[aria-pressed="true"] {
+  border-color: var(--ah-accent);
+  color: var(--ah-accent);
+  background: color-mix(in srgb, var(--ah-accent) 9%, var(--ah-surface-2));
+}
+.ah-format-btn:focus-visible { outline: 2px solid var(--ah-accent); outline-offset: 2px; }
+.ah-guide { max-width: 940px; margin-top: 24px; padding: 20px 24px; border: 1px solid var(--ah-line); border-radius: 12px; background: var(--ah-surface); }
+.ah-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ah-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.ah-steps li > span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--ah-surface-3); color: var(--ah-accent); font-size: 13px; font-weight: 700; flex: none; }
+.ah-steps strong { display: block; font-size: 14px; font-weight: 600; }
+.ah-steps small { display: block; margin-top: 2px; color: var(--ah-text-3); font-size: 12px; }
+
+/* Saved channels */
+.ah-saved-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+.ah-channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.ah-channel-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding: 20px; border: 1px solid var(--ah-line); border-radius: 12px; background: var(--ah-surface); }
+.ah-channel-logo { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--ah-surface-3); color: var(--ah-accent); font-size: 20px; font-weight: 700; }
+.ah-logo-lg { width: 64px; height: 64px; border-radius: 16px; font-size: 24px; }
+.ah-channel-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ah-channel-name { font-size: 16px; overflow-wrap: anywhere; }
+.ah-channel-meta { margin: 6px 0 16px; color: var(--ah-text-3); font-size: 12px; }
+.ah-channel-actions, .ah-idea-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ROUND 45 — compact one-click Autopilot stage progress. Native theme tokens
+   only, no shadows; reused on saved-channel cards, Analyze and detail views. */
+.ah-stage-box { margin-top: 12px; }
+.ah-stage-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ah-stage {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  min-height: 28px; padding: 5px 9px; border: 1px solid var(--ah-line);
+  border-radius: 8px; background: var(--ah-surface-2); color: var(--ah-text-2); font-size: 12px;
+}
+.ah-stage svg { width: 14px; height: 14px; flex: none; stroke-width: 2; }
+.ah-stage-label { font-weight: 600; color: var(--ah-text); }
+.ah-stage-detail { flex: 1 1 100%; color: var(--ah-text-3); font-size: 11px; line-height: 1.35; }
+.ah-stage[data-status="complete"] svg { color: var(--ah-good); }
+.ah-stage[data-status="failed"] svg { color: var(--ah-danger); }
+.ah-stage[data-status="failed"] .ah-stage-label { color: var(--ah-danger); }
+.ah-stage[data-status="running"] svg { color: var(--ah-accent); animation: ah-spin 1.2s linear infinite; }
+.ah-stage[data-status="skipped"] svg { color: var(--ah-text-3); }
+.ah-stage-progress { margin-top: 8px; }
+.ah-btn.is-busy { opacity: 0.65; cursor: progress; }
+.ah-autopilot-card .ah-stage-list { margin-top: 4px; }
+
+.ah-empty { display: grid; justify-items: center; gap: 8px; padding: 64px 24px; border: 1px dashed var(--ah-line); border-radius: 12px; text-align: center; }
+.ah-empty svg { width: 32px; height: 32px; color: var(--ah-text-3); }
+.ah-empty h3 { font-size: 20px; }
+.ah-empty p { margin: 0 0 8px; color: var(--ah-text-2); }
+.ah-empty-small { padding: 24px; color: var(--ah-text-2); font-size: 14px; }
+
+/* Detail */
+/* Back affordance stays reachable while the long detail view scrolls. The
+   trailing chip states the active workspace context without introducing a
+   second palette or a new attribute. */
+#ap2-root .ah-detail-back {
+  position: sticky; top: 0; z-index: 4;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 16px; padding: 8px 0; background: var(--ah-bg);
+}
+#ap2-root .ah-detail-back::after {
+}
+@media (max-width: 560px) {
+  #ap2-root .ah-detail-back { flex-wrap: wrap; }
+  #ap2-root .ah-detail-back::after { font-size: 11px; }
+}
+.ah-section-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ah-card { padding: 20px; border: 1px solid var(--ah-line); border-radius: 12px; background: var(--ah-surface); }
+.ah-card + .ah-card, .ah-detail > .ah-card, .ah-detail > .ah-gallery { margin-top: 16px; }
+.ah-identity h3 { margin-top: 12px; font-size: 20px; }
+.ah-identity p { color: var(--ah-text-2); font-size: 14px; }
+.ah-inspector { display: grid; gap: 8px; }
+.ah-inspector-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--ah-line); font-size: 13px; }
+.ah-inspector-row:last-child { border-bottom: 0; }
+.ah-inspector-row span { color: var(--ah-text-3); }
+.ah-inspector-row strong { text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+.ah-workspace-grid, .ah-source-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ah-btn-workspace, .ah-btn-source { justify-content: flex-start; min-height: 44px; }
+.ah-btn-source { text-align: left; }
+.ah-idea-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.ah-idea-card { padding: 16px; border: 1px solid var(--ah-line); border-radius: 8px; background: var(--ah-surface-2); }
+.ah-idea-top { display: flex; gap: 8px; margin-bottom: 12px; }
+.ah-idea-card h4 { font-size: 15px; line-height: 1.35; }
+.ah-idea-card p { min-height: 42px; margin: 8px 0 16px; color: var(--ah-text-3); font-size: 13px; }
+
+/* Template gallery */
+.ah-template-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 4px; margin-bottom: 16px; }
+.ah-template-tab {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px; flex: none;
+  border: 1px solid var(--ah-line); border-radius: 8px; background: var(--ah-surface-2); color: var(--ah-text-2);
+  font: inherit; font-size: 13px; cursor: pointer;
+}
+.ah-template-tab small { color: var(--ah-text-3); font-size: 11px; }
+.ah-template-tab.active { border-color: color-mix(in srgb, var(--ah-accent) 40%, transparent); color: var(--ah-accent); }
+.ah-gallery-search { max-width: 420px; margin-bottom: 16px; }
+.ah-template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.ah-template-card { position: relative; display: grid; gap: 6px; padding: 12px; text-align: left; border: 1px solid var(--ah-line); border-radius: 8px; background: var(--ah-surface-2); color: var(--ah-text); font: inherit; cursor: pointer; }
+.ah-template-card:hover { border-color: color-mix(in srgb, var(--ah-accent) 32%, transparent); }
+.ah-template-card.picked { border-color: var(--ah-accent); background: color-mix(in srgb, var(--ah-accent) 7%, var(--ah-surface-2)); }
+.ah-template-card strong { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.ah-template-card small { color: var(--ah-text-3); font-size: 12px; }
+.ah-template-preview { display: grid; place-items: center; height: 72px; border-radius: 6px; background: var(--ah-surface-3); color: var(--ah-text-2); }
+.ah-template-preview > span { width: 40px; height: 26px; display: grid; place-items: center; border: 1px solid var(--ah-line); border-radius: 4px; font-size: 12px; font-weight: 700; }
+.ah-template-preview svg { width: 20px; height: 20px; stroke-width: 1.75; }
+.ah-preview-shot_layouts > span { width: 72%; height: 44px; }
+.ah-preview-film_looks > span { width: 52px; height: 44px; background: color-mix(in srgb, var(--ah-accent) 10%, transparent); }
+.ah-preview-camera_motion > span { transform: rotate(-4deg); }
+.ah-preview-titles > span { width: 80%; }
+.ah-template-check { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 99px; background: var(--ah-accent); color: #0A0C08; }
+.ah-template-check svg { width: 12px; height: 12px; stroke-width: 3; }
+.ah-count { margin: 0; color: var(--ah-text-2); font-size: 14px; }
+.ah-count strong { color: var(--ah-accent); font-weight: 700; }
+
+/* Presenter avatar card — three visibly distinct states. */
+.ah-avatar-card { position: relative; }
+.ah-avatar-card[data-avatar-state="none"] { border-style: dashed; }
+.ah-avatar-card[data-avatar-state="off"] { background: color-mix(in srgb, var(--ah-surface-3) 45%, var(--ah-surface)); }
+.ah-avatar-card[data-avatar-state="on"] { border-color: color-mix(in srgb, var(--ah-accent) 32%, transparent); }
+.ah-avatar-body { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; }
+.ah-avatar-media {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-3); color: var(--ah-text-3);
+}
+.ah-avatar-media svg { width: 22px; height: 22px; stroke-width: 1.75; }
+.ah-avatar-card[data-avatar-state="on"] .ah-avatar-media {
+  color: var(--ah-accent); border-color: color-mix(in srgb, var(--ah-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--ah-accent) 10%, var(--ah-surface-3));
+}
+.ah-avatar-info { display: grid; gap: 2px; min-width: 0; }
+.ah-avatar-info strong { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.ah-avatar-info small { color: var(--ah-text-3); font-size: 12px; }
+.ah-avatar-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ah-avatar-progress { margin-top: 12px; }
+
+/* Analytics */
+/* The global app header is sticky at 60px across all widths. Analytics owns
+   its own view padding, so every viewport must clear the header before the
+   title, not just the wide two-column layout. */
+#view-analytics { padding: 72px 24px 24px; color: var(--ah-text); }
+.an-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--ah-line); border-radius: 8px; background: var(--ah-surface-2); color: var(--ah-text); font: inherit; font-size: 14px; cursor: pointer; }
+.an-btn:hover { background: var(--ah-surface-3); border-color: color-mix(in srgb, var(--ah-accent) 32%, transparent); }
+.an-btn:active { transform: translateY(1px); }
+.an-btn-primary { background: var(--ah-accent); color: #0A0C08; border-color: var(--ah-accent); font-weight: 700; }
+.an-btn-primary:hover { background: color-mix(in srgb, var(--ah-accent) 88%, #fff); border-color: var(--ah-accent); }
+.an-btn:disabled, .an-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.an-btn:disabled:hover, .an-btn[aria-disabled="true"]:hover { background: var(--ah-surface-2); border-color: var(--ah-line); }
+.an-table-wrap:focus-visible { outline: 2px solid var(--ah-accent); outline-offset: 2px; }
+.an-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.an-subhead h3 { font-size: 16px; }
+.an-subhead span { color: var(--ah-text-3); font-size: 12px; }
+.an-error { padding: 24px; border: 1px solid color-mix(in srgb, var(--ah-danger) 45%, transparent); border-radius: 12px; background: var(--ah-surface); }
+.an-error h3 { margin: 0 0 8px; font-size: 18px; color: var(--ah-danger); }
+.an-error p { margin: 0 0 16px; color: var(--ah-text-2); overflow-wrap: anywhere; }
+.an-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.an-stat { padding: 16px; border: 1px solid var(--ah-line); border-radius: 12px; background: var(--ah-surface); }
+.an-stat-top { display: flex; align-items: center; gap: 8px; color: var(--ah-text-2); font-size: 13px; }
+.an-stat-top svg { width: 16px; height: 16px; stroke-width: 1.75; }
+.an-stat strong { display: block; margin-top: 12px; font-size: 28px; line-height: 1; font-weight: 600; }
+.an-stat small { display: block; margin-top: 8px; color: var(--ah-text-3); font-size: 12px; }
+.an-good strong { color: var(--ah-good); }
+.an-wait strong { color: var(--ah-warn); }
+.an-bad strong { color: var(--ah-danger); }
+.an-card { margin-top: 16px; padding: 20px; border: 1px solid var(--ah-line); border-radius: 12px; background: var(--ah-surface); min-width: 0; }
+.an-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.an-grid .an-card { margin-top: 16px; }
+.an-table-wrap { overflow-x: auto; }
+.an-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.an-table th { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--ah-line); color: var(--ah-text-3); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.an-table td { padding: 10px 12px; border-bottom: 1px solid var(--ah-line); vertical-align: top; overflow-wrap: anywhere; }
+.an-table tr:last-child td { border-bottom: 0; }
+.an-empty-cell { color: var(--ah-text-3); text-align: center; padding: 24px 12px !important; }
+.an-loading { display: flex; align-items: center; gap: 10px; padding: 40px; color: var(--ah-text-2); }
+.an-loading svg { width: 18px; height: 18px; animation: ah-spin 1.2s linear infinite; }
+
+/* ROUND 56 — Niche-Copier-style Analyze / Saved channels: live preview card,
+   saved-card logo <img>, icon-only ghost button, status chip tones, and the
+   inline detail sections that replace tab jumps. Native tokens only. */
+#ap2-channel-preview.ah-preview {
+  display: none; align-items: center; gap: 12px; min-width: 0; max-width: 100%;
+  margin-top: 12px; padding: 12px; border: 1px solid var(--ah-line); border-radius: 12px; background: var(--ah-surface);
+}
+/* Hidden by default (no status / data-status="hidden"); any live status shows it. */
+#ap2-channel-preview.ah-preview.is-on,
+#ap2-channel-preview.ah-preview[data-status="loading"],
+#ap2-channel-preview.ah-preview[data-status="ok"],
+#ap2-channel-preview.ah-preview[data-status="error"] { display: flex; }
+.ah-preview-avatar {
+  width: 48px; height: 48px; flex: 0 0 48px; border-radius: 50%; object-fit: cover; background: var(--ah-surface-3);
+}
+.ah-preview-main { display: grid; gap: 2px; min-width: 0; }
+.ah-preview-main b { min-width: 0; overflow: hidden; color: var(--ah-text); font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.ah-preview-main small { color: var(--ah-text-3); font-size: 12px; overflow-wrap: anywhere; }
+.ah-preview-note { color: var(--ah-text-2); font-size: 13px; }
+.ah-preview-spinner {
+  display: none; width: 14px; height: 14px; flex: none; margin-right: 6px; vertical-align: -2px;
+  border: 2px solid color-mix(in srgb, var(--ah-accent) 25%, transparent); border-top-color: var(--ah-accent); border-radius: 50%;
+  animation: ah-spin 800ms linear infinite;
+}
+#ap2-channel-preview.ah-preview[data-status="loading"] .ah-preview-spinner { display: inline-block; }
+#ap2-channel-preview.ah-preview[data-status="error"] { border-color: color-mix(in srgb, var(--ah-danger) 38%, transparent); }
+#ap2-channel-preview.ah-preview[data-status="error"] .ah-preview-note { color: var(--ah-danger); }
+
+/* Saved cards: real thumbnail fills the logo tile, hover lime border like .niche-card. */
+.ah-channel-logo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.ah-channel-card { transition: border-color 200ms ease; }
+.ah-channel-card:hover { border-color: color-mix(in srgb, var(--ah-accent) 35%, transparent); }
+.ah-channel-meta small { color: var(--ah-text-3); font-size: 12px; }
+/* Icon-only ghost action (Delete). #ap2-root outranks the v2 `button { color: inherit }` reset. */
+#ap2-root .ah-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 8px;
+  background: transparent; border: 1px solid transparent; color: var(--ah-text-2); cursor: pointer;
+}
+#ap2-root .ah-icon-btn svg { width: 16px; height: 16px; }
+#ap2-root .ah-icon-btn:hover { color: var(--ah-text); border-color: var(--ah-line); background: var(--ah-surface-3); }
+.ah-chip-status.is-warn { color: var(--ah-warn); border-color: color-mix(in srgb, var(--ah-warn) 38%, transparent); }
+.ah-chip-status.is-error { color: var(--ah-danger); border-color: color-mix(in srgb, var(--ah-danger) 38%, transparent); }
+
+/* Detail: page head with avatar, then one collapsible-looking .ah-sec card per phase. */
+.ah-detail .ah-page-head { align-items: center; flex-wrap: wrap; }
+.ah-page-avatar {
+  width: 56px; height: 56px; flex: 0 0 56px; display: grid; place-items: center; overflow: hidden;
+  border-radius: 50%; background: var(--ah-surface-3); color: var(--ah-accent); font-size: 22px; font-weight: 700;
+}
+.ah-page-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.ah-sec {
+  min-width: 0; margin: 0 0 16px; padding: 16px;
+  border: 1px solid var(--ah-line); border-radius: 12px; background: var(--ah-surface);
+}
+.ah-detail > .ah-sec { margin-top: 0; }
+.ah-detail > .ah-sec:last-child { margin-bottom: 0; }
+.ah-sec > .ah-subhead { justify-content: flex-start; margin-bottom: 12px; }
+.ah-sec > .ah-subhead > .ah-btn,
+.ah-sec > .ah-subhead > .ah-icon-btn,
+.ah-sec > .ah-subhead > .ah-actions { margin-left: auto; }
+.ah-brief { margin: 0; color: var(--ah-text-2); font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.ah-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.ah-chips > .ah-chip { min-height: 26px; padding: 3px 10px; font-size: 13px; }
+.ah-kv { display: grid; gap: 2px; margin: 12px 0 0; }
+.ah-kv span { color: var(--ah-text-3); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ah-kv p { margin: 0; color: var(--ah-text); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.ah-kv p + span { margin-top: 8px; }
+.ah-video-table { display: grid; gap: 8px; min-width: 0; margin: 12px 0 0; }
+.ah-video-row {
+  display: grid; grid-template-columns: 32px 96px minmax(0, 1fr) 110px; gap: 12px; align-items: center; min-width: 0;
+  padding: 8px; border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-2);
+}
+.ah-video-row > :first-child { color: var(--ah-text-3); font-size: 14px; font-weight: 700; text-align: center; }
+.ah-video-thumb { display: block; width: 96px; height: 54px; border-radius: 6px; object-fit: cover; background: var(--ah-surface-3); }
+.ah-video-row a { color: inherit; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+.ah-video-row a:hover { text-decoration: underline; }
+.ah-video-row > :last-child { color: var(--ah-text-3); font-size: 12px; text-align: right; white-space: nowrap; }
+.ah-transcript-item { min-width: 0; padding: 12px; border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-2); }
+.ah-transcript-item + .ah-transcript-item { margin-top: 8px; }
+.ah-transcript-item > :first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ah-transcript-text, .ah-script-sample {
+  margin: 0; color: var(--ah-text-2); font-size: 14px; line-height: 1.6;
+  max-height: 7.5em; overflow: hidden; overflow-wrap: anywhere;
+}
+.ah-transcript-text.is-open, .ah-script-sample.is-open { max-height: none; }
+.ah-template-text {
+  margin: 0; padding-left: 10px; border-left: 2px solid color-mix(in srgb, var(--ah-accent) 55%, transparent);
+  color: var(--ah-text); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.ah-prewrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ah-angle-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; min-width: 0;
+  padding: 8px 0; border-bottom: 1px solid var(--ah-line); font-size: 14px;
+}
+.ah-angle-row:last-child { border-bottom: 0; }
+.ah-stage[data-status="pending"] svg { color: var(--ah-text-3); }
+.ah-stage[data-status="pending"] .ah-stage-label { color: var(--ah-text-2); }
+.ah-empty-inline {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 14px;
+  border: 1px dashed var(--ah-line); border-radius: 10px; color: var(--ah-text-2); font-size: 14px;
+}
+@media (max-width: 600px) {
+  .ah-video-row { grid-template-columns: 96px minmax(0, 1fr); }
+  .ah-video-row > :first-child { grid-column: 1 / -1; text-align: left; }
+  .ah-video-row > :nth-child(3), .ah-video-row > :nth-child(4) { grid-column: 2; }
+  .ah-video-row > :last-child { text-align: left; }
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .ah-section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ah-advanced-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .ah-input-row { flex-direction: column; }
+  .ah-steps { grid-template-columns: 1fr; }
+  .ah-section-grid, .an-grid { grid-template-columns: 1fr; }
+  .ah-page-head, .an-head { flex-direction: column; gap: 12px; }
+}
+@media (max-width: 560px) {
+  #ap2-root { padding: 12px; }
+  #view-analytics { padding: 72px 12px 12px; }
+  .ah-hero { grid-template-columns: 1fr; padding: 20px; }
+  .ah-advanced-grid { grid-template-columns: 1fr; }
+  .ah-visual-grid { grid-template-columns: 1fr; }
+  .ah-channel-grid, .ah-idea-grid, .ah-template-grid { grid-template-columns: 1fr; }
+  .ah-btn, .an-btn { min-height: 44px; }
+  .ah-btn-sm { min-height: 44px; }
+  .ah-avatar-actions .ah-btn { flex: 1 1 auto; }
+  #ap2-root .ah-icon-btn { width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+  .ah-tab { flex: 1 1 auto; text-align: center; padding: 10px 8px; }
+  .an-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .an-stat strong { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-btn, .an-btn, .ah-progress svg, .an-loading svg,
+  .ah-preview-spinner, .ah-stage[data-status="running"] svg,
+  .ah-channel-card, .ah-video-row a { transition: none !important; animation: none !important; }
+}
+
+/* ROUND 56 — detail head + small fill-ins for the inline phase sections. */
+.ah-page-head-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.ah-page-head-main > div { min-width: 0; }
+.ah-video-thumb-ph { display: block; width: 96px; height: 54px; border-radius: 6px; background: var(--ah-surface-3); }
+.ah-angle-list { margin: 12px 0 0; }
+.ah-transcript-head { min-width: 0; }
+.ah-transcript-head strong { font-size: 14px; overflow-wrap: anywhere; }
+.ah-transcript-meta { display: block; margin: -2px 0 8px; color: var(--ah-text-3); font-size: 12px; }
+.ah-preview-avatar-ph { display: inline-flex; align-items: center; justify-content: center; background: var(--ah-surface-3); color: var(--ah-text-3); }
+.ah-preview-avatar-ph svg { width: 22px; height: 22px; }
+@media (max-width: 600px) {
+  .ah-page-head-main { align-items: flex-start; }
+}
+
+/* ROUND 56b — logos/avatars keep a visible fallback behind a remote image, so
+   a failed or slow thumbnail never renders as an empty circle. */
+.ah-preview-avatar { position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex: 0 0 auto; }
+.ah-preview-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ah-preview-fallback { display: inline-flex; align-items: center; justify-content: center; color: var(--ah-text-3); }
+.ah-preview-fallback svg { width: 22px; height: 22px; }
+.ah-channel-logo { position: relative; overflow: hidden; }
+.ah-channel-logo .ah-logo-fallback { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.ah-channel-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ah-page-avatar { position: relative; overflow: hidden; }
+.ah-page-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* =====================================================================
+   ROUND 56c — Niche-Copier surfaces: analyze card, saved rows, phases.
+   Reference: the tool this screen mirrors (lime accent, one centred column,
+   bordered cards, label above the input, wide primary button).
+   ===================================================================== */
+.ah-nc { display: grid; gap: 12px; }
+.ah-nc-card {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: #0b0d0a;
+}
+.ah-nc-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #8d938a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.ah-nc-row { display: flex; gap: 10px; align-items: stretch; }
+.ah-nc-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: #080908;
+  color: #eef1ea;
+  font-size: 14px;
+}
+.ah-nc-input:focus { outline: none; border-color: rgba(190, 255, 0, 0.55); box-shadow: 0 0 0 3px rgba(190, 255, 0, 0.1); }
+.ah-nc-input::placeholder { color: #6c7168; }
+.ah-nc-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #c8ff2e, #a8e300);
+  color: #10130a;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: 0 0 24px rgba(190, 255, 0, 0.18);
+  cursor: pointer;
+}
+.ah-nc-cta:hover { filter: brightness(1.05); }
+.ah-nc-cta:disabled { opacity: 0.6; cursor: default; }
+.ah-nc-cta svg { width: 17px; height: 17px; }
+.ah-nc-hint { margin: 10px 0 0; color: #7f857c; font-size: 12px; line-height: 1.5; }
+.ah-nc-progress:empty { display: none; }
+
+/* Saved channels: one row per channel, like the reference list. */
+.ah-channel-list { display: grid; gap: 10px; }
+.ah-channel-list .ah-channel-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: #0b0d0a;
+}
+.ah-channel-list .ah-channel-card:hover { border-color: rgba(190, 255, 0, 0.35); }
+.ah-channel-list .ah-channel-logo { width: 56px; height: 56px; border-radius: 12px; font-size: 20px; }
+.ah-channel-list .ah-channel-body { min-width: 0; }
+.ah-channel-list .ah-channel-heading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ah-channel-list .ah-channel-name { margin: 0; font-size: 16px; font-weight: 650; color: #f0f2ec; }
+.ah-channel-list .ah-channel-meta { margin: 4px 0 0; color: #868c82; font-size: 12.5px; }
+.ah-channel-list .ah-channel-actions { display: flex; align-items: center; gap: 8px; }
+.ah-channel-list .ah-channel-card .ar-tracker { grid-column: 1 / -1; margin-top: 4px; }
+
+/* Phase extras */
+.ah-picked-angle {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(190, 255, 0, 0.28);
+  border-radius: 12px;
+  background: rgba(190, 255, 0, 0.05);
+}
+.ah-picked-angle strong { color: #d9ff7a; font-size: 15px; }
+.ah-angle-row.is-picked { border-color: rgba(190, 255, 0, 0.4); background: rgba(190, 255, 0, 0.04); }
+.ah-sec-jobs .ah-video-row,
+.ah-sec-history .ah-video-row,
+.ah-sec-daily .ah-video-row,
+.ah-sec-niche .ah-video-row { align-items: center; }
+
+@media (max-width: 760px) {
+  .ah-nc-row { flex-direction: column; }
+  .ah-nc-cta { width: 100%; }
+  .ah-channel-list .ah-channel-card { grid-template-columns: 48px minmax(0, 1fr); }
+  .ah-channel-list .ah-channel-logo { width: 48px; height: 48px; }
+  .ah-channel-list .ah-channel-actions { grid-column: 1 / -1; }
+}
+
+/* ROUND 56c fixes after screenshot review */
+.ah-angle-row { grid-template-columns: 28px minmax(0, 1fr) auto; align-items: baseline; }
+.ah-angle-row > strong { font-size: 14px; }
+.ah-angle-row > small { color: var(--ah-text-3); font-size: 12px; text-align: right; }
+.ah-saved-head { margin: 14px 0 12px; }
+.ah-channel-list .ah-channel-actions .ah-icon-btn { margin-left: 4px; }
+.ah-detail-back { margin-bottom: 6px; }
+
+/* ROUND 56c — action row polish */
+.ah-nc-cta:disabled { opacity: 0.85; color: #10130a; }
+.ah-channel-list .ah-channel-card { grid-template-columns: 56px minmax(0, 1fr) auto; }
+.ah-channel-list .ah-channel-actions { flex: 0 0 auto; flex-wrap: nowrap; }
+.ah-channel-list .ah-channel-actions .ah-icon-btn { width: 34px; padding: 0; justify-content: center; }
+.ah-channel-list .ah-channel-actions .ah-icon-btn span:empty { display: none; }
+.ah-channel-list .ah-channel-actions .ah-icon-btn svg { margin: 0; }
+
+/* ROUND 56c — tablet: angle meta stacks under the name instead of squeezing */
+@media (max-width: 900px) {
+  .ah-angle-row { grid-template-columns: 24px minmax(0, 1fr); row-gap: 2px; }
+  .ah-angle-row > small { grid-column: 2; text-align: left; }
+}
+
+/* ROUND 56c — long insight chips must wrap instead of clipping at 768/375 */
+.ah-chips { max-width: 100%; }
+.ah-chips > .ah-chip {
+  max-width: 100%;
+  height: auto;
+  min-height: 26px;
+  padding: 4px 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+/* Transcript Intelligence workspace — reference a-b-v4 tab 2 parity.
+   Every rule is scoped to .ah-ti-* so no other stage can be affected. */
+.ah-sec-transcripts { min-width: 0; }
+.ah-sec-transcripts .ah-ti-lead {
+  margin: 6px 0 12px; color: var(--ah-text-3); font-size: 12px; line-height: 1.5;
+}
+.ah-ti-kpis {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px; margin-bottom: 12px;
+}
+.ah-ti-kpi {
+  min-width: 0; padding: 10px 12px; border: 1px solid var(--ah-line);
+  border-radius: 10px; background: var(--ah-surface-2);
+}
+.ah-ti-kpi small { display: block; color: var(--ah-text-3); font-size: 11px; line-height: 1.3; }
+.ah-ti-kpi strong { display: block; margin-top: 4px; color: var(--ah-text); font-size: 18px; }
+.ah-ti-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-bottom: 10px; min-width: 0;
+}
+.ah-ti-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.ah-ti-chip { cursor: pointer; }
+.ah-ti-chip.is-active {
+  color: #10130a; background: var(--ah-accent); border-color: var(--ah-accent);
+}
+.ah-ti-select, .ah-ti-search {
+  min-width: 0; max-width: 100%; height: 36px; padding: 0 10px;
+  border: 1px solid var(--ah-line); border-radius: 8px;
+  background: var(--ah-surface-2); color: var(--ah-text); font-size: 13px;
+}
+.ah-ti-search { flex: 1 1 260px; }
+.ah-ti-actions { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.ah-ti-top-actions { margin: 0 0 12px; }
+.ah-ti-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ah-sec-transcripts .ah-transcript-item { min-width: 0; margin: 0; }
+.ah-ti-card-head { align-items: flex-start; }
+.ah-ti-card-head strong { min-width: 0; overflow-wrap: anywhere; }
+.ah-ti-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.ah-ti-badge {
+  display: inline-block; max-width: 100%; padding: 3px 8px;
+  border: 1px solid var(--ah-line); border-radius: 999px;
+  color: var(--ah-text-2); background: var(--ah-surface-3);
+  font-size: 11px; line-height: 1.4; overflow-wrap: anywhere;
+}
+.ah-ti-badge-source { color: var(--ah-text-3); }
+.ah-ti-badge-good { color: var(--ah-good); border-color: color-mix(in srgb, var(--ah-good) 40%, transparent); }
+.ah-ti-badge-warn { color: var(--ah-warn); border-color: color-mix(in srgb, var(--ah-warn) 40%, transparent); }
+.ah-sec-transcripts .ah-transcript-text.ah-ti-preview { max-height: 92px; }
+.ah-ti-details { margin: 8px 0; }
+.ah-ti-details > summary { cursor: pointer; width: fit-content; }
+.ah-ti-full {
+  max-height: 320px; overflow: auto; margin-top: 8px; padding: 10px;
+  border-radius: 8px; background: var(--ah-surface-3); color: var(--ah-text-2);
+  font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.ah-ti-full mark, .ah-ti-preview mark {
+  background: color-mix(in srgb, var(--ah-accent) 35%, transparent);
+  color: var(--ah-text); border-radius: 3px; padding: 0 2px;
+}
+.ah-ti-panel {
+  margin-top: 12px; padding: 12px; border: 1px solid var(--ah-line);
+  border-radius: 10px; background: var(--ah-surface-2);
+}
+.ah-ti-panel-title { margin: 0 0 4px; font-size: 14px; color: var(--ah-text); }
+.ah-ti-hook { padding: 8px 0; border-top: 1px solid var(--ah-line); min-width: 0; }
+.ah-ti-hook:first-of-type { border-top: 0; }
+.ah-ti-hook strong { display: block; font-size: 12px; overflow-wrap: anywhere; }
+.ah-ti-hook p { margin: 4px 0; color: var(--ah-text-2); font-size: 12px; line-height: 1.5; }
+.ah-ti-spark { display: inline-block; max-width: 100%; }
+.ah-ti-compare-grid { min-width: 0; }
+.ah-ti-compare-stats { display: flex; flex-wrap: wrap; gap: 12px; }
+.ah-ti-compare-stats span { color: var(--ah-text-3); font-size: 12px; }
+.ah-ti-compare-stats strong { color: var(--ah-text); margin-left: 4px; }
+.ah-ti-note { margin: 8px 0 0; font-size: 12px; line-height: 1.5; }
+.ah-ti-note.is-warn { color: var(--ah-warn); }
+.ah-ti-note.is-good { color: var(--ah-good); }
+
+@media (max-width: 1100px) {
+  .ah-ti-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ah-ti-list { grid-template-columns: minmax(0, 1fr); }
+  .ah-ti-search { flex-basis: 100%; }
+}
+@media (max-width: 560px) {
+  .ah-ti-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ah-ti-select, .ah-ti-search { width: 100%; }
+  .ah-ti-actions .ah-btn { flex: 1 1 auto; }
+}
+
+/* ROUND 59 — reference-parity Research phase. Scoped to .ahr-* only. */
+.ahr-actions, .ahr-row-actions, .ahr-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ahr-actions { margin-top: 10px; }
+.ahr-row-actions .ah-btn { min-height: 24px; padding: 2px 8px; font-size: 12px; }
+.ahr-row-actions .ah-btn.is-active { border-color: var(--ah-accent); color: var(--ah-accent); }
+.ahr-source { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; overflow-wrap: anywhere; }
+.ahr-source-label { color: var(--ah-text-3); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.ahr-source a { color: var(--ah-accent); overflow-wrap: anywhere; }
+.ahr-metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.ahr-metric { min-width: 0; padding: 10px; border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-2); }
+.ahr-metric small { display: block; color: var(--ah-text-3); font-size: 11px; line-height: 1.3; }
+.ahr-metric strong { display: block; margin-top: 4px; color: var(--ah-text); font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.ahr-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.ahr-card { min-width: 0; margin-top: 12px; padding: 14px; border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-2); }
+.ahr-card h4, .ahr-subhead strong { margin: 0 0 8px; color: var(--ah-text); font-size: 14px; }
+.ahr-subhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.ahr-state { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-2); }
+.ahr-state strong { color: var(--ah-text); }
+.ahr-state span { color: var(--ah-text-2); font-size: 13px; }
+.ahr-state-error { border-color: color-mix(in srgb, var(--ah-danger) 50%, transparent); }
+.ahr-state-error strong { color: var(--ah-danger); }
+.ahr-table-scroll { max-height: 360px; overflow: auto; margin-top: 8px; }
+.ahr-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ahr-table th, .ahr-table td { padding: 7px 8px; border-bottom: 1px solid var(--ah-line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.ahr-table th { position: sticky; top: 0; z-index: 1; color: var(--ah-text-3); background: var(--ah-surface-2); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.ahr-table a { color: var(--ah-accent); }
+.ahr-note { margin: 6px 0; color: var(--ah-text-3); font-size: 12px; line-height: 1.5; }
+.ahr-kv { display: grid; gap: 6px; margin-top: 8px; }
+.ahr-kv > div { min-width: 0; }
+.ahr-kv span { display: block; color: var(--ah-text-3); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.ahr-kv strong { color: var(--ah-text); font-size: 13px; overflow-wrap: anywhere; }
+.ahr-kv-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ahr-warning { margin: 10px 0 0; color: var(--ah-warn); font-size: 12px; line-height: 1.5; }
+.ahr-brief { margin: 0; color: var(--ah-text-2); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.ahr-fold { margin-top: 10px; border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-2); }
+.ahr-fold-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; cursor: pointer; color: var(--ah-text); font-size: 13px; font-weight: 600; }
+.ahr-fold-body { padding: 0 12px 12px; }
+.ahr-evidence-list { display: grid; gap: 6px; margin-top: 8px; }
+.ahr-evidence { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 7px 9px; border-radius: 8px; background: var(--ah-surface-3); font-size: 12px; }
+.ahr-evidence strong { color: var(--ah-text); overflow-wrap: anywhere; }
+.ahr-evidence span { color: var(--ah-text-2); }
+.ahr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ahr-cockpit { display: grid; gap: 6px; min-width: 0; }
+.ahr-mode { cursor: pointer; }
+.ahr-mode.is-active { border-color: var(--ah-accent); color: var(--ah-accent); }
+.ahr-heat { max-width: 100%; margin-top: 10px; overflow-x: auto; }
+.ahr-heat svg { display: block; max-width: 100%; height: auto; }
+.ahr-decision { padding: 12px; border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-3); }
+.ahr-decision small { color: var(--ah-text-3); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.ahr-decision strong { display: block; margin-top: 4px; color: var(--ah-accent); font-size: 15px; }
+.ahr-decision p { margin: 6px 0; color: var(--ah-text-2); font-size: 12px; line-height: 1.55; }
+.ahr-drawer { margin-top: 12px; padding: 12px; border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-3); }
+.ahr-select { min-height: 28px; padding: 3px 8px; border: 1px solid var(--ah-line); border-radius: 6px; color: var(--ah-text); background: var(--ah-surface-3); font-size: 12px; }
+.ahr-collections { display: grid; gap: 8px; }
+
+@media (max-width: 1100px) {
+  .ahr-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ahr-kv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .ahr-grid2 { grid-template-columns: minmax(0, 1fr); }
+  .ahr-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ahr-table-scroll { max-height: 300px; }
+}
+
+/* ROUND 59 — Idea Studio inside the saved-channel Video ideas stage.
+   Scoped to .ah-sec-ideas so research/transcript stages are untouched. */
+#ap2-root .ah-sec-ideas .ar-content-ideas { display: grid; gap: 10px; min-width: 0; }
+#ap2-root .ah-sec-ideas .ar-idea-body {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px; align-items: start; min-width: 0;
+}
+#ap2-root .ah-sec-ideas .ar-idea-detail { min-width: 0; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-ideas .ar-idea-title { width: 100%; max-width: 100%; }
+#ap2-root .ah-sec-ideas .ar-idea-actions,
+#ap2-root .ah-sec-ideas .ar-badges,
+#ap2-root .ah-sec-ideas .ar-toolbar,
+#ap2-root .ah-sec-ideas .ar-patterns,
+#ap2-root .ah-sec-ideas .ar-stock-row { flex-wrap: wrap; min-width: 0; }
+#ap2-root .ah-sec-ideas .ar-idea-list { min-width: 0; }
+#ap2-root .ah-sec-ideas .ar-radar { flex: none; }
+@media (max-width: 560px) {
+  #ap2-root .ah-sec-ideas .ar-idea-body { grid-template-columns: minmax(0, 1fr); }
+  #ap2-root .ah-sec-ideas .ar-radar { width: 64px; height: 64px; }
+}
+
+/* ROUND 59 — Metadata Command Center inside the saved-channel Metadata stage.
+   control-room.css styles these .ar-* classes only under #ap2-root.ar-control-room,
+   so they have no layout in the home view. Scope every rule to .ah-sec-metadata
+   to leave research/transcript/idea stages untouched. Native --ah-* tokens only. */
+#ap2-root .ah-sec-metadata .ar-content-metadata { display: grid; gap: 12px; min-width: 0; }
+#ap2-root .ah-sec-metadata .ar-view-head { max-width: 100%; min-width: 0; }
+#ap2-root .ah-sec-metadata .ar-view-title { min-width: 0; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-metadata .ar-view-lede { max-width: none; }
+/* autopilot-v2.css caps .ux-input-wide and its .ux-field at 320px; the command
+   center needs the full panel column, so lift that cap inside this stage. */
+#ap2-root .ah-sec-metadata .ux-input-wide,
+#ap2-root .ah-sec-metadata .ux-field:has(.ux-input-wide) { width: 100%; max-width: none; }
+#ap2-root .ah-sec-metadata .ux-input-wide { min-width: 0; }
+#ap2-root .ah-sec-metadata .ar-field { min-width: 0; }
+#ap2-root .ah-sec-metadata .ar-field > .ux-input-wide,
+#ap2-root .ah-sec-metadata .ar-field > .ux-textarea,
+#ap2-root .ah-sec-metadata .ar-field > .ux-input { width: 100%; min-width: 0; max-width: none; }
+/* The shared .ux-prompt is a display:flex box; a textarea needs block layout
+   to scroll and wrap its text normally. */
+#ap2-root .ah-sec-metadata .ar-prompt {
+  display: block; width: 100%; min-width: 0; max-width: none;
+  min-height: 160px; padding: 10px 12px; resize: vertical;
+}
+/* Grids: minmax(0, 1fr) keeps long values from blowing out a narrow track. */
+#ap2-root .ah-sec-metadata .ar-grid-2,
+#ap2-root .ah-sec-metadata .ar-result-fields {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0;
+}
+#ap2-root .ah-sec-metadata .ar-metric-rail { max-width: 100%; }
+#ap2-root .ah-sec-metadata .ar-metric { min-width: 0; }
+#ap2-root .ah-sec-metadata .ar-metric-value { overflow-wrap: anywhere; }
+/* Toolbars, action rows and validation chips wrap instead of overflowing. */
+#ap2-root .ah-sec-metadata .ar-toolbar,
+#ap2-root .ah-sec-metadata .ar-validation,
+#ap2-root .ah-sec-metadata .ar-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; max-width: 100%; }
+#ap2-root .ah-sec-metadata .ar-toolbar { margin: 4px 0; }
+#ap2-root .ah-sec-metadata .ar-validation { margin-top: 8px; }
+#ap2-root .ah-sec-metadata .ar-chip,
+#ap2-root .ah-sec-metadata .ux-chip { max-width: 100%; height: auto; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+/* Panels: heading, sub text and advanced fields stay inside the column. */
+#ap2-root .ah-sec-metadata .ar-panel { min-width: 0; padding: 14px; border: 1px solid var(--ah-line); border-radius: 10px; background: var(--ah-surface-2); }
+#ap2-root .ah-sec-metadata .ar-panel-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
+#ap2-root .ah-sec-metadata .ar-panel-heading { min-width: 0; }
+#ap2-root .ah-sec-metadata .ar-panel-title { overflow-wrap: anywhere; }
+#ap2-root .ah-sec-metadata .ar-panel-sub,
+#ap2-root .ah-sec-metadata .ar-meta,
+#ap2-root .ah-sec-metadata .ar-note { max-width: 100%; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-metadata .ar-panel-body { min-width: 0; }
+#ap2-root .ah-sec-metadata .ar-details { min-width: 0; }
+#ap2-root .ah-sec-metadata .ar-details > summary { cursor: pointer; color: var(--ah-text); }
+#ap2-root .ah-sec-metadata .ar-details > .ar-field { margin-top: 8px; }
+/* Preview and validation boxes stay readable with the app's own tokens. */
+#ap2-root .ah-sec-metadata .ar-preview {
+  min-width: 0; max-width: 100%; margin-top: 10px; padding: 12px;
+  border: 1px solid var(--ah-line); border-radius: 8px; background: var(--ah-surface-3);
+}
+#ap2-root .ah-sec-metadata .ar-preview-title { color: var(--ah-text); overflow-wrap: anywhere; }
+#ap2-root .ah-sec-metadata .ar-preview-sub { color: var(--ah-text-2); font-size: 12px; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-metadata .ar-state { display: grid; gap: 8px; max-width: 100%; }
+#ap2-root .ah-sec-metadata .ar-state-text { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  #ap2-root .ah-sec-metadata .ar-grid-2,
+  #ap2-root .ah-sec-metadata .ar-result-fields { grid-template-columns: minmax(0, 1fr); }
+  #ap2-root .ah-sec-metadata .ar-prompt { min-height: 140px; }
+}
+
+/* -------------------------------------------------------------------------
+   Thumbnail Template stage (stage 7). All rules are scoped to
+   .ah-sec-thumbnail so research/transcript/video-ideas stages stay untouched.
+   ------------------------------------------------------------------------- */
+#ap2-root .ah-sec-thumbnail .tt-workspace { display: grid; gap: 14px; min-width: 0; }
+#ap2-root .ah-sec-thumbnail .tt-card {
+  min-width: 0; padding: 14px; border: 1px solid var(--ah-line);
+  border-radius: 10px; background: var(--ah-surface-2);
+}
+#ap2-root .ah-sec-thumbnail .tt-card-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 8px;
+}
+#ap2-root .ah-sec-thumbnail .tt-card-head h4 { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-thumbnail .tt-pill { border-color: color-mix(in srgb, var(--ah-accent) 30%, transparent); color: var(--ah-accent); }
+#ap2-root .ah-sec-thumbnail .tt-note {
+  margin: 6px 0 0; color: var(--ah-text-2); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere;
+}
+#ap2-root .ah-sec-thumbnail .tt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+#ap2-root .ah-sec-thumbnail .tt-actions .ah-btn { min-height: 34px; font-size: 13px; }
+#ap2-root .ah-sec-thumbnail .tt-check { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 13px; cursor: pointer; }
+#ap2-root .ah-sec-thumbnail .tt-check input { margin-top: 3px; accent-color: var(--ah-accent); }
+#ap2-root .ah-sec-thumbnail .tt-input,
+#ap2-root .ah-sec-thumbnail .tt-textarea {
+  display: block; width: 100%; max-width: 100%; min-width: 0; margin-top: 8px;
+  padding: 8px 10px; border: 1px solid var(--ah-line); border-radius: 8px;
+  background: var(--ah-surface); color: var(--ah-text); font: inherit; font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#ap2-root .ah-sec-thumbnail .tt-input:focus-visible,
+#ap2-root .ah-sec-thumbnail .tt-textarea:focus-visible { outline: 2px solid var(--ah-accent); outline-offset: 1px; }
+#ap2-root .ah-sec-thumbnail .tt-textarea { resize: vertical; line-height: 1.55; }
+#ap2-root .ah-sec-thumbnail .tt-textarea-sm { min-height: 80px; }
+#ap2-root .ah-sec-thumbnail .tt-textarea-lg { min-height: 280px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+#ap2-root .ah-sec-thumbnail .tt-connection { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+#ap2-root .ah-sec-thumbnail .tt-connection strong { font-size: 13px; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-thumbnail .tt-result { margin-top: 10px; padding: 10px; border-radius: 8px; background: var(--ah-surface-3); font-size: 12px; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-thumbnail .tt-variant-list { display: grid; gap: 8px; margin-top: 10px; }
+#ap2-root .ah-sec-thumbnail .tt-variant { min-width: 0; border: 1px solid var(--ah-line); border-radius: 8px; background: var(--ah-surface); }
+#ap2-root .ah-sec-thumbnail .tt-variant-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; padding: 8px 10px; border: 0; background: transparent; color: var(--ah-text);
+  text-align: left; cursor: pointer;
+}
+#ap2-root .ah-sec-thumbnail .tt-variant-head:hover { background: var(--ah-surface-3); }
+#ap2-root .ah-sec-thumbnail .tt-variant-head:focus-visible { outline: 2px solid var(--ah-accent); outline-offset: -2px; }
+#ap2-root .ah-sec-thumbnail .tt-variant-head strong { font-size: 12px; overflow-wrap: anywhere; }
+#ap2-root .ah-sec-thumbnail .tt-variant-body { padding: 0 10px 10px; }
+#ap2-root .ah-sec-thumbnail .tt-fold { margin-top: 8px; }
+#ap2-root .ah-sec-thumbnail .tt-fold > summary { color: var(--ah-text-2); font-size: 12px; cursor: pointer; }
+#ap2-root .ah-sec-thumbnail .tt-fold pre {
+  max-width: 100%; margin: 6px 0 0; padding: 8px; border-radius: 8px;
+  background: var(--ah-surface-3); color: var(--ah-text); font-size: 11px;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+#ap2-root .ah-sec-thumbnail code { color: var(--ah-accent); font-family: ui-monospace, Menlo, Consolas, monospace; }
+/* Sample thumbnails rendered by Create Video / Google Flow. */
+#ap2-root .ah-sec-thumbnail .tt-sample-gallery { display: grid; gap: 8px; margin-top: 12px; min-width: 0; }
+#ap2-root .ah-sec-thumbnail .tt-sample-title { margin: 0; }
+#ap2-root .ah-sec-thumbnail .tt-sample-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px; min-width: 0;
+}
+#ap2-root .ah-sec-thumbnail .tt-sample {
+  display: flex; flex-direction: column; min-width: 0; margin: 0;
+  overflow: hidden; border: 1px solid var(--ah-line); border-radius: 8px;
+  background: var(--ah-surface);
+}
+#ap2-root .ah-sec-thumbnail .tt-sample img {
+  display: block; width: 100%; height: 92px; object-fit: cover;
+  background: var(--ah-surface-3);
+}
+#ap2-root .ah-sec-thumbnail .tt-sample figcaption {
+  padding: 6px 8px; color: var(--ah-text-2); font-size: 11px; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  #ap2-root .ah-sec-thumbnail .tt-card { padding: 10px; }
+  #ap2-root .ah-sec-thumbnail .tt-actions .ah-btn { flex: 1 1 auto; }
+}

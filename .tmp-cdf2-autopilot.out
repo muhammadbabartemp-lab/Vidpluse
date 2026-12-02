@@ -1,0 +1,45 @@
+PASS store-module-exports
+PASS store-temp-dir-override
+FAIL store-default-state-shape: Expected values to be strictly deep-equal:
+FAIL store-missing-file-loads-defaults: Expected values to be strictly deep-equal:
+FAIL store-corrupt-json-loads-defaults: Expected values to be strictly deep-equal:
+FAIL store-wrong-version-loads-defaults: Expected values to be strictly deep-equal:
+PASS store-save-load-round-trip
+PASS action-unknown-action
+PASS action-settings-update
+PASS action-channels-add
+PASS action-channels-update
+PASS action-channels-research
+PASS action-channels-research-cached
+PASS action-transcripts-select
+PASS action-angles-suggest
+PASS action-niche-pick
+FAIL action-brand-generate-name: topicCase is not defined
+FAIL action-brand-generate-description: topicCase is not defined
+FAIL action-brand-generate-logo: topicCase is not defined
+FAIL action-brand-generate-banner: topicCase is not defined
+FAIL action-brand-create: action-brand-create: expected ok:true, got {"ok":false,"error":"Pick or type a channel name first.","code":"missing-name"}
+PASS action-ideas-generate
+PASS action-ideas-update
+PASS action-template-save
+PASS action-metadata-save
+PASS action-thumbnails-save
+PASS action-run-start
+PASS action-run-control-pause
+PASS action-run-control-resume
+PASS action-run-control-stop
+PASS action-run-history
+PASS action-daily-history
+PASS action-daily-history-all
+FAIL action-test-all: self-test step failed: undefined — undefined
+PASS action-export-channel
+PASS emitter-state-log-run-events
+PASS bug-101-nested-settings-patch
+PASS bug-102-child-channels-operable
+PASS bug-103-channel-scoped-ideas
+PASS bug-104-run-finalizes-after-queueing
+PASS bug-111-pause-resume-keeps-run-finalized
+FAIL no-2s-polling: engine must not hardcode a 2-second tick
+PASS scheduler-timer-lifecycle
+PASS no-unhandled-rejections
+SUMMARY 11 failure(s)
